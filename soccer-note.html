@@ -132,7 +132,7 @@
       margin: 0 auto;
       min-height: 100dvh;
       background-color: #F1F5F9;
-      padding-bottom: 195px;
+      padding-bottom: 115px;
       position: relative;
       z-index: 1;
       overflow-x: hidden;
@@ -556,7 +556,7 @@
        ========================================================================== */
     .tab-panel {
       display: none;
-      padding: 13px 11px 175px;
+      padding: 13px 11px 24px;
       position: relative;
       z-index: 2;
     }
@@ -1316,7 +1316,7 @@
     .entry-item.c-01 { background-color: #EFF6FF; border-left-color: #2563EB; }
     .entry-item.c-01 .entry-item-label { color: #1E40AF; }
     .entry-item.c-02 { background-color: #ECFDF5; border-left-color: #059669; }
-    .entry-item.c-02 .entry-item-label { color: #065F46; }
+    .entry-item.c-02 .entry-item-label { color: #064E3B; }
     .entry-item.c-03 { background-color: #FFFBEB; border-left-color: #D97706; }
     .entry-item.c-03 .entry-item-label { color: #92400E; }
     .entry-item.c-04 { background-color: #EEF2FF; border-left-color: #4F46E5; }
@@ -1654,7 +1654,7 @@
       flex-wrap: wrap;
       gap: 6px;
       padding-bottom: 6px;
-      margin-bottom: 6px;
+      margin-bottom: 7px;
       border-bottom: 1px solid #E2E8F0;
       font-size: 12px;
       font-weight: 800;
@@ -1704,6 +1704,39 @@
     .sheet-cond-box.sc-meh  { background-color: #FFFBEB; border-color: #FDE68A; color: #92400E; }
     .sheet-cond-box.sc-bad  { background-color: #FFF1F2; border-color: #FECDD3; color: #9F1239; }
 
+    /* 2-Column Layout in PDF when a photo is attached (Text left, Photo in right margin) */
+    .sheet-log-body-split {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .sheet-log-text-col {
+      flex: 1 1 auto;
+      min-width: 0;
+    }
+
+    .sheet-log-photo-col {
+      width: 215px;
+      flex-shrink: 0;
+      background-color: #F8FAFC;
+      border: 1px solid #CBD5E1;
+      border-radius: 7px;
+      padding: 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sheet-photo-img {
+      display: block;
+      width: 100%;
+      max-height: 185px;
+      object-fit: contain;
+      border-radius: 4px;
+    }
+
     .sheet-log-row {
       font-size: 11.5px;
       line-height: 1.5;
@@ -1717,60 +1750,27 @@
     .sheet-log-row:last-child { margin-bottom: 0; }
     .sheet-log-key { font-weight: 800; color: #0F172A; }
 
-    .sheet-photo-box {
-      margin-top: 6px;
-      padding-top: 6px;
-      border-top: 1px dashed #E2E8F0;
-    }
-
-    .sheet-photo-img {
-      display: block;
-      max-width: 100%;
-      max-height: 190px;
-      object-fit: contain;
-      border-radius: 6px;
-      border: 1px solid #CBD5E1;
-    }
-
     /* ==========================================================================
-       8. FIXED BOTTOM BANNER AD + FIXED BOTTOM NAVIGATION BAR
+       8. INLINE PAGE-BOTTOM AD SLOT (NON-FIXED) + FIXED BOTTOM NAVIGATION BAR
        ========================================================================== */
-    .bottom-dock {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      width: 100%;
-      max-width: 480px;
-      margin: 0 auto;
-      z-index: 60;
-      pointer-events: auto;
-      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.25);
-    }
-
-    .ad-banner-slot {
-      width: 100%;
-      min-height: 54px;
-      background-color: #F8FAFC;
-      border-top: 1px solid #CBD5E1;
+    .inline-ad-section {
+      padding: 6px 11px 16px;
       display: flex;
-      align-items: center;
       justify-content: center;
-      overflow: hidden;
-      padding: 2px 4px;
     }
 
     .ad-placeholder-inner {
       width: 100%;
       max-width: 320px;
-      height: 50px;
+      min-height: 54px;
       border: 1px dashed #94A3B8;
-      border-radius: 6px;
-      background-color: #F1F5F9;
+      border-radius: 10px;
+      background-color: #FFFFFF;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
+      padding: 8px 10px;
       font-size: 11px;
       font-weight: 700;
       color: #64748B;
@@ -1788,13 +1788,22 @@
     }
 
     .bottom-tabbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
       width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
       background-color: #0F172A;
       border-top: 1.5px solid #1E293B;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       padding-top: 8px;
       padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+      z-index: 60;
+      pointer-events: auto;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.25);
     }
 
     .tabbar-item {
@@ -2168,7 +2177,7 @@
             <img id="inp-photo-preview" class="photo-preview-img" alt="添付写真のプレビュー">
             <button type="button" class="photo-remove-btn" onclick="clearSelectedPhoto('input')">× 削除</button>
           </div>
-          <div class="photo-hint-text">紙に描いたフォーメーション図や、初ゴールの記念写真などを1枚添付できます（自動軽量化保存）。</div>
+          <div class="photo-hint-text">紙に描いたフォーメーション図や、初ゴールの記念写真などを1枚添付できます（PDF出力時は右側の余白に配置されます）。</div>
         </div>
       </section>
 
@@ -2178,14 +2187,10 @@
             <span class="parent-step-chip">STEP 03</span>
             <span class="section-title">保護者からのコメント</span>
           </div>
-          <span class="section-en">PARENT NOTE</span>
+          <span class="tag-optional">任意</span>
         </div>
         <div class="form-block">
-          <div class="label-row">
-            <label for="inp-parent" class="field-title">応援・フィードバック</label>
-            <span class="tag-optional">任意</span>
-          </div>
-          <textarea id="inp-parent" rows="4" maxlength="500" data-counter="cnt-parent" data-label="保護者からのコメント"></textarea>
+          <textarea id="inp-parent" rows="4" maxlength="500" data-counter="cnt-parent" data-label="保護者からのコメント" aria-label="保護者からのコメント"></textarea>
           <div id="cnt-parent" class="char-counter">0 / 500文字</div>
         </div>
       </section>
@@ -2214,7 +2219,7 @@
   </section>
 
   <!-- ========================================================================
-       TAB 3: PDF提出 (PRO FEATURE)
+       TAB 3: PDF SUBMISSION (PRO FEATURE)
        ======================================================================== -->
   <section id="tab-pdf" class="tab-panel">
     <div class="academy-card">
@@ -2269,7 +2274,7 @@
 
         <div class="guide-panel">
           保存ファイル名：<strong id="pdf-filename-hint">選手名未設定_2026年12月.pdf</strong><br>
-          上の「PDFで直接保存する」を押すとA4サイズのPDFファイルが直接作成されます（添付した写真や図もそのまま出力されます）。
+          上の「PDFで直接保存する」を押すとA4サイズのPDFファイルが直接作成されます（添付した写真や図は右側の余白にスッキリ配置されます）。
         </div>
       </div>
     </div>
@@ -2279,7 +2284,6 @@
        TAB 4: 設定 (ACCOUNT STATUS + PLAYER PROFILE)
        ======================================================================== -->
   <section id="tab-settings" class="tab-panel">
-    <!-- ACCOUNT / PLAN STATUS CARD -->
     <section id="pro-license-card" class="academy-card pro-card-highlight">
       <div class="section-header">
         <div class="section-header-left">
@@ -2289,7 +2293,6 @@
         <span class="section-en">ACCOUNT</span>
       </div>
 
-      <!-- View A: When Guest / Free -->
       <div id="pro-locked-view">
         <div class="free-status-box">
           <strong>現在：ゲスト利用（無料版 / 累計10件まで）</strong><br>
@@ -2303,7 +2306,6 @@
         </button>
       </div>
 
-      <!-- View B: When PRO Unlocked -->
       <div id="pro-unlocked-view" style="display:none;">
         <div class="pro-unlocked-box">
           <strong>★ PRO版 認証済み（クラウド自動同期中）</strong><br>
@@ -2359,57 +2361,57 @@
   </section>
 
   <!-- ========================================================================
-       FIXED BOTTOM BANNER AD + FIXED BOTTOM NAVIGATION
+       INLINE PAGE-BOTTOM AD SLOT (NON-FIXED, SCROLLS WITH PAGE)
        ======================================================================== -->
-  <div class="bottom-dock">
-    <!-- ▼▼▼ 広告表示エリア（無料版・PRO版すべてのユーザーに表示） ▼▼▼ -->
-    <div id="app-ad-banner" class="ad-banner-slot" aria-label="広告スペース">
-      <!-- ▼▼▼ ここに広告タグ（忍者AdMax / Google AdSense / A8.net等）を貼り付け ▼▼▼ -->
-      <div class="ad-placeholder-inner">
-        <span class="ad-tag-badge">PR</span>
-        <span>広告表示スペース（320×50バナー対応）</span>
-      </div>
-      <!-- ▲▲▲ ここまで広告タグ貼り付けエリア ▲▲▲ -->
+  <div id="app-ad-banner" class="inline-ad-section" aria-label="広告スペース">
+    <!-- ▼▼▼ ここに広告タグ（忍者AdMax / Google AdSense / A8.net等）を貼り付け ▼▼▼ -->
+    <div class="ad-placeholder-inner">
+      <span class="ad-tag-badge">PR</span>
+      <span>広告表示スペース（バナー対応）</span>
     </div>
-
-    <nav class="bottom-tabbar" aria-label="メインナビゲーション">
-      <button type="button" class="tabbar-item active" data-tab="tab-input" onclick="switchTab('tab-input')">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 20h9"></path>
-          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-        </svg>
-        <span>記録入力</span>
-      </button>
-      <button type="button" class="tabbar-item" data-tab="tab-list" onclick="switchTab('tab-list')">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <line x1="8" y1="6" x2="21" y2="6"></line>
-          <line x1="8" y1="12" x2="21" y2="12"></line>
-          <line x1="8" y1="18" x2="21" y2="18"></line>
-          <line x1="3" y1="6" x2="3.01" y2="6"></line>
-          <line x1="3" y1="12" x2="3.01" y2="12"></line>
-          <line x1="3" y1="18" x2="3.01" y2="18"></line>
-        </svg>
-        <span>記録一覧</span>
-      </button>
-      <button type="button" class="tabbar-item" data-tab="tab-pdf" onclick="switchTab('tab-pdf')">
-        <span id="pdf-lock-icon" class="tab-lock-badge">🔒</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-          <polyline points="14 2 14 8 20 8"></polyline>
-          <line x1="16" y1="13" x2="8" y2="13"></line>
-          <line x1="16" y1="17" x2="8" y2="17"></line>
-        </svg>
-        <span>PDF提出</span>
-      </button>
-      <button type="button" class="tabbar-item" data-tab="tab-settings" onclick="switchTab('tab-settings')">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="3"></circle>
-          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
-        </svg>
-        <span>設定</span>
-      </button>
-    </nav>
+    <!-- ▲▲▲ ここまで広告タグ貼り付けエリア ▲▲▲ -->
   </div>
+
+  <!-- ========================================================================
+       FIXED BOTTOM NAVIGATION BAR
+       ======================================================================== -->
+  <nav class="bottom-tabbar" aria-label="メインナビゲーション">
+    <button type="button" class="tabbar-item active" data-tab="tab-input" onclick="switchTab('tab-input')">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 20h9"></path>
+        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+      </svg>
+      <span>記録入力</span>
+    </button>
+    <button type="button" class="tabbar-item" data-tab="tab-list" onclick="switchTab('tab-list')">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="8" y1="6" x2="21" y2="6"></line>
+        <line x1="8" y1="12" x2="21" y2="12"></line>
+        <line x1="8" y1="18" x2="21" y2="18"></line>
+        <line x1="3" y1="6" x2="3.01" y2="6"></line>
+        <line x1="3" y1="12" x2="3.01" y2="12"></line>
+        <line x1="3" y1="18" x2="3.01" y2="18"></line>
+      </svg>
+      <span>記録一覧</span>
+    </button>
+    <button type="button" class="tabbar-item" data-tab="tab-pdf" onclick="switchTab('tab-pdf')">
+      <span id="pdf-lock-icon" class="tab-lock-badge">🔒</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+        <polyline points="14 2 14 8 20 8"></polyline>
+        <line x1="16" y1="13" x2="8" y2="13"></line>
+        <line x1="16" y1="17" x2="8" y2="17"></line>
+      </svg>
+      <span>PDF提出</span>
+    </button>
+    <button type="button" class="tabbar-item" data-tab="tab-settings" onclick="switchTab('tab-settings')">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+      <span>設定</span>
+    </button>
+  </nav>
 </div>
 
 <!-- ==========================================================================
@@ -4012,14 +4014,26 @@
     const act = normalizeActivityType(log.activityType);
     const memo = log.memo ? esc(log.memo) : '<span class="unfilled-text">未記入</span>';
     const parent = log.parentComment ? esc(log.parentComment) : '<span class="unfilled-text">未記入</span>';
-    const photoRow = log.photo
+
+    const textRowsHtml = `
+      <div class="sheet-log-row"><span class="sheet-log-key">01. 意識したこと：</span>${esc(log.focus)}</div>
+      <div class="sheet-log-row"><span class="sheet-log-key">02. 成功したこと：</span>${esc(log.success)}</div>
+      <div class="sheet-log-row"><span class="sheet-log-key">03. 失敗したこと：</span>${esc(log.failure)}</div>
+      <div class="sheet-log-row"><span class="sheet-log-key">04. 次どうするか：</span>${esc(log.next)}</div>
+      <div class="sheet-log-row"><span class="sheet-log-key">05. メモ・試合結果：</span>${memo}</div>
+      <div class="sheet-log-row"><span class="sheet-log-key">保護者コメント：</span>${parent}</div>
+    `;
+
+    const bodyHtml = log.photo
       ? `
-        <div class="sheet-photo-box">
-          <div class="sheet-log-key" style="font-size:11px; margin-bottom:4px;">添付写真・図：</div>
-          <img src="${esc(log.photo)}" class="sheet-photo-img" alt="添付写真">
+        <div class="sheet-log-body-split">
+          <div class="sheet-log-text-col">${textRowsHtml}</div>
+          <div class="sheet-log-photo-col">
+            <img src="${esc(log.photo)}" class="sheet-photo-img" alt="添付写真">
+          </div>
         </div>
       `
-      : '';
+      : textRowsHtml;
 
     return `
       <div class="sheet-log-box">
@@ -4030,13 +4044,7 @@
             <span class="sheet-cond-box ${sheetCondClass(log.condition)}">${getConditionSvg(log.condition)}<span>${esc(log.condition)}</span></span>
           </div>
         </div>
-        <div class="sheet-log-row"><span class="sheet-log-key">01. 意識したこと：</span>${esc(log.focus)}</div>
-        <div class="sheet-log-row"><span class="sheet-log-key">02. 成功したこと：</span>${esc(log.success)}</div>
-        <div class="sheet-log-row"><span class="sheet-log-key">03. 失敗したこと：</span>${esc(log.failure)}</div>
-        <div class="sheet-log-row"><span class="sheet-log-key">04. 次どうするか：</span>${esc(log.next)}</div>
-        <div class="sheet-log-row"><span class="sheet-log-key">05. メモ・試合結果：</span>${memo}</div>
-        <div class="sheet-log-row"><span class="sheet-log-key">保護者コメント：</span>${parent}</div>
-        ${photoRow}
+        ${bodyHtml}
       </div>
     `;
   }
