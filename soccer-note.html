@@ -320,12 +320,12 @@
     }
 
     /* ==========================================================================
-       2. 3-ROW HEADER (WITH PLAN STATUS BADGE)
+       2. 3-ROW HEADER (OVERLAP-PROOF ON NARROW SCREENS)
        ========================================================================== */
     .app-header {
       background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
       color: #FFFFFF;
-      padding: calc(14px + env(safe-area-inset-top, 0px)) 12px 14px;
+      padding: calc(14px + env(safe-area-inset-top, 0px)) 11px 14px;
       border-bottom-left-radius: 20px;
       border-bottom-right-radius: 20px;
       border-bottom: 3px solid #10B981;
@@ -347,15 +347,16 @@
     .brand-left {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       min-width: 0;
       flex: 1 1 auto;
+      overflow: hidden;
     }
 
     .shield-badge {
-      width: 30px;
-      height: 30px;
-      border-radius: 9px;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
       background: rgba(16, 185, 129, 0.16);
       border: 1.5px solid #10B981;
       display: flex;
@@ -369,28 +370,34 @@
       flex-direction: column;
       line-height: 1.15;
       min-width: 0;
+      flex: 1 1 auto;
+      overflow: hidden;
     }
 
     .brand-sub {
-      font-size: 8.5px;
+      font-size: 8px;
       font-weight: 800;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.04em;
       color: #10B981;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .brand-main {
-      font-size: clamp(13px, 3.8vw, 15.5px);
+      font-size: clamp(11.5px, 3.35vw, 15px);
       font-weight: 900;
-      letter-spacing: 0.01em;
+      letter-spacing: -0.01em;
       color: #FFFFFF;
       white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .header-right-badges {
       display: flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       flex-shrink: 0;
     }
 
@@ -399,9 +406,10 @@
       align-items: center;
       gap: 3px;
       border-radius: 999px;
-      padding: 4px 8px;
-      font-size: 10px;
+      padding: 4px 7px;
+      font-size: 9.5px;
       font-weight: 900;
+      letter-spacing: -0.01em;
       white-space: nowrap;
       flex-shrink: 0;
       cursor: pointer;
@@ -423,23 +431,23 @@
     .header-total-pill {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      gap: 2px;
       background: rgba(255, 255, 255, 0.08);
       border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 999px;
-      padding: 4px 8px;
+      padding: 4px 7px;
       white-space: nowrap;
       flex-shrink: 0;
     }
 
     .header-total-label {
-      font-size: 10px;
+      font-size: 9.5px;
       font-weight: 800;
       color: #CBD5E1;
     }
 
     .header-total-val {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 900;
       color: #FFFFFF;
     }
@@ -905,18 +913,18 @@
 
     .photo-upload-btn {
       width: 100%;
-      padding: 12px 12px;
+      padding: 12px 10px;
       border: 1.5px dashed #38BDF8;
       border-radius: 12px;
       background-color: #F0F9FF;
       color: #0369A1;
-      font-size: 13px;
+      font-size: clamp(11.5px, 3.2vw, 13px);
       font-weight: 800;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
       transition: background-color 0.15s ease;
     }
 
@@ -1001,19 +1009,19 @@
 
     .primary-cta {
       width: 100%;
-      padding: 14px 14px;
+      padding: 13px 10px;
       border: none;
       border-radius: 14px;
       background: linear-gradient(135deg, #10B981 0%, #059669 100%);
       color: #FFFFFF;
-      font-size: 15px;
+      font-size: clamp(12.5px, 3.6vw, 15px);
       font-weight: 800;
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
+      gap: 6px;
       white-space: nowrap;
       box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
       transition: transform 0.1s ease, opacity 0.15s ease;
@@ -1029,12 +1037,12 @@
 
     .secondary-cta {
       width: 100%;
-      padding: 11px 12px;
+      padding: 11px 10px;
       border: 1.5px solid #CBD5E1;
       border-radius: 12px;
       background-color: #FFFFFF;
       color: #334155;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       text-align: center;
@@ -1043,12 +1051,12 @@
 
     .danger-outline-cta {
       width: 100%;
-      padding: 12px 12px;
+      padding: 12px 10px;
       border: 1.5px solid #FECACA;
       border-radius: 12px;
       background-color: #FEF2F2;
       color: #DC2626;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 800;
       cursor: pointer;
       text-align: center;
@@ -1751,7 +1759,7 @@
     .sheet-log-key { font-weight: 800; color: #0F172A; }
 
     /* ==========================================================================
-       8. INLINE PAGE-BOTTOM AD SLOT (NON-FIXED, CENTERED) + BOTTOM NAVIGATION
+       8. INLINE PAGE-BOTTOM AD SLOT (SHOWN ONLY IN FREE MODE) + BOTTOM NAVIGATION
        ========================================================================== */
     .inline-ad-section {
       padding: 6px 11px 18px;
@@ -1987,7 +1995,7 @@
     <div class="header-row-1">
       <div class="brand-left">
         <div class="shield-badge" aria-hidden="true">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
             <circle cx="12" cy="11" r="3"></circle>
           </svg>
@@ -2023,7 +2031,7 @@
           <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
           <path d="M4 22h16"></path>
           <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
-          <path d="M14 14.66V17c0 .55-.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+          <path d="M14 14.66V17c0 .55-.47.98-.97 1.21C16.15 18.75 17 20.24 17 22"></path>
           <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
         </svg>
         <span class="lifting-prefix">リフティング最高:</span>
@@ -2162,12 +2170,12 @@
           </div>
           <input type="file" id="inp-photo-file" accept="image/*" style="display:none;" onchange="handlePhotoFileChange(event, 'input')">
           <button type="button" id="btn-add-photo" class="photo-upload-btn" onclick="triggerPhotoPicker('input')">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
               <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
               <circle cx="8.5" cy="8.5" r="1.5"></circle>
               <polyline points="21 15 16 10 5 21"></polyline>
             </svg>
-            <span id="btn-add-photo-label">写真・手書き図を選ぶ（カメラ / アルバム）</span>
+            <span id="btn-add-photo-label">写真・手書き図を選ぶ</span>
           </button>
           <div id="inp-photo-preview-wrap" class="photo-preview-box" style="display:none;">
             <img id="inp-photo-preview" class="photo-preview-img" alt="添付写真のプレビュー">
@@ -2260,7 +2268,7 @@
         </div>
 
         <button type="button" id="btn-direct-pdf" class="primary-cta" onclick="downloadDirectPdf()">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="7 10 12 15 17 10"></polyline>
             <line x1="12" y1="15" x2="12" y2="3"></line>
@@ -2298,7 +2306,7 @@
           </div>
         </div>
         <button type="button" class="primary-cta gold-cta" onclick="openTitleScreenFromApp()">
-          <span>タイトル画面でPRO版認証・ログインする</span>
+          <span>PRO版認証・ログイン画面を開く</span>
         </button>
       </div>
 
@@ -2357,7 +2365,7 @@
   </section>
 
   <!-- ========================================================================
-       INLINE PAGE-BOTTOM AD SLOT (A8.net 320x50 BANNER)
+       INLINE PAGE-BOTTOM AD SLOT (SHOWN ONLY FOR FREE USERS)
        ======================================================================== -->
   <div id="app-ad-banner" class="inline-ad-section" aria-label="広告スペース">
     <a href="https://px.a8.net/svt/ejp?a8mat=4BIND3+B7NXP6+4ABU+67JU9" rel="nofollow">
@@ -2531,7 +2539,7 @@
       </div>
       <input type="file" id="edit-photo-file" accept="image/*" style="display:none;" onchange="handlePhotoFileChange(event, 'edit')">
       <button type="button" id="btn-edit-add-photo" class="photo-upload-btn" onclick="triggerPhotoPicker('edit')">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
           <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
           <circle cx="8.5" cy="8.5" r="1.5"></circle>
           <polyline points="21 15 16 10 5 21"></polyline>
@@ -2736,7 +2744,7 @@
       } else {
         if (img) img.removeAttribute('src');
         if (wrap) wrap.style.display = 'none';
-        if (lbl) lbl.textContent = '写真・手書き図を選ぶ（カメラ / アルバム）';
+        if (lbl) lbl.textContent = '写真・手書き図を選ぶ';
       }
     } else {
       const wrap = document.getElementById('edit-photo-preview-wrap');
@@ -3285,6 +3293,7 @@
     const proCard = document.getElementById('pro-license-card');
     const lockedView = document.getElementById('pro-locked-view');
     const unlockedView = document.getElementById('pro-unlocked-view');
+    const adBanner = document.getElementById('app-ad-banner');
 
     if (state.pro.isPro) {
       if (planBadge) {
@@ -3295,6 +3304,7 @@
       if (proCard) proCard.classList.add('is-unlocked');
       if (lockedView) lockedView.style.display = 'none';
       if (unlockedView) unlockedView.style.display = 'block';
+      if (adBanner) adBanner.style.display = 'none';
       const emailEl = document.getElementById('pro-user-email');
       const serialEl = document.getElementById('pro-user-serial');
       if (emailEl) emailEl.textContent = state.pro.email || '認証済み';
@@ -3308,6 +3318,7 @@
       if (proCard) proCard.classList.remove('is-unlocked');
       if (lockedView) lockedView.style.display = 'block';
       if (unlockedView) unlockedView.style.display = 'none';
+      if (adBanner) adBanner.style.display = 'flex';
     }
 
     const playerEl = document.getElementById('header-player-name');
