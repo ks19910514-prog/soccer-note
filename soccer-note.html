@@ -44,6 +44,8 @@
     }
 
     input[type="text"],
+    input[type="email"],
+    input[type="password"],
     input[type="number"],
     input[type="date"],
     select,
@@ -138,7 +140,7 @@
     }
 
     /* ==========================================================================
-       2. 3-ROW HEADER (NO TOP CLIPPING, ZERO OVERLAP ON 320px-375px)
+       2. 3-ROW HEADER (WITH PLAN STATUS BADGE)
        ========================================================================== */
     .app-header {
       background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
@@ -157,7 +159,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
       margin-bottom: 8px;
       width: 100%;
     }
@@ -165,14 +167,14 @@
     .brand-left {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 7px;
       min-width: 0;
       flex: 1 1 auto;
     }
 
     .shield-badge {
-      width: 32px;
-      height: 32px;
+      width: 30px;
+      height: 30px;
       border-radius: 9px;
       background: rgba(16, 185, 129, 0.16);
       border: 1.5px solid #10B981;
@@ -190,44 +192,76 @@
     }
 
     .brand-sub {
-      font-size: 9px;
+      font-size: 8.5px;
       font-weight: 800;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       color: #10B981;
       white-space: nowrap;
     }
 
     .brand-main {
-      font-size: clamp(14px, 4.2vw, 17px);
+      font-size: clamp(13.5px, 4vw, 16px);
       font-weight: 900;
       letter-spacing: 0.02em;
       color: #FFFFFF;
       white-space: nowrap;
     }
 
+    .header-right-badges {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .plan-status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      border-radius: 999px;
+      padding: 4px 8px;
+      font-size: 10px;
+      font-weight: 900;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .plan-status-pill.is-free {
+      background: rgba(245, 158, 11, 0.18);
+      border: 1.5px solid #F59E0B;
+      color: #FCD34D;
+    }
+
+    .plan-status-pill.is-pro {
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      border: 1.5px solid #34D399;
+      color: #FFFFFF;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);
+    }
+
     .header-total-pill {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
-      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22) 0%, rgba(16, 185, 129, 0.1) 100%);
-      border: 1.5px solid #10B981;
+      gap: 3px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.22);
       border-radius: 999px;
-      padding: 5px 9px;
+      padding: 4px 8px;
       white-space: nowrap;
       flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.22);
     }
 
     .header-total-label {
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 800;
-      color: #A7F3D0;
+      color: #CBD5E1;
     }
 
     .header-total-val {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 900;
-      color: #FBBF24;
+      color: #FFFFFF;
     }
 
     .header-player-bar {
@@ -338,7 +372,7 @@
     .lifting-btn:active { opacity: 0.9; }
 
     /* ==========================================================================
-       3. SECTION HEADERS (ZERO OVERLAP ON NARROW VIEWPORTS)
+       3. SECTION HEADERS
        ========================================================================== */
     .tab-panel {
       display: none;
@@ -386,6 +420,18 @@
       color: #10B981;
       font-size: 10px;
       font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .pro-chip {
+      background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 900;
       letter-spacing: 0.06em;
       padding: 3px 8px;
       border-radius: 6px;
@@ -480,7 +526,7 @@
     }
 
     /* ==========================================================================
-       4. ACTIVITY TYPE (3 DISTINCT COLORS) & CONDITION (4 SVG CHOICES)
+       4. ACTIVITY TYPE & CONDITION
        ========================================================================== */
     .activity-grid-3 {
       display: grid;
@@ -703,6 +749,11 @@
       white-space: nowrap;
       box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
       transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .primary-cta.gold-cta {
+      background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+      box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
     }
 
     .primary-cta:active { transform: scale(0.99); }
@@ -1178,6 +1229,75 @@
       overflow-wrap: break-word;
     }
 
+    /* ==========================================================================
+       7.5 PRO UPGRADE & AUTH SETTINGS CARDS
+       ========================================================================== */
+    .pro-card-highlight {
+      background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 45%);
+      border: 1.5px solid #FDE68A;
+    }
+
+    .pro-card-highlight.is-unlocked {
+      background: linear-gradient(180deg, #ECFDF5 0%, #FFFFFF 45%);
+      border-color: #A7F3D0;
+    }
+
+    .auth-mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background-color: #F1F5F9;
+      padding: 4px;
+      border-radius: 11px;
+      margin-bottom: 13px;
+    }
+
+    .auth-mode-btn {
+      padding: 8px 4px;
+      border-radius: 8px;
+      border: none;
+      background: transparent;
+      color: #64748B;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .auth-mode-btn.active {
+      background-color: #FFFFFF;
+      color: #0F172A;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .pro-feature-list {
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      background-color: #FFFFFF;
+      border: 1px solid #FDE68A;
+      border-radius: 11px;
+      list-style: none;
+      font-size: 12px;
+      color: #78350F;
+      line-height: 1.65;
+    }
+
+    .pro-feature-list li::before {
+      content: "✓ ";
+      color: #D97706;
+      font-weight: 900;
+    }
+
+    .pro-unlocked-box {
+      background-color: #ECFDF5;
+      border: 1px solid #6EE7B7;
+      border-radius: 12px;
+      padding: 12px;
+      color: #065F46;
+      font-size: 12.5px;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
     /* Temporary Off-Screen A4 Report Styles for html2pdf.js */
     .pdf-report-root {
       background-color: #FFFFFF;
@@ -1375,6 +1495,7 @@
     }
 
     .tabbar-item {
+      position: relative;
       background: none;
       border: none;
       color: #94A3B8;
@@ -1395,6 +1516,15 @@
     .tabbar-item svg { width: 20px; height: 20px; stroke: currentColor; pointer-events: none; }
     .tabbar-item span { pointer-events: none; }
     .tabbar-item.active { color: #10B981; font-weight: 800; }
+
+    .tab-lock-badge {
+      position: absolute;
+      top: 2px;
+      right: 22%;
+      font-size: 11px;
+      line-height: 1;
+      pointer-events: none;
+    }
 
     /* ==========================================================================
        9. MODALS & TOAST
@@ -1473,11 +1603,10 @@
        3-ROW HEADER
        ======================================================================== -->
   <header class="app-header">
-    <!-- Row 1: Shield Icon + Title + Total Records Pill Badge -->
     <div class="header-row-1">
       <div class="brand-left">
         <div class="shield-badge" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
             <circle cx="12" cy="11" r="3"></circle>
           </svg>
@@ -1487,13 +1616,17 @@
           <span class="brand-main">SOCCER NOTE</span>
         </div>
       </div>
-      <div class="header-total-pill" aria-label="トータル記録数">
-        <span class="header-total-label">トータル記録</span>
-        <span id="header-total-count" class="header-total-val">0件</span>
+      <div class="header-right-badges">
+        <button type="button" id="header-plan-badge" class="plan-status-pill is-free" onclick="switchTab('tab-settings')">
+          <span>FREE (0/10件)</span>
+        </button>
+        <div class="header-total-pill" aria-label="トータル記録数">
+          <span class="header-total-label">計</span>
+          <span id="header-total-count" class="header-total-val">0件</span>
+        </div>
       </div>
     </div>
 
-    <!-- Row 2: Player Bar (Player Name + Team Tag) -->
     <div class="header-player-bar">
       <div class="player-bar-left">
         <span class="player-badge">PLAYER</span>
@@ -1502,7 +1635,6 @@
       <span id="header-team-name" class="team-pill-tag" style="display:none;"></span>
     </div>
 
-    <!-- Row 3: Lifting Record Bar -->
     <div class="header-lifting-bar">
       <div class="lifting-bar-left">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
@@ -1525,7 +1657,6 @@
        ======================================================================== -->
   <main id="tab-input" class="tab-panel active">
     <form id="note-form" onsubmit="saveLog(event)" novalidate>
-      <!-- STEP 01 基本情報 -->
       <section class="academy-card">
         <div class="section-header">
           <div class="section-header-left">
@@ -1588,7 +1719,6 @@
         </div>
       </section>
 
-      <!-- STEP 02 振り返り (5 Distinct Color-Coded Cards) -->
       <section class="academy-card">
         <div class="section-header">
           <div class="section-header-left">
@@ -1598,7 +1728,6 @@
           <span class="section-en">REFLECTION</span>
         </div>
 
-        <!-- 01. 意識したこと (Royal Blue) -->
         <div class="ref-block ref-theme-01">
           <div class="label-row">
             <label for="inp-focus" class="field-title"><span class="num-badge">01</span>意識したこと</label>
@@ -1608,7 +1737,6 @@
           <div id="cnt-focus" class="char-counter">0 / 500文字</div>
         </div>
 
-        <!-- 02. 成功したこと (Emerald Green) -->
         <div class="ref-block ref-theme-02">
           <div class="label-row">
             <label for="inp-success" class="field-title"><span class="num-badge">02</span>成功したこと</label>
@@ -1618,7 +1746,6 @@
           <div id="cnt-success" class="char-counter">0 / 500文字</div>
         </div>
 
-        <!-- 03. 失敗したこと (Amber Orange) -->
         <div class="ref-block ref-theme-03">
           <div class="label-row">
             <label for="inp-fail" class="field-title"><span class="num-badge">03</span>失敗したこと</label>
@@ -1628,7 +1755,6 @@
           <div id="cnt-fail" class="char-counter">0 / 500文字</div>
         </div>
 
-        <!-- 04. 次どうするか (Indigo Purple) -->
         <div class="ref-block ref-theme-04">
           <div class="label-row">
             <label for="inp-next" class="field-title"><span class="num-badge">04</span>次どうするか</label>
@@ -1638,7 +1764,6 @@
           <div id="cnt-next" class="char-counter">0 / 500文字</div>
         </div>
 
-        <!-- 05. メモ・試合結果 (Teal Cyan) -->
         <div class="ref-block ref-theme-05">
           <div class="label-row">
             <label for="inp-memo" class="field-title"><span class="num-badge">05</span>メモ・試合結果</label>
@@ -1649,7 +1774,6 @@
         </div>
       </section>
 
-      <!-- STEP 03 保護者からのコメント (Rose/Gold Card) -->
       <section class="academy-card parent-card-warm">
         <div class="section-header">
           <div class="section-header-left">
@@ -1692,7 +1816,7 @@
   </section>
 
   <!-- ========================================================================
-       TAB 3: PDF提出 (CLEAN DIRECT MULTI-PAGE PDF EXPORT ONLY)
+       TAB 3: PDF提出 (PRO FEATURE)
        ======================================================================== -->
   <section id="tab-pdf" class="tab-panel">
     <div class="academy-card">
@@ -1715,13 +1839,11 @@
           </div>
         </div>
 
-        <!-- Single Month Dropdown -->
         <div id="single-month-box" class="month-picker-panel">
           <label for="pdf-single-select" class="month-picker-label">提出する月を選択</label>
           <select id="pdf-single-select" onchange="handleSingleMonthChange(this.value)"></select>
         </div>
 
-        <!-- Multi-Month Checkbox List -->
         <div id="multi-month-box" class="month-picker-panel" style="display:none;">
           <div class="multi-toolbar">
             <span class="month-picker-label" style="margin:0;">提出する月をチェック（複数選択可）</span>
@@ -1756,9 +1878,75 @@
   </section>
 
   <!-- ========================================================================
-       TAB 4: 設定 (PLAYER NAME & TEAM NAME PROFILE SETTINGS)
+       TAB 4: 設定 (PRO LICENSE / CLOUD SYNC + PLAYER PROFILE)
        ======================================================================== -->
   <section id="tab-settings" class="tab-panel">
+    <section id="pro-license-card" class="academy-card pro-card-highlight">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="pro-chip">PRO LICENSE</span>
+          <span class="section-title">PRO版認証・クラウド同期</span>
+        </div>
+        <span class="section-en">ACCOUNT</span>
+      </div>
+
+      <div id="pro-locked-view">
+        <ul class="pro-feature-list">
+          <li>記録件数の上限（10件）を解除して無制限に保存</li>
+          <li>コーチ提出用のA4レポートPDF出力（1ヶ月・複数月）を解放</li>
+          <li>クラウド自動同期で機種変更・別端末でもデータを引き継ぎ</li>
+        </ul>
+
+        <div class="auth-mode-tabs">
+          <button type="button" id="auth-tab-register" class="auth-mode-btn active" onclick="switchAuthMode('register')">シリアルコード登録</button>
+          <button type="button" id="auth-tab-login" class="auth-mode-btn" onclick="switchAuthMode('login')">登録済みログイン</button>
+        </div>
+
+        <form id="pro-auth-form" onsubmit="handleProAuthSubmit(event)" novalidate>
+          <div class="form-block" id="serial-code-block">
+            <div class="label-row">
+              <label for="auth-serial" class="field-title">シリアルコード</label>
+              <span class="tag-required">必須</span>
+            </div>
+            <input type="text" id="auth-serial" placeholder="例：SN-TEST-001" autocapitalize="characters" autocomplete="off">
+          </div>
+
+          <div class="form-block">
+            <div class="label-row">
+              <label for="auth-email" class="field-title">メールアドレス</label>
+              <span class="tag-required">必須</span>
+            </div>
+            <input type="email" id="auth-email" placeholder="example@mail.com" autocomplete="email">
+          </div>
+
+          <div class="form-block">
+            <div class="label-row">
+              <label for="auth-password" class="field-title">パスワード（6文字以上）</label>
+              <span class="tag-required">必須</span>
+            </div>
+            <input type="password" id="auth-password" placeholder="6文字以上のパスワード" autocomplete="current-password">
+          </div>
+
+          <button type="submit" id="btn-pro-submit" class="primary-cta gold-cta">
+            <span id="btn-pro-submit-label">シリアルコード認証してPRO版を解放</span>
+          </button>
+        </form>
+      </div>
+
+      <div id="pro-unlocked-view" style="display:none;">
+        <div class="pro-unlocked-box">
+          <strong>★ PRO版 認証済み（クラウド自動同期中）</strong><br>
+          ログインID：<span id="pro-user-email">-</span><br>
+          発行コード：<span id="pro-user-serial">-</span><br>
+          すべての記録・選手情報・リフティング記録は自動でクラウドにバックアップされます。
+        </div>
+        <div class="modal-actions" style="margin-top:0;">
+          <button type="button" class="secondary-cta" onclick="forceCloudSync()"><span>今すぐ手動同期</span></button>
+          <button type="button" class="danger-outline-cta" style="padding:11px;" onclick="handleProLogout()"><span>ログアウト</span></button>
+        </div>
+      </div>
+    </section>
+
     <form class="academy-card" onsubmit="saveSettings(event)" novalidate>
       <div class="section-header">
         <div class="section-header-left">
@@ -1800,7 +1988,7 @@
   </section>
 
   <!-- ========================================================================
-       FIXED BOTTOM NAVIGATION (4 COLUMNS, GUARANTEED TOUCHABLE)
+       FIXED BOTTOM NAVIGATION
        ======================================================================== -->
   <nav class="bottom-tabbar" aria-label="メインナビゲーション">
     <button type="button" class="tabbar-item active" data-tab="tab-input" onclick="switchTab('tab-input')">
@@ -1822,6 +2010,7 @@
       <span>記録一覧</span>
     </button>
     <button type="button" class="tabbar-item" data-tab="tab-pdf" onclick="switchTab('tab-pdf')">
+      <span id="pdf-lock-icon" class="tab-lock-badge">🔒</span>
       <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
         <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
         <polyline points="14 2 14 8 20 8"></polyline>
@@ -1841,7 +2030,7 @@
 </div>
 
 <!-- ==========================================================================
-     MODAL 1: LIFTING RECORD QUICK-UPDATE
+     MODALS
      ========================================================================== -->
 <div id="lifting-modal" class="modal-overlay" onclick="handleBackdropClick(event, 'lifting-modal')">
   <div class="modal-box">
@@ -1861,9 +2050,6 @@
   </div>
 </div>
 
-<!-- ==========================================================================
-     MODAL 2: EDIT RECORD
-     ========================================================================== -->
 <div id="edit-modal" class="modal-overlay" onclick="handleBackdropClick(event, 'edit-modal')">
   <div class="modal-box">
     <h3 class="modal-heading">記録を編集する</h3>
@@ -1975,9 +2161,6 @@
   </div>
 </div>
 
-<!-- ==========================================================================
-     MODAL 3: DELETE SINGLE LOG
-     ========================================================================== -->
 <div id="delete-modal" class="modal-overlay" onclick="handleBackdropClick(event, 'delete-modal')">
   <div class="modal-box" style="border-top-color: #DC2626;">
     <h3 class="modal-heading">記録を削除しますか？</h3>
@@ -1989,9 +2172,6 @@
   </div>
 </div>
 
-<!-- ==========================================================================
-     MODAL 4: CLEAR ALL DATA
-     ========================================================================== -->
 <div id="clear-modal" class="modal-overlay" onclick="handleBackdropClick(event, 'clear-modal')">
   <div class="modal-box" style="border-top-color: #DC2626;">
     <h3 class="modal-heading">全データを削除しますか？</h3>
@@ -2003,1261 +2183,1590 @@
   </div>
 </div>
 
+<div id="pro-gate-modal" class="modal-overlay" onclick="handleBackdropClick(event, 'pro-gate-modal')">
+  <div class="modal-box" style="border-top-color: #F59E0B;">
+    <h3 class="modal-heading" id="pro-gate-title">PRO版限定機能です</h3>
+    <p class="modal-text" id="pro-gate-desc">
+      無料版（FREE）では記録10件までご利用いただけます。シリアルコードを入力してPRO版を解放すると、記録無制限・コーチ提出用PDF作成・クラウド自動同期がすべて使えるようになります。
+    </p>
+    <div class="modal-actions">
+      <button type="button" class="secondary-cta" onclick="closeProGateModal()"><span>閉じる</span></button>
+      <button type="button" class="primary-cta gold-cta" style="padding: 11px; font-size: 13.5px;" onclick="goToProSettings()"><span>シリアルコード入力へ</span></button>
+    </div>
+  </div>
+</div>
+
 <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
 
-<script>
-  (function () {
-    'use strict';
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    signOut,
+    onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import {
+    getFirestore,
+    doc,
+    getDoc,
+    setDoc,
+    updateDoc,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-    const STORAGE_KEYS = {
-      LOGS: 'soccer_note_logs_v9',
-      PROFILE: 'soccer_note_profile_v9'
-    };
+  /* ==========================================================================
+     Firebase Configuration (soccer-note-7527d)
+     ========================================================================== */
+  const firebaseConfig = {
+    apiKey: "AIzaSyAAn2WezSmRU1Kwa8STclfQFUw00IFSkKg",
+    authDomain: "soccer-note-7527d.firebaseapp.com",
+    projectId: "soccer-note-7527d",
+    storageBucket: "soccer-note-7527d.firebasestorage.app",
+    messagingSenderId: "735572447768",
+    appId: "1:735572447768:web:2f41cc3b81e69c6f3f296d",
+    measurementId: "G-H4E5NFTZZV"
+  };
 
-    const MAX_CHARS = 500;
-    const WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
+  let auth = null;
+  let db = null;
+  let firebaseReady = false;
 
-    let state = {
-      activeTab: 'tab-input',
-      logs: [],
-      profile: {
-        playerName: '',
-        teamName: '',
-        liftingCount: 0,
-        liftingPrevCount: null,
-        liftingUpdatedDate: '',
-        liftingUpdatedMonth: '',
-        liftingHistory: []
-      },
-      activityType: '練習',
-      condition: '絶好調',
-      editingId: null,
-      editActivityType: '練習',
-      editCondition: '絶好調',
-      listFilter: 'すべて',
-      expandedMonths: {},
-      pdfMode: 'single',
-      pdfSingleMonth: '',
-      pdfSelectedMonths: [],
-      pendingDeleteId: null
-    };
+  try {
+    const app = initializeApp(firebaseConfig);
+    auth = getAuth(app);
+    db = getFirestore(app);
+    firebaseReady = true;
+  } catch (e) {
+    console.warn("Firebase init error:", e);
+  }
 
-    /* ------------------------------------------------------------------------
-       DATE & TEXT UTILITIES
-       ------------------------------------------------------------------------ */
-    function getTodayISO() {
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      const d = String(now.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
+  const FREE_RECORD_LIMIT = 10;
+
+  const STORAGE_KEYS = {
+    LOGS: 'soccer_note_logs_v9',
+    PROFILE: 'soccer_note_profile_v9',
+    PRO_STATE: 'soccer_note_pro_v1'
+  };
+
+  const MAX_CHARS = 500;
+  const WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
+
+  let state = {
+    activeTab: 'tab-input',
+    logs: [],
+    profile: {
+      playerName: '',
+      teamName: '',
+      liftingCount: 0,
+      liftingPrevCount: null,
+      liftingUpdatedDate: '',
+      liftingUpdatedMonth: '',
+      liftingHistory: []
+    },
+    pro: {
+      isPro: false,
+      email: '',
+      serialCode: '',
+      uid: ''
+    },
+    authMode: 'register',
+    activityType: '練習',
+    condition: '絶好調',
+    editingId: null,
+    editActivityType: '練習',
+    editCondition: '絶好調',
+    listFilter: 'すべて',
+    expandedMonths: {},
+    pdfMode: 'single',
+    pdfSingleMonth: '',
+    pdfSelectedMonths: [],
+    pendingDeleteId: null
+  };
+
+  /* ------------------------------------------------------------------------
+     DATE & TEXT UTILITIES
+     ------------------------------------------------------------------------ */
+  function getTodayISO() {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = String(now.getMonth() + 1).padStart(2, '0');
+    const d = String(now.getDate()).padStart(2, '0');
+    return `${y}-${m}-${d}`;
+  }
+
+  function getCurrentMonthISO() {
+    return getTodayISO().slice(0, 7);
+  }
+
+  function shiftMonthISO(ym, delta) {
+    if (!ym || !ym.includes('-')) return getCurrentMonthISO();
+    const [y, m] = ym.split('-').map(Number);
+    const dt = new Date(y, (m - 1) + delta, 1);
+    return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
+  }
+
+  function formatMonthJP(ym) {
+    if (!ym || !ym.includes('-')) return '';
+    const [y, m] = ym.split('-');
+    return `${y}年${parseInt(m, 10)}月`;
+  }
+
+  function formatMD(isoDate) {
+    if (!isoDate || !isoDate.includes('-')) return '';
+    const parts = isoDate.split('-');
+    if (parts.length < 3) return '';
+    return `${parseInt(parts[1], 10)}/${parseInt(parts[2], 10)}`;
+  }
+
+  function formatDateJP(isoDate) {
+    if (!isoDate || !isoDate.includes('-')) return isoDate || '';
+    const [y, m, d] = isoDate.split('-').map(Number);
+    const dt = new Date(y, m - 1, d);
+    const wd = WEEKDAYS[dt.getDay()] || '';
+    return `${y}年${m}月${d}日 (${wd})`;
+  }
+
+  function esc(str) {
+    if (str === null || str === undefined) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toast-banner');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      el.classList.remove('show');
+    }, 3200);
+  }
+
+  /* ------------------------------------------------------------------------
+     PRO GATE MODAL
+     ------------------------------------------------------------------------ */
+  function openProGateModal(title, desc) {
+    const modal = document.getElementById('pro-gate-modal');
+    const titleEl = document.getElementById('pro-gate-title');
+    const descEl = document.getElementById('pro-gate-desc');
+    if (titleEl && title) titleEl.textContent = title;
+    if (descEl && desc) descEl.textContent = desc;
+    if (modal) modal.classList.add('open');
+  }
+
+  window.closeProGateModal = function () {
+    const modal = document.getElementById('pro-gate-modal');
+    if (modal) modal.classList.remove('open');
+  };
+
+  window.goToProSettings = function () {
+    window.closeProGateModal();
+    window.switchTab('tab-settings');
+  };
+
+  /* ------------------------------------------------------------------------
+     CLOUD SYNC (FIRESTORE)
+     ------------------------------------------------------------------------ */
+  async function pushDataToCloud() {
+    if (!firebaseReady || !db || !state.pro.isPro || !state.pro.uid) return;
+    try {
+      const userDocRef = doc(db, 'users', state.pro.uid);
+      await setDoc(userDocRef, {
+        email: state.pro.email || '',
+        serialCode: state.pro.serialCode || '',
+        isPro: true,
+        profile: state.profile,
+        logs: state.logs,
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+    } catch (err) {
+      console.warn('Cloud push error:', err);
     }
+  }
 
-    function getCurrentMonthISO() {
-      return getTodayISO().slice(0, 7);
-    }
-
-    function shiftMonthISO(ym, delta) {
-      if (!ym || !ym.includes('-')) return getCurrentMonthISO();
-      const [y, m] = ym.split('-').map(Number);
-      const dt = new Date(y, (m - 1) + delta, 1);
-      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
-    }
-
-    function formatMonthJP(ym) {
-      if (!ym || !ym.includes('-')) return '';
-      const [y, m] = ym.split('-');
-      return `${y}年${parseInt(m, 10)}月`;
-    }
-
-    function formatMD(isoDate) {
-      if (!isoDate || !isoDate.includes('-')) return '';
-      const parts = isoDate.split('-');
-      if (parts.length < 3) return '';
-      return `${parseInt(parts[1], 10)}/${parseInt(parts[2], 10)}`;
-    }
-
-    function formatDateJP(isoDate) {
-      if (!isoDate || !isoDate.includes('-')) return isoDate || '';
-      const [y, m, d] = isoDate.split('-').map(Number);
-      const dt = new Date(y, m - 1, d);
-      const wd = WEEKDAYS[dt.getDay()] || '';
-      return `${y}年${m}月${d}日 (${wd})`;
-    }
-
-    function esc(str) {
-      if (str === null || str === undefined) return '';
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    let toastTimer = null;
-    function showToast(msg) {
-      const el = document.getElementById('toast-banner');
-      if (!el) return;
-      el.textContent = msg;
-      el.classList.add('show');
-      if (toastTimer) clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        el.classList.remove('show');
-      }, 2800);
-    }
-
-    /* ------------------------------------------------------------------------
-       CONDITION GEOMETRIC SVG ICONS
-       ------------------------------------------------------------------------ */
-    function getConditionSvg(cond) {
-      if (cond === '絶好調') {
-        return '<svg viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><circle cx="12" cy="12" r="9.5"></circle><circle cx="12" cy="12" r="4.8"></circle></svg>';
+  async function pullDataFromCloud(uid) {
+    if (!firebaseReady || !db || !uid) return false;
+    try {
+      const userDocRef = doc(db, 'users', uid);
+      const snap = await getDoc(userDocRef);
+      if (snap.exists()) {
+        const data = snap.data();
+        if (data.isPro) {
+          state.pro.isPro = true;
+          state.pro.uid = uid;
+          state.pro.email = data.email || state.pro.email;
+          state.pro.serialCode = data.serialCode || state.pro.serialCode;
+        }
+        if (Array.isArray(data.logs) && data.logs.length > 0) {
+          state.logs = data.logs;
+          persistLogs(false);
+        } else if (state.logs.length > 0) {
+          await pushDataToCloud();
+        }
+        if (data.profile) {
+          state.profile = Object.assign({}, state.profile, data.profile);
+          persistProfile(false);
+        }
+        persistProState();
+        syncHeaderAndSettings();
+        renderRecordList();
+        populateMonthControls();
+        renderPdfTab();
+        return true;
       }
-      if (cond === '好調') {
-        return '<svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.7"><circle cx="12" cy="12" r="9"></circle></svg>';
+    } catch (err) {
+      console.warn('Cloud pull error:', err);
+    }
+    return false;
+  }
+
+  window.forceCloudSync = async function () {
+    if (!state.pro.isPro) return;
+    showToast('クラウドと同期しています...');
+    await pushDataToCloud();
+    showToast('クラウド同期が完了しました！');
+  };
+
+  /* ------------------------------------------------------------------------
+     PRO SERIAL CODE AUTHENTICATION (MATCHES active / maxUses / usedCount)
+     ------------------------------------------------------------------------ */
+  window.switchAuthMode = function (mode) {
+    state.authMode = mode;
+    document.getElementById('auth-tab-register').classList.toggle('active', mode === 'register');
+    document.getElementById('auth-tab-login').classList.toggle('active', mode === 'login');
+
+    const serialBlock = document.getElementById('serial-code-block');
+    const btnLabel = document.getElementById('btn-pro-submit-label');
+
+    if (mode === 'register') {
+      serialBlock.style.display = 'block';
+      btnLabel.textContent = 'シリアルコード認証してPRO版を解放';
+    } else {
+      serialBlock.style.display = 'none';
+      btnLabel.textContent = 'ログインしてデータを復元';
+    }
+  };
+
+  window.handleProAuthSubmit = async function (e) {
+    e.preventDefault();
+    const serialRaw = (document.getElementById('auth-serial').value || '').trim().toUpperCase();
+    const email = (document.getElementById('auth-email').value || '').trim();
+    const password = (document.getElementById('auth-password').value || '').trim();
+
+    if (state.authMode === 'register' && !serialRaw) {
+      showToast('シリアルコードを入力してください');
+      return;
+    }
+    if (!email || !email.includes('@')) {
+      showToast('正しいメールアドレスを入力してください');
+      return;
+    }
+    if (password.length < 6) {
+      showToast('パスワードは6文字以上で入力してください');
+      return;
+    }
+
+    const submitBtn = document.getElementById('btn-pro-submit');
+    if (submitBtn) submitBtn.disabled = true;
+
+    try {
+      if (state.authMode === 'register') {
+        // 1. Validate serial code in Firestore (serial_codes/{serialRaw})
+        const serialDocRef = doc(db, 'serial_codes', serialRaw);
+        const serialSnap = await getDoc(serialDocRef);
+
+        if (!serialSnap.exists()) {
+          showToast('無効なシリアルコードです。入力内容をご確認ください');
+          return;
+        }
+
+        const sData = serialSnap.data();
+        const isActive = sData.active !== false;
+        const maxUses = typeof sData.maxUses === 'number' ? sData.maxUses : 1;
+        const usedCount = typeof sData.usedCount === 'number' ? sData.usedCount : 0;
+
+        if (!isActive || usedCount >= maxUses || sData.used === true) {
+          showToast('このシリアルコードは利用上限に達しているか無効です');
+          return;
+        }
+
+        // 2. Create or Sign-In Firebase Auth user
+        let userCred = null;
+        try {
+          userCred = await createUserWithEmailAndPassword(auth, email, password);
+        } catch (authErr) {
+          if (authErr.code === 'auth/email-already-in-use') {
+            userCred = await signInWithEmailAndPassword(auth, email, password);
+          } else {
+            throw authErr;
+          }
+        }
+
+        const uid = userCred.user.uid;
+        const nextUsedCount = usedCount + 1;
+        const stillActive = nextUsedCount < maxUses;
+
+        // 3. Increment usedCount and deactivate if maxUses reached
+        await updateDoc(serialDocRef, {
+          usedCount: nextUsedCount,
+          active: stillActive,
+          lastUsedBy: uid,
+          lastUsedEmail: email,
+          lastUsedAt: serverTimestamp()
+        });
+
+        // 4. Activate PRO and sync existing records to cloud
+        state.pro = {
+          isPro: true,
+          email: email,
+          serialCode: serialRaw,
+          uid: uid
+        };
+        persistProState();
+        await pushDataToCloud();
+        syncHeaderAndSettings();
+        showToast('PRO版が解放され、クラウド同期が有効になりました！');
+
+      } else {
+        // Login mode
+        const userCred = await signInWithEmailAndPassword(auth, email, password);
+        const uid = userCred.user.uid;
+        state.pro.uid = uid;
+        state.pro.email = email;
+        const restored = await pullDataFromCloud(uid);
+        if (restored && state.pro.isPro) {
+          showToast('PROアカウントにログインし、データを復元しました！');
+        } else {
+          showToast('ログインしましたがPROライセンスが見つかりません');
+        }
       }
-      if (cond === '微妙') {
-        return '<svg viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.7" stroke-linejoin="round"><polygon points="12 3.5 21.5 20 2.5 20"></polygon></svg>';
+    } catch (err) {
+      console.warn(err);
+      if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password') {
+        showToast('メールアドレスまたはパスワードが正しくありません');
+      } else if (err.code === 'auth/operation-not-allowed') {
+        showToast('FirebaseのAuthenticationで「メール/パスワード」を有効にしてください');
+      } else if (err.code === 'auth/unauthorized-domain') {
+        showToast('Firebaseの承認済みドメインに ks19910514-prog.github.io を追加してください');
+      } else if (err.code === 'permission-denied') {
+        showToast('Firestoreのセキュリティルール設定を確認してください');
+      } else {
+        showToast('認証エラー：' + (err.message || '通信状況を確認してください'));
       }
-      if (cond === '不調') {
-        return '<svg viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2.8" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"></line><line x1="19" y1="5" x2="5" y2="19"></line></svg>';
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  };
+
+  window.handleProLogout = async function () {
+    try {
+      if (firebaseReady && auth) {
+        await signOut(auth);
       }
+    } catch (e) {
+      console.warn(e);
+    }
+    state.pro = { isPro: false, email: '', serialCode: '', uid: '' };
+    persistProState();
+    syncHeaderAndSettings();
+    showToast('ログアウトしました');
+  };
+
+  /* ------------------------------------------------------------------------
+     CONDITION GEOMETRIC SVG ICONS
+     ------------------------------------------------------------------------ */
+  function getConditionSvg(cond) {
+    if (cond === '絶好調') {
       return '<svg viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><circle cx="12" cy="12" r="9.5"></circle><circle cx="12" cy="12" r="4.8"></circle></svg>';
     }
-
-    /* ------------------------------------------------------------------------
-       500-CHAR MAXLENGTH & PASSIVE COUNTER (JAPANESE IME FRIENDLY)
-       ------------------------------------------------------------------------ */
-    function enforceTextareaLimits() {
-      document.querySelectorAll('textarea').forEach((ta) => {
-        ta.maxLength = MAX_CHARS;
-        ta.setAttribute('maxlength', String(MAX_CHARS));
-      });
+    if (cond === '好調') {
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.7"><circle cx="12" cy="12" r="9"></circle></svg>';
     }
-
-    function updateCounterDisplay(textarea) {
-      if (!textarea) return;
-      const counterId = textarea.dataset.counter;
-      const counterEl = counterId ? document.getElementById(counterId) : null;
-      if (!counterEl) return;
-
-      const len = textarea.value.length;
-      counterEl.textContent = `${len} / ${MAX_CHARS}文字`;
-      counterEl.classList.remove('near-limit', 'over-limit');
-      if (len > MAX_CHARS) {
-        counterEl.classList.add('over-limit');
-      } else if (len >= 450) {
-        counterEl.classList.add('near-limit');
-      }
+    if (cond === '微妙') {
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.7" stroke-linejoin="round"><polygon points="12 3.5 21.5 20 2.5 20"></polygon></svg>';
     }
-
-    function bindPassiveCounter(textarea) {
-      if (!textarea) return;
-      textarea.addEventListener('input', () => updateCounterDisplay(textarea));
-      textarea.addEventListener('compositionend', () => updateCounterDisplay(textarea));
+    if (cond === '不調') {
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2.8" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"></line><line x1="19" y1="5" x2="5" y2="19"></line></svg>';
     }
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><circle cx="12" cy="12" r="9.5"></circle><circle cx="12" cy="12" r="4.8"></circle></svg>';
+  }
 
-    function refreshAllCounters() {
-      enforceTextareaLimits();
-      document.querySelectorAll('textarea[data-counter]').forEach(updateCounterDisplay);
+  /* ------------------------------------------------------------------------
+     500-CHAR MAXLENGTH & PASSIVE COUNTER
+     ------------------------------------------------------------------------ */
+  function enforceTextareaLimits() {
+    document.querySelectorAll('textarea').forEach((ta) => {
+      ta.maxLength = MAX_CHARS;
+      ta.setAttribute('maxlength', String(MAX_CHARS));
+    });
+  }
+
+  function updateCounterDisplay(textarea) {
+    if (!textarea) return;
+    const counterId = textarea.dataset.counter;
+    const counterEl = counterId ? document.getElementById(counterId) : null;
+    if (!counterEl) return;
+
+    const len = textarea.value.length;
+    counterEl.textContent = `${len} / ${MAX_CHARS}文字`;
+    counterEl.classList.remove('near-limit', 'over-limit');
+    if (len > MAX_CHARS) {
+      counterEl.classList.add('over-limit');
+    } else if (len >= 450) {
+      counterEl.classList.add('near-limit');
     }
+  }
 
-    /* ------------------------------------------------------------------------
-       LOCAL STORAGE & PROFILE MANAGEMENT
-       ------------------------------------------------------------------------ */
-    function normalizeActivityType(type) {
-      if (type === '試合' || type === '自主練') return type;
-      return '練習';
-    }
+  function bindPassiveCounter(textarea) {
+    if (!textarea) return;
+    textarea.addEventListener('input', () => updateCounterDisplay(textarea));
+    textarea.addEventListener('compositionend', () => updateCounterDisplay(textarea));
+  }
 
-    function loadData() {
-      try {
-        const rawLogs = localStorage.getItem(STORAGE_KEYS.LOGS) ||
-                        localStorage.getItem('soccer_note_logs_v10') ||
-                        localStorage.getItem('soccer_note_logs_v8') ||
-                        localStorage.getItem('soccer_note_logs_v7') ||
-                        localStorage.getItem('soccer_note_logs_v6');
-        if (rawLogs) {
-          const parsed = JSON.parse(rawLogs);
-          if (Array.isArray(parsed)) {
-            state.logs = parsed.map((item) => Object.assign({}, item, {
-              activityType: normalizeActivityType(item.activityType)
-            }));
-          }
+  function refreshAllCounters() {
+    enforceTextareaLimits();
+    document.querySelectorAll('textarea[data-counter]').forEach(updateCounterDisplay);
+  }
+
+  /* ------------------------------------------------------------------------
+     LOCAL STORAGE & PROFILE MANAGEMENT
+     ------------------------------------------------------------------------ */
+  function normalizeActivityType(type) {
+    if (type === '試合' || type === '自主練') return type;
+    return '練習';
+  }
+
+  function loadData() {
+    try {
+      const rawLogs = localStorage.getItem(STORAGE_KEYS.LOGS);
+      if (rawLogs) {
+        const parsed = JSON.parse(rawLogs);
+        if (Array.isArray(parsed)) {
+          state.logs = parsed.map((item) => Object.assign({}, item, {
+            activityType: normalizeActivityType(item.activityType)
+          }));
         }
-      } catch (e) {
-        console.warn(e);
       }
+    } catch (e) { console.warn(e); }
 
-      try {
-        const rawProf = localStorage.getItem(STORAGE_KEYS.PROFILE) ||
-                        localStorage.getItem('soccer_note_profile_v10') ||
-                        localStorage.getItem('soccer_note_profile_v8') ||
-                        localStorage.getItem('soccer_note_profile_v7') ||
-                        localStorage.getItem('soccer_note_profile_v6');
-        if (rawProf) {
-          const parsedP = JSON.parse(rawProf);
-          if (parsedP.liftingBest !== undefined && parsedP.liftingCount === undefined) {
-            parsedP.liftingCount = parsedP.liftingBest;
-          }
-          if (parsedP.liftingPrevBest !== undefined && parsedP.liftingPrevCount === undefined) {
-            parsedP.liftingPrevCount = parsedP.liftingPrevBest;
-          }
-          state.profile = Object.assign({}, state.profile, parsedP);
-          if (!Array.isArray(state.profile.liftingHistory)) {
-            state.profile.liftingHistory = [];
-          }
-        }
-      } catch (e) {
-        console.warn(e);
-      }
-
-      const curYm = getCurrentMonthISO();
-      state.pdfSingleMonth = curYm;
-      state.pdfSelectedMonths = [curYm];
-    }
-
-    function persistLogs() {
-      try {
-        localStorage.setItem(STORAGE_KEYS.LOGS, JSON.stringify(state.logs));
-      } catch (e) {
-        console.warn(e);
-      }
-    }
-
-    function persistProfile() {
-      try {
-        localStorage.setItem(STORAGE_KEYS.PROFILE, JSON.stringify(state.profile));
-      } catch (e) {
-        console.warn(e);
-      }
-    }
-
-    function applyLiftingUpdate(newCount, achievedDate) {
-      const val = Math.max(0, Math.floor(Number(newCount) || 0));
-      const oldVal = Number(state.profile.liftingCount) || 0;
-      const dateStr = achievedDate || getTodayISO();
-      const ymStr = dateStr.slice(0, 7);
-
-      if (val > 0) {
-        const prev = oldVal > 0 && val !== oldVal ? oldVal : state.profile.liftingPrevCount;
-        state.profile.liftingPrevCount = prev !== undefined ? prev : null;
-        state.profile.liftingCount = val;
-        state.profile.liftingUpdatedDate = dateStr;
-        state.profile.liftingUpdatedMonth = ymStr;
-
+    try {
+      const rawProf = localStorage.getItem(STORAGE_KEYS.PROFILE);
+      if (rawProf) {
+        const parsedP = JSON.parse(rawProf);
+        state.profile = Object.assign({}, state.profile, parsedP);
         if (!Array.isArray(state.profile.liftingHistory)) {
           state.profile.liftingHistory = [];
         }
-        state.profile.liftingHistory.push({
-          count: val,
-          prevCount: oldVal > 0 && val > oldVal ? oldVal : null,
-          date: dateStr,
-          month: ymStr
-        });
+      }
+    } catch (e) { console.warn(e); }
+
+    try {
+      const rawPro = localStorage.getItem(STORAGE_KEYS.PRO_STATE);
+      if (rawPro) {
+        state.pro = Object.assign({}, state.pro, JSON.parse(rawPro));
+      }
+    } catch (e) { console.warn(e); }
+
+    const curYm = getCurrentMonthISO();
+    state.pdfSingleMonth = curYm;
+    state.pdfSelectedMonths = [curYm];
+  }
+
+  function persistLogs(syncCloud = true) {
+    try {
+      localStorage.setItem(STORAGE_KEYS.LOGS, JSON.stringify(state.logs));
+    } catch (e) { console.warn(e); }
+    if (syncCloud) pushDataToCloud();
+  }
+
+  function persistProfile(syncCloud = true) {
+    try {
+      localStorage.setItem(STORAGE_KEYS.PROFILE, JSON.stringify(state.profile));
+    } catch (e) { console.warn(e); }
+    if (syncCloud) pushDataToCloud();
+  }
+
+  function persistProState() {
+    try {
+      localStorage.setItem(STORAGE_KEYS.PRO_STATE, JSON.stringify(state.pro));
+    } catch (e) { console.warn(e); }
+  }
+
+  function applyLiftingUpdate(newCount, achievedDate) {
+    const val = Math.max(0, Math.floor(Number(newCount) || 0));
+    const oldVal = Number(state.profile.liftingCount) || 0;
+    const dateStr = achievedDate || getTodayISO();
+    const ymStr = dateStr.slice(0, 7);
+
+    if (val > 0) {
+      const prev = oldVal > 0 && val !== oldVal ? oldVal : state.profile.liftingPrevCount;
+      state.profile.liftingPrevCount = prev !== undefined ? prev : null;
+      state.profile.liftingCount = val;
+      state.profile.liftingUpdatedDate = dateStr;
+      state.profile.liftingUpdatedMonth = ymStr;
+
+      if (!Array.isArray(state.profile.liftingHistory)) {
+        state.profile.liftingHistory = [];
+      }
+      state.profile.liftingHistory.push({
+        count: val,
+        prevCount: oldVal > 0 && val > oldVal ? oldVal : null,
+        date: dateStr,
+        month: ymStr
+      });
+    } else {
+      state.profile.liftingCount = 0;
+      state.profile.liftingPrevCount = null;
+      state.profile.liftingUpdatedDate = '';
+      state.profile.liftingUpdatedMonth = '';
+    }
+  }
+
+  function syncHeaderAndSettings() {
+    const totalEl = document.getElementById('header-total-count');
+    if (totalEl) totalEl.textContent = `${state.logs.length}件`;
+
+    const planBadge = document.getElementById('header-plan-badge');
+    const pdfLock = document.getElementById('pdf-lock-icon');
+    const proCard = document.getElementById('pro-license-card');
+    const lockedView = document.getElementById('pro-locked-view');
+    const unlockedView = document.getElementById('pro-unlocked-view');
+
+    if (state.pro.isPro) {
+      if (planBadge) {
+        planBadge.className = 'plan-status-pill is-pro';
+        planBadge.innerHTML = '<span>PRO 同期中</span>';
+      }
+      if (pdfLock) pdfLock.style.display = 'none';
+      if (proCard) proCard.classList.add('is-unlocked');
+      if (lockedView) lockedView.style.display = 'none';
+      if (unlockedView) unlockedView.style.display = 'block';
+      const emailEl = document.getElementById('pro-user-email');
+      const serialEl = document.getElementById('pro-user-serial');
+      if (emailEl) emailEl.textContent = state.pro.email || '認証済み';
+      if (serialEl) serialEl.textContent = state.pro.serialCode || '-';
+    } else {
+      if (planBadge) {
+        planBadge.className = 'plan-status-pill is-free';
+        planBadge.innerHTML = `<span>FREE (${state.logs.length}/${FREE_RECORD_LIMIT}件)</span>`;
+      }
+      if (pdfLock) pdfLock.style.display = 'inline';
+      if (proCard) proCard.classList.remove('is-unlocked');
+      if (lockedView) lockedView.style.display = 'block';
+      if (unlockedView) unlockedView.style.display = 'none';
+    }
+
+    const playerEl = document.getElementById('header-player-name');
+    if (playerEl) {
+      const name = (state.profile.playerName || '').trim();
+      playerEl.textContent = name || '選手名未設定';
+    }
+
+    const teamEl = document.getElementById('header-team-name');
+    if (teamEl) {
+      const team = (state.profile.teamName || '').trim();
+      if (team) {
+        teamEl.textContent = team;
+        teamEl.style.display = 'inline-block';
       } else {
-        state.profile.liftingCount = 0;
-        state.profile.liftingPrevCount = null;
-        state.profile.liftingUpdatedDate = '';
-        state.profile.liftingUpdatedMonth = '';
+        teamEl.textContent = '';
+        teamEl.style.display = 'none';
       }
     }
 
-    function syncHeaderAndSettings() {
-      const totalEl = document.getElementById('header-total-count');
-      if (totalEl) totalEl.textContent = `${state.logs.length}件`;
-
-      const playerEl = document.getElementById('header-player-name');
-      if (playerEl) {
-        const name = (state.profile.playerName || '').trim();
-        playerEl.textContent = name || '選手名未設定';
-      }
-
-      const teamEl = document.getElementById('header-team-name');
-      if (teamEl) {
-        const team = (state.profile.teamName || '').trim();
-        if (team) {
-          teamEl.textContent = team;
-          teamEl.style.display = 'inline-block';
-        } else {
-          teamEl.textContent = '';
-          teamEl.style.display = 'none';
-        }
-      }
-
-      const liftEl = document.getElementById('header-lifting-value');
-      if (liftEl) {
-        const rec = Number(state.profile.liftingCount) || 0;
-        liftEl.textContent = rec > 0 ? `${rec}回` : '未記録';
-      }
-
-      const sName = document.getElementById('setting-player-name');
-      const sTeam = document.getElementById('setting-team-name');
-      if (sName) sName.value = state.profile.playerName || '';
-      if (sTeam) sTeam.value = state.profile.teamName || '';
+    const liftEl = document.getElementById('header-lifting-value');
+    if (liftEl) {
+      const rec = Number(state.profile.liftingCount) || 0;
+      liftEl.textContent = rec > 0 ? `${rec}回` : '未記録';
     }
 
-    /* ------------------------------------------------------------------------
-       TAB NAVIGATION
-       ------------------------------------------------------------------------ */
-    window.switchTab = function (tabId) {
-      state.activeTab = tabId;
+    const sName = document.getElementById('setting-player-name');
+    const sTeam = document.getElementById('setting-team-name');
+    if (sName) sName.value = state.profile.playerName || '';
+    if (sTeam) sTeam.value = state.profile.teamName || '';
+  }
 
-      document.querySelectorAll('.tab-panel').forEach((el) => {
-        const isTarget = el.id === tabId;
-        el.classList.toggle('active', isTarget);
-        el.style.display = isTarget ? 'block' : 'none';
-      });
+  /* ------------------------------------------------------------------------
+     TAB NAVIGATION (WITH PDF PRO GATE)
+     ------------------------------------------------------------------------ */
+  window.switchTab = function (tabId) {
+    if (tabId === 'tab-pdf' && !state.pro.isPro) {
+      openProGateModal(
+        'PDF提出はPRO版限定機能です',
+        'コーチ提出用A4レポートPDFの作成機能は、PRO版（シリアルコード認証）で解放されます。「設定」画面からシリアルコードを入力してください。'
+      );
+      return;
+    }
 
-      document.querySelectorAll('.tabbar-item').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.tab === tabId);
-      });
+    state.activeTab = tabId;
 
-      if (tabId === 'tab-input') {
-        enforceTextareaLimits();
-      } else if (tabId === 'tab-list') {
-        renderRecordList();
-      } else if (tabId === 'tab-pdf') {
-        populateMonthControls();
-        renderPdfTab();
-      } else if (tabId === 'tab-settings') {
-        syncHeaderAndSettings();
-      }
+    document.querySelectorAll('.tab-panel').forEach((el) => {
+      const isTarget = el.id === tabId;
+      el.classList.toggle('active', isTarget);
+      el.style.display = isTarget ? 'block' : 'none';
+    });
 
-      window.scrollTo({ top: 0, behavior: 'auto' });
-    };
+    document.querySelectorAll('.tabbar-item').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.tab === tabId);
+    });
 
-    /* ------------------------------------------------------------------------
-       LIFTING RECORD QUICK-UPDATE MODAL
-       ------------------------------------------------------------------------ */
-    window.openLiftingModal = function () {
-      const modal = document.getElementById('lifting-modal');
-      const input = document.getElementById('modal-lifting-input');
-      const dateInp = document.getElementById('modal-lifting-date');
-      if (!modal || !input) return;
-      const current = Number(state.profile.liftingCount) || 0;
-      input.value = current > 0 ? String(current) : '';
-      if (dateInp) dateInp.value = getTodayISO();
-      modal.classList.add('open');
-      setTimeout(() => input.focus(), 60);
-    };
-
-    window.closeLiftingModal = function () {
-      const modal = document.getElementById('lifting-modal');
-      if (modal) modal.classList.remove('open');
-    };
-
-    window.saveLiftingRecord = function () {
-      const input = document.getElementById('modal-lifting-input');
-      const dateInp = document.getElementById('modal-lifting-date');
-      if (!input) return;
-      const raw = input.value.trim();
-      if (raw === '' || isNaN(Number(raw)) || Number(raw) < 0) {
-        showToast('正しい回数を入力してください');
-        return;
-      }
-      const dateStr = (dateInp && dateInp.value) ? dateInp.value : getTodayISO();
-      applyLiftingUpdate(Number(raw), dateStr);
-      persistProfile();
+    if (tabId === 'tab-input') {
+      enforceTextareaLimits();
+    } else if (tabId === 'tab-list') {
+      renderRecordList();
+    } else if (tabId === 'tab-pdf') {
+      populateMonthControls();
+      renderPdfTab();
+    } else if (tabId === 'tab-settings') {
       syncHeaderAndSettings();
-      closeLiftingModal();
-      if (state.activeTab === 'tab-pdf') {
-        populateMonthControls();
-        renderPdfTab();
-      }
-      showToast(`リフティング最高記録を ${state.profile.liftingCount}回 に更新しました！`);
-    };
-
-    /* ------------------------------------------------------------------------
-       TAB 1: DAILY RECORD ENTRY
-       ------------------------------------------------------------------------ */
-    window.selectActivityType = function (val) {
-      state.activityType = normalizeActivityType(val);
-      document.querySelectorAll('#activity-type-group .activity-option').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.value === state.activityType);
-      });
-    };
-
-    window.selectCondition = function (val) {
-      state.condition = val;
-      document.querySelectorAll('#condition-group .cond-card-btn').forEach((btn) => {
-        btn.classList.toggle('cond-active', btn.dataset.value === val);
-      });
-    };
-
-    function resetNoteForm() {
-      document.getElementById('inp-date').value = getTodayISO();
-      selectActivityType('練習');
-      selectCondition('絶好調');
-      document.getElementById('inp-focus').value = '';
-      document.getElementById('inp-success').value = '';
-      document.getElementById('inp-fail').value = '';
-      document.getElementById('inp-next').value = '';
-      document.getElementById('inp-memo').value = '';
-      document.getElementById('inp-parent').value = '';
-      refreshAllCounters();
     }
 
-    function validateLength500(fields) {
-      for (let i = 0; i < fields.length; i++) {
-        const f = fields[i];
-        if (f.el.value.length > MAX_CHARS) {
-          showToast(`「${f.label}」は${MAX_CHARS}文字以内で入力してください（現在${f.el.value.length}文字）`);
-          f.el.focus();
-          return false;
-        }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  };
+
+  /* ------------------------------------------------------------------------
+     LIFTING RECORD QUICK-UPDATE MODAL
+     ------------------------------------------------------------------------ */
+  window.openLiftingModal = function () {
+    const modal = document.getElementById('lifting-modal');
+    const input = document.getElementById('modal-lifting-input');
+    const dateInp = document.getElementById('modal-lifting-date');
+    if (!modal || !input) return;
+    const current = Number(state.profile.liftingCount) || 0;
+    input.value = current > 0 ? String(current) : '';
+    if (dateInp) dateInp.value = getTodayISO();
+    modal.classList.add('open');
+    setTimeout(() => input.focus(), 60);
+  };
+
+  window.closeLiftingModal = function () {
+    const modal = document.getElementById('lifting-modal');
+    if (modal) modal.classList.remove('open');
+  };
+
+  window.saveLiftingRecord = function () {
+    const input = document.getElementById('modal-lifting-input');
+    const dateInp = document.getElementById('modal-lifting-date');
+    if (!input) return;
+    const raw = input.value.trim();
+    if (raw === '' || isNaN(Number(raw)) || Number(raw) < 0) {
+      showToast('正しい回数を入力してください');
+      return;
+    }
+    const dateStr = (dateInp && dateInp.value) ? dateInp.value : getTodayISO();
+    applyLiftingUpdate(Number(raw), dateStr);
+    persistProfile(true);
+    syncHeaderAndSettings();
+    closeLiftingModal();
+    if (state.activeTab === 'tab-pdf') {
+      populateMonthControls();
+      renderPdfTab();
+    }
+    showToast(`リフティング最高記録を ${state.profile.liftingCount}回 に更新しました！`);
+  };
+
+  /* ------------------------------------------------------------------------
+     TAB 1: DAILY RECORD ENTRY (WITH FREE 10-RECORD LIMIT)
+     ------------------------------------------------------------------------ */
+  window.selectActivityType = function (val) {
+    state.activityType = normalizeActivityType(val);
+    document.querySelectorAll('#activity-type-group .activity-option').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.value === state.activityType);
+    });
+  };
+
+  window.selectCondition = function (val) {
+    state.condition = val;
+    document.querySelectorAll('#condition-group .cond-card-btn').forEach((btn) => {
+      btn.classList.toggle('cond-active', btn.dataset.value === val);
+    });
+  };
+
+  function resetNoteForm() {
+    document.getElementById('inp-date').value = getTodayISO();
+    selectActivityType('練習');
+    selectCondition('絶好調');
+    document.getElementById('inp-focus').value = '';
+    document.getElementById('inp-success').value = '';
+    document.getElementById('inp-fail').value = '';
+    document.getElementById('inp-next').value = '';
+    document.getElementById('inp-memo').value = '';
+    document.getElementById('inp-parent').value = '';
+    refreshAllCounters();
+  }
+
+  function validateLength500(fields) {
+    for (let i = 0; i < fields.length; i++) {
+      const f = fields[i];
+      if (f.el.value.length > MAX_CHARS) {
+        showToast(`「${f.label}」は${MAX_CHARS}文字以内で入力してください（現在${f.el.value.length}文字）`);
+        f.el.focus();
+        return false;
       }
-      return true;
+    }
+    return true;
+  }
+
+  window.saveLog = function (e) {
+    e.preventDefault();
+
+    if (!state.pro.isPro && state.logs.length >= FREE_RECORD_LIMIT) {
+      openProGateModal(
+        '無料版の記録上限（10件）に達しました',
+        '無料版では最大10件まで記録を保存できます。シリアルコード認証でPRO版を解放すると、件数無制限＆クラウド同期でずっと記録を残せます。'
+      );
+      return;
     }
 
-    window.saveLog = function (e) {
-      e.preventDefault();
+    const focusEl = document.getElementById('inp-focus');
+    const successEl = document.getElementById('inp-success');
+    const failEl = document.getElementById('inp-fail');
+    const nextEl = document.getElementById('inp-next');
+    const memoEl = document.getElementById('inp-memo');
+    const parentEl = document.getElementById('inp-parent');
 
-      const focusEl = document.getElementById('inp-focus');
-      const successEl = document.getElementById('inp-success');
-      const failEl = document.getElementById('inp-fail');
-      const nextEl = document.getElementById('inp-next');
-      const memoEl = document.getElementById('inp-memo');
-      const parentEl = document.getElementById('inp-parent');
+    const lengthCheckOk = validateLength500([
+      { el: focusEl, label: '01. 意識したこと' },
+      { el: successEl, label: '02. 成功したこと' },
+      { el: failEl, label: '03. 失敗したこと' },
+      { el: nextEl, label: '04. 次どうするか' },
+      { el: memoEl, label: '05. メモ・試合結果' },
+      { el: parentEl, label: '保護者からのコメント' }
+    ]);
+    if (!lengthCheckOk) return;
 
-      const lengthCheckOk = validateLength500([
-        { el: focusEl, label: '01. 意識したこと' },
-        { el: successEl, label: '02. 成功したこと' },
-        { el: failEl, label: '03. 失敗したこと' },
-        { el: nextEl, label: '04. 次どうするか' },
-        { el: memoEl, label: '05. メモ・試合結果' },
-        { el: parentEl, label: '保護者からのコメント' }
-      ]);
-      if (!lengthCheckOk) return;
+    const dateVal = document.getElementById('inp-date').value || getTodayISO();
+    const focusVal = focusEl.value.trim();
+    const successVal = successEl.value.trim();
+    const failureVal = failEl.value.trim();
+    const nextVal = nextEl.value.trim();
+    const memoVal = memoEl.value.trim();
+    const parentVal = parentEl.value.trim();
 
-      const dateVal = document.getElementById('inp-date').value || getTodayISO();
-      const focusVal = focusEl.value.trim();
-      const successVal = successEl.value.trim();
-      const failureVal = failEl.value.trim();
-      const nextVal = nextEl.value.trim();
-      const memoVal = memoEl.value.trim();
-      const parentVal = parentEl.value.trim();
+    if (!focusVal) { showToast('「01. 意識したこと」を入力してください'); focusEl.focus(); return; }
+    if (!successVal) { showToast('「02. 成功したこと」を入力してください'); successEl.focus(); return; }
+    if (!failureVal) { showToast('「03. 失敗したこと」を入力してください'); failEl.focus(); return; }
+    if (!nextVal) { showToast('「04. 次どうするか」を入力してください'); nextEl.focus(); return; }
 
-      if (!focusVal) {
-        showToast('「01. 意識したこと」を入力してください');
-        focusEl.focus();
-        return;
+    const entry = {
+      id: 'note_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+      date: dateVal,
+      activityType: normalizeActivityType(state.activityType),
+      condition: state.condition,
+      focus: focusVal,
+      success: successVal,
+      failure: failureVal,
+      next: nextVal,
+      memo: memoVal,
+      parentComment: parentVal,
+      createdAt: Date.now()
+    };
+
+    state.logs.unshift(entry);
+    persistLogs(true);
+    syncHeaderAndSettings();
+    const ym = dateVal.slice(0, 7);
+    state.expandedMonths[ym] = true;
+    if (!state.pdfSelectedMonths.includes(ym)) {
+      state.pdfSelectedMonths.push(ym);
+    }
+    resetNoteForm();
+    window.setListFilter('すべて');
+    showToast('サッカーノートを保存しました！');
+    window.switchTab('tab-list');
+  };
+
+  /* ------------------------------------------------------------------------
+     TAB 2: RECORD HISTORY & EDIT / DELETE MODALS
+     ------------------------------------------------------------------------ */
+  window.setListFilter = function (filterVal) {
+    state.listFilter = filterVal;
+    document.querySelectorAll('#list-filter-bar .filter-tab-btn').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.filter === filterVal);
+    });
+    renderRecordList();
+  };
+
+  window.toggleMonthAccordion = function (ym) {
+    state.expandedMonths[ym] = !state.expandedMonths[ym];
+    renderRecordList();
+  };
+
+  window.toggleAllAccordions = function () {
+    const keys = Object.keys(state.expandedMonths);
+    if (keys.length === 0) return;
+    const shouldOpen = keys.some((k) => !state.expandedMonths[k]);
+    keys.forEach((k) => {
+      state.expandedMonths[k] = shouldOpen;
+    });
+    renderRecordList();
+  };
+
+  window.selectEditActivity = function (val) {
+    state.editActivityType = normalizeActivityType(val);
+    document.querySelectorAll('#edit-activity-group .activity-option').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.value === state.editActivityType);
+    });
+  };
+
+  window.selectEditCondition = function (val) {
+    state.editCondition = val;
+    document.querySelectorAll('#edit-condition-group .cond-card-btn').forEach((btn) => {
+      btn.classList.toggle('cond-active', btn.dataset.value === val);
+    });
+  };
+
+  window.openEditModal = function (id) {
+    const item = state.logs.find((x) => x.id === id);
+    if (!item) return;
+
+    state.editingId = item.id;
+    document.getElementById('edit-date').value = item.date || getTodayISO();
+    window.selectEditActivity(normalizeActivityType(item.activityType));
+    window.selectEditCondition(item.condition || '絶好調');
+    document.getElementById('edit-focus').value = item.focus || '';
+    document.getElementById('edit-success').value = item.success || '';
+    document.getElementById('edit-fail').value = item.failure || '';
+    document.getElementById('edit-next').value = item.next || '';
+    document.getElementById('edit-memo').value = item.memo || '';
+    document.getElementById('edit-parent').value = item.parentComment || '';
+    refreshAllCounters();
+
+    document.getElementById('edit-modal').classList.add('open');
+  };
+
+  window.closeEditModal = function () {
+    state.editingId = null;
+    document.getElementById('edit-modal').classList.remove('open');
+  };
+
+  window.saveEditedLog = function () {
+    if (!state.editingId) return;
+    const idx = state.logs.findIndex((x) => x.id === state.editingId);
+    if (idx === -1) return;
+
+    const focusEl = document.getElementById('edit-focus');
+    const successEl = document.getElementById('edit-success');
+    const failEl = document.getElementById('edit-fail');
+    const nextEl = document.getElementById('edit-next');
+    const memoEl = document.getElementById('edit-memo');
+    const parentEl = document.getElementById('edit-parent');
+
+    const lengthCheckOk = validateLength500([
+      { el: focusEl, label: '01. 意識したこと' },
+      { el: successEl, label: '02. 成功したこと' },
+      { el: failEl, label: '03. 失敗したこと' },
+      { el: nextEl, label: '04. 次どうするか' },
+      { el: memoEl, label: '05. メモ・試合結果' },
+      { el: parentEl, label: '保護者からのコメント' }
+    ]);
+    if (!lengthCheckOk) return;
+
+    const dateVal = document.getElementById('edit-date').value || getTodayISO();
+    const focusVal = focusEl.value.trim();
+    const successVal = successEl.value.trim();
+    const failureVal = failEl.value.trim();
+    const nextVal = nextEl.value.trim();
+    const memoVal = memoEl.value.trim();
+    const parentVal = parentEl.value.trim();
+
+    if (!focusVal || !successVal || !failureVal || !nextVal) {
+      showToast('必須項目（01〜04）を入力してください');
+      return;
+    }
+
+    state.logs[idx] = Object.assign({}, state.logs[idx], {
+      date: dateVal,
+      activityType: normalizeActivityType(state.editActivityType),
+      condition: state.editCondition,
+      focus: focusVal,
+      success: successVal,
+      failure: failureVal,
+      next: nextVal,
+      memo: memoVal,
+      parentComment: parentVal,
+      updatedAt: Date.now()
+    });
+
+    persistLogs(true);
+    state.expandedMonths[dateVal.slice(0, 7)] = true;
+    window.closeEditModal();
+    window.setListFilter('すべて');
+    showToast('記録を更新しました');
+  };
+
+  window.deleteLog = function (id) {
+    state.pendingDeleteId = id;
+    const modal = document.getElementById('delete-modal');
+    if (modal) modal.classList.add('open');
+  };
+
+  window.closeDeleteModal = function () {
+    state.pendingDeleteId = null;
+    const modal = document.getElementById('delete-modal');
+    if (modal) modal.classList.remove('open');
+  };
+
+  window.confirmDeleteLog = function () {
+    if (!state.pendingDeleteId) return;
+    state.logs = state.logs.filter((x) => x.id !== state.pendingDeleteId);
+    persistLogs(true);
+    syncHeaderAndSettings();
+    window.closeDeleteModal();
+    renderRecordList();
+    showToast('記録を削除しました');
+  };
+
+  window.openClearModal = function () {
+    const modal = document.getElementById('clear-modal');
+    if (modal) modal.classList.add('open');
+  };
+
+  window.closeClearModal = function () {
+    const modal = document.getElementById('clear-modal');
+    if (modal) modal.classList.remove('open');
+  };
+
+  window.confirmClearAll = function () {
+    state.logs = [];
+    state.expandedMonths = {};
+    persistLogs(true);
+    syncHeaderAndSettings();
+    window.closeClearModal();
+    renderRecordList();
+    populateMonthControls();
+    renderPdfTab();
+    showToast('すべての記録を削除しました');
+  };
+
+  window.handleBackdropClick = function (e, modalId) {
+    if (e.target && e.target.id === modalId) {
+      const el = document.getElementById(modalId);
+      if (el) el.classList.remove('open');
+    }
+  };
+
+  function typeClass(t) {
+    if (t === '試合') return 'match';
+    if (t === '自主練') return 'self';
+    return 'practice';
+  }
+
+  function cardTypeClass(t) {
+    if (t === '試合') return 'card-match';
+    if (t === '自主練') return 'card-self';
+    return 'card-practice';
+  }
+
+  function sheetTypeClass(t) {
+    if (t === '試合') return 'st-match';
+    if (t === '自主練') return 'st-self';
+    return 'st-practice';
+  }
+
+  function condClass(c) {
+    if (c === '絶好調') return 'c-best';
+    if (c === '好調') return 'c-good';
+    if (c === '微妙') return 'c-meh';
+    if (c === '不調') return 'c-bad';
+    return 'c-best';
+  }
+
+  function sheetCondClass(c) {
+    if (c === '絶好調') return 'sc-best';
+    if (c === '好調') return 'sc-good';
+    if (c === '微妙') return 'sc-meh';
+    if (c === '不調') return 'sc-bad';
+    return 'sc-best';
+  }
+
+  function renderRecordList() {
+    const mount = document.getElementById('records-list-mount');
+    if (!mount) return;
+
+    const filtered = state.logs.filter((log) => {
+      if (state.listFilter === 'すべて') return true;
+      return normalizeActivityType(log.activityType) === state.listFilter;
+    });
+
+    if (filtered.length === 0) {
+      const emptyHint = state.logs.length > 0 && state.listFilter !== 'すべて'
+        ? `「${esc(state.listFilter)}」の記録がありません。「すべて」を押すと全${state.logs.length}件が表示されます。`
+        : '「記録入力」タブから今日の振り返りを書いてみよう！';
+      mount.innerHTML = `
+        <div class="empty-box">
+          <div style="font-weight:800; color:#334155; margin-bottom:4px;">表示する記録がありません</div>
+          <div style="font-size:12px;">${emptyHint}</div>
+        </div>
+      `;
+      return;
+    }
+
+    const sorted = [...filtered].sort((a, b) => {
+      if (a.date !== b.date) return b.date.localeCompare(a.date);
+      return (b.createdAt || 0) - (a.createdAt || 0);
+    });
+
+    const grouped = {};
+    const monthKeys = [];
+    sorted.forEach((log) => {
+      const ym = (log.date || getTodayISO()).slice(0, 7);
+      if (!grouped[ym]) {
+        grouped[ym] = [];
+        monthKeys.push(ym);
       }
-      if (!successVal) {
-        showToast('「02. 成功したこと」を入力してください');
-        successEl.focus();
-        return;
+      grouped[ym].push(log);
+    });
+
+    monthKeys.forEach((ym, i) => {
+      if (state.expandedMonths[ym] === undefined) {
+        state.expandedMonths[ym] = i === 0;
       }
-      if (!failureVal) {
-        showToast('「03. 失敗したこと」を入力してください');
-        failEl.focus();
-        return;
+    });
+
+    mount.innerHTML = monthKeys.map((ym) => {
+      const list = grouped[ym];
+      const isOpen = !!state.expandedMonths[ym];
+      const pCnt = list.filter((x) => normalizeActivityType(x.activityType) === '練習').length;
+      const mCnt = list.filter((x) => normalizeActivityType(x.activityType) === '試合').length;
+      const sCnt = list.filter((x) => normalizeActivityType(x.activityType) === '自主練').length;
+
+      const cards = list.map((log) => {
+        const act = normalizeActivityType(log.activityType);
+        const memoStr = log.memo ? esc(log.memo) : '<span class="unfilled-text">未記入</span>';
+        const parentStr = log.parentComment ? esc(log.parentComment) : '<span class="unfilled-text">未記入</span>';
+
+        return `
+          <article class="entry-card ${cardTypeClass(act)}">
+            <div class="entry-top-row">
+              <span class="entry-date">${esc(formatDateJP(log.date))}</span>
+              <div class="entry-btn-group">
+                <button type="button" class="entry-mini-btn" onclick="openEditModal('${esc(log.id)}')"><span>編集</span></button>
+                <button type="button" class="entry-mini-btn danger" onclick="deleteLog('${esc(log.id)}')"><span>削除</span></button>
+              </div>
+            </div>
+            <div class="entry-meta-row">
+              <span class="type-pill ${typeClass(act)}">${esc(act)}</span>
+              <span class="cond-pill ${condClass(log.condition)}">${getConditionSvg(log.condition)}<span>${esc(log.condition)}</span></span>
+            </div>
+            <div class="entry-item c-01">
+              <div class="entry-item-label">01. 意識したこと</div>
+              <div class="entry-item-body">${esc(log.focus)}</div>
+            </div>
+            <div class="entry-item c-02">
+              <div class="entry-item-label">02. 成功したこと</div>
+              <div class="entry-item-body">${esc(log.success)}</div>
+            </div>
+            <div class="entry-item c-03">
+              <div class="entry-item-label">03. 失敗したこと</div>
+              <div class="entry-item-body">${esc(log.failure)}</div>
+            </div>
+            <div class="entry-item c-04">
+              <div class="entry-item-label">04. 次どうするか</div>
+              <div class="entry-item-body">${esc(log.next)}</div>
+            </div>
+            <div class="entry-item c-05">
+              <div class="entry-item-label">05. メモ・試合結果</div>
+              <div class="entry-item-body">${memoStr}</div>
+            </div>
+            <div class="entry-item c-parent">
+              <div class="entry-item-label">保護者からのコメント</div>
+              <div class="entry-item-body">${parentStr}</div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      return `
+        <div class="month-accordion ${isOpen ? 'open' : ''}">
+          <button type="button" class="month-acc-trigger" onclick="toggleMonthAccordion('${esc(ym)}')">
+            <div class="month-acc-top">
+              <div class="month-acc-left">
+                <span class="month-acc-name">${esc(formatMonthJP(ym))}</span>
+                <span class="month-acc-count">${list.length}件</span>
+              </div>
+              <span class="month-acc-arrow">▼</span>
+            </div>
+            <div class="month-acc-pills">
+              <span class="stat-chip sc-practice">練習 ${pCnt}</span>
+              <span class="stat-chip sc-match">試合 ${mCnt}</span>
+              <span class="stat-chip sc-self">自主練 ${sCnt}</span>
+            </div>
+          </button>
+          <div class="month-acc-content">
+            ${cards}
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  /* ------------------------------------------------------------------------
+     TAB 3: DIRECT MULTI-PAGE A4 PDF EXPORT VIA html2pdf.js
+     ------------------------------------------------------------------------ */
+  function getAvailableMonths() {
+    const set = new Set();
+    const curYm = getCurrentMonthISO();
+    set.add(curYm);
+    for (let i = 1; i <= 11; i++) {
+      set.add(shiftMonthISO(curYm, -i));
+    }
+    state.logs.forEach((log) => {
+      if (log.date && log.date.length >= 7) {
+        set.add(log.date.slice(0, 7));
       }
-      if (!nextVal) {
-        showToast('「04. 次どうするか」を入力してください');
-        nextEl.focus();
-        return;
+    });
+    if (state.profile.liftingUpdatedMonth) {
+      set.add(state.profile.liftingUpdatedMonth);
+    }
+    return Array.from(set).sort((a, b) => b.localeCompare(a));
+  }
+
+  function populateMonthControls() {
+    const months = getAvailableMonths();
+
+    const singleSel = document.getElementById('pdf-single-select');
+    if (singleSel) {
+      singleSel.innerHTML = months
+        .map((ym) => `<option value="${esc(ym)}">${esc(formatMonthJP(ym))}</option>`)
+        .join('');
+      if (!months.includes(state.pdfSingleMonth)) state.pdfSingleMonth = months[0];
+      singleSel.value = state.pdfSingleMonth;
+    }
+
+    const cbContainer = document.getElementById('pdf-multi-checkboxes');
+    if (cbContainer) {
+      state.pdfSelectedMonths = state.pdfSelectedMonths.filter((m) => months.includes(m));
+      if (state.pdfSelectedMonths.length === 0) {
+        state.pdfSelectedMonths = [months[0]];
       }
 
-      const entry = {
-        id: 'note_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-        date: dateVal,
-        activityType: normalizeActivityType(state.activityType),
-        condition: state.condition,
-        focus: focusVal,
-        success: successVal,
-        failure: failureVal,
-        next: nextVal,
-        memo: memoVal,
-        parentComment: parentVal,
-        createdAt: Date.now()
-      };
+      cbContainer.innerHTML = months.map((ym) => {
+        const isChecked = state.pdfSelectedMonths.includes(ym);
+        const count = state.logs.filter((l) => (l.date || '').startsWith(ym)).length;
+        return `
+          <label class="month-cb-label ${isChecked ? 'checked' : ''}">
+            <input type="checkbox" value="${esc(ym)}" ${isChecked ? 'checked' : ''} onchange="toggleMultiMonthCheckbox('${esc(ym)}', this.checked)">
+            <span>${esc(formatMonthJP(ym))} (${count})</span>
+          </label>
+        `;
+      }).join('');
+    }
+  }
 
-      state.logs.unshift(entry);
-      persistLogs();
-      syncHeaderAndSettings();
-      const ym = dateVal.slice(0, 7);
-      state.expandedMonths[ym] = true;
+  function getTargetMonthsSorted() {
+    if (state.pdfMode === 'multi') {
+      return [...state.pdfSelectedMonths].sort((a, b) => a.localeCompare(b));
+    }
+    const m = state.pdfSingleMonth || getCurrentMonthISO();
+    return [m];
+  }
+
+  window.setPdfMode = function (mode) {
+    state.pdfMode = mode;
+    document.getElementById('period-btn-single').classList.toggle('active', mode === 'single');
+    document.getElementById('period-btn-multi').classList.toggle('active', mode === 'multi');
+
+    const singleBox = document.getElementById('single-month-box');
+    const multiBox = document.getElementById('multi-month-box');
+
+    if (mode === 'multi') {
+      singleBox.style.display = 'none';
+      multiBox.style.display = 'block';
+    } else {
+      singleBox.style.display = 'block';
+      multiBox.style.display = 'none';
+    }
+
+    populateMonthControls();
+    renderPdfTab();
+  };
+
+  window.handleSingleMonthChange = function (val) {
+    state.pdfSingleMonth = val || getCurrentMonthISO();
+    renderPdfTab();
+  };
+
+  window.toggleMultiMonthCheckbox = function (ym, checked) {
+    if (checked) {
       if (!state.pdfSelectedMonths.includes(ym)) {
         state.pdfSelectedMonths.push(ym);
       }
-      resetNoteForm();
-      setListFilter('すべて');
-      showToast('サッカーノートを保存しました！');
-      switchTab('tab-list');
-    };
-
-    /* ------------------------------------------------------------------------
-       TAB 2: RECORD HISTORY & EDIT / DELETE MODALS
-       ------------------------------------------------------------------------ */
-    window.setListFilter = function (filterVal) {
-      state.listFilter = filterVal;
-      document.querySelectorAll('#list-filter-bar .filter-tab-btn').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.filter === filterVal);
-      });
-      renderRecordList();
-    };
-
-    window.toggleMonthAccordion = function (ym) {
-      state.expandedMonths[ym] = !state.expandedMonths[ym];
-      renderRecordList();
-    };
-
-    window.toggleAllAccordions = function () {
-      const keys = Object.keys(state.expandedMonths);
-      if (keys.length === 0) return;
-      const shouldOpen = keys.some((k) => !state.expandedMonths[k]);
-      keys.forEach((k) => {
-        state.expandedMonths[k] = shouldOpen;
-      });
-      renderRecordList();
-    };
-
-    window.selectEditActivity = function (val) {
-      state.editActivityType = normalizeActivityType(val);
-      document.querySelectorAll('#edit-activity-group .activity-option').forEach((btn) => {
-        btn.classList.toggle('active', btn.dataset.value === state.editActivityType);
-      });
-    };
-
-    window.selectEditCondition = function (val) {
-      state.editCondition = val;
-      document.querySelectorAll('#edit-condition-group .cond-card-btn').forEach((btn) => {
-        btn.classList.toggle('cond-active', btn.dataset.value === val);
-      });
-    };
-
-    window.openEditModal = function (id) {
-      const item = state.logs.find((x) => x.id === id);
-      if (!item) return;
-
-      state.editingId = item.id;
-      document.getElementById('edit-date').value = item.date || getTodayISO();
-      selectEditActivity(normalizeActivityType(item.activityType));
-      selectEditCondition(item.condition || '絶好調');
-      document.getElementById('edit-focus').value = item.focus || '';
-      document.getElementById('edit-success').value = item.success || '';
-      document.getElementById('edit-fail').value = item.failure || '';
-      document.getElementById('edit-next').value = item.next || '';
-      document.getElementById('edit-memo').value = item.memo || '';
-      document.getElementById('edit-parent').value = item.parentComment || '';
-      refreshAllCounters();
-
-      document.getElementById('edit-modal').classList.add('open');
-    };
-
-    window.closeEditModal = function () {
-      state.editingId = null;
-      document.getElementById('edit-modal').classList.remove('open');
-    };
-
-    window.saveEditedLog = function () {
-      if (!state.editingId) return;
-      const idx = state.logs.findIndex((x) => x.id === state.editingId);
-      if (idx === -1) return;
-
-      const focusEl = document.getElementById('edit-focus');
-      const successEl = document.getElementById('edit-success');
-      const failEl = document.getElementById('edit-fail');
-      const nextEl = document.getElementById('edit-next');
-      const memoEl = document.getElementById('edit-memo');
-      const parentEl = document.getElementById('edit-parent');
-
-      const lengthCheckOk = validateLength500([
-        { el: focusEl, label: '01. 意識したこと' },
-        { el: successEl, label: '02. 成功したこと' },
-        { el: failEl, label: '03. 失敗したこと' },
-        { el: nextEl, label: '04. 次どうするか' },
-        { el: memoEl, label: '05. メモ・試合結果' },
-        { el: parentEl, label: '保護者からのコメント' }
-      ]);
-      if (!lengthCheckOk) return;
-
-      const dateVal = document.getElementById('edit-date').value || getTodayISO();
-      const focusVal = focusEl.value.trim();
-      const successVal = successEl.value.trim();
-      const failureVal = failEl.value.trim();
-      const nextVal = nextEl.value.trim();
-      const memoVal = memoEl.value.trim();
-      const parentVal = parentEl.value.trim();
-
-      if (!focusVal || !successVal || !failureVal || !nextVal) {
-        showToast('必須項目（01〜04）を入力してください');
-        return;
-      }
-
-      state.logs[idx] = Object.assign({}, state.logs[idx], {
-        date: dateVal,
-        activityType: normalizeActivityType(state.editActivityType),
-        condition: state.editCondition,
-        focus: focusVal,
-        success: successVal,
-        failure: failureVal,
-        next: nextVal,
-        memo: memoVal,
-        parentComment: parentVal,
-        updatedAt: Date.now()
-      });
-
-      persistLogs();
-      state.expandedMonths[dateVal.slice(0, 7)] = true;
-      closeEditModal();
-      setListFilter('すべて');
-      showToast('記録を更新しました');
-    };
-
-    window.deleteLog = function (id) {
-      state.pendingDeleteId = id;
-      const modal = document.getElementById('delete-modal');
-      if (modal) modal.classList.add('open');
-    };
-
-    window.closeDeleteModal = function () {
-      state.pendingDeleteId = null;
-      const modal = document.getElementById('delete-modal');
-      if (modal) modal.classList.remove('open');
-    };
-
-    window.confirmDeleteLog = function () {
-      if (!state.pendingDeleteId) return;
-      state.logs = state.logs.filter((x) => x.id !== state.pendingDeleteId);
-      persistLogs();
-      syncHeaderAndSettings();
-      closeDeleteModal();
-      renderRecordList();
-      showToast('記録を削除しました');
-    };
-
-    window.openClearModal = function () {
-      const modal = document.getElementById('clear-modal');
-      if (modal) modal.classList.add('open');
-    };
-
-    window.closeClearModal = function () {
-      const modal = document.getElementById('clear-modal');
-      if (modal) modal.classList.remove('open');
-    };
-
-    window.confirmClearAll = function () {
-      state.logs = [];
-      state.expandedMonths = {};
-      persistLogs();
-      syncHeaderAndSettings();
-      closeClearModal();
-      renderRecordList();
-      populateMonthControls();
-      renderPdfTab();
-      showToast('すべての記録を削除しました');
-    };
-
-    window.handleBackdropClick = function (e, modalId) {
-      if (e.target && e.target.id === modalId) {
-        const el = document.getElementById(modalId);
-        if (el) el.classList.remove('open');
-      }
-    };
-
-    function typeClass(t) {
-      if (t === '試合') return 'match';
-      if (t === '自主練') return 'self';
-      return 'practice';
+    } else {
+      state.pdfSelectedMonths = state.pdfSelectedMonths.filter((m) => m !== ym);
     }
+    populateMonthControls();
+    renderPdfTab();
+  };
 
-    function cardTypeClass(t) {
-      if (t === '試合') return 'card-match';
-      if (t === '自主練') return 'card-self';
-      return 'card-practice';
+  window.selectAllPdfMonths = function () {
+    state.pdfSelectedMonths = getAvailableMonths();
+    populateMonthControls();
+    renderPdfTab();
+  };
+
+  window.clearAllPdfMonths = function () {
+    state.pdfSelectedMonths = [];
+    populateMonthControls();
+    renderPdfTab();
+  };
+
+  function formatTargetPeriodLabel(targetMonths) {
+    if (targetMonths.length === 0) return '未選択';
+    if (targetMonths.length === 1) return formatMonthJP(targetMonths[0]);
+    if (targetMonths.length === 2) {
+      return `${formatMonthJP(targetMonths[0])}・${formatMonthJP(targetMonths[1])}`;
     }
+    return `${formatMonthJP(targetMonths[0])}〜${formatMonthJP(targetMonths[targetMonths.length - 1])}（${targetMonths.length}ヶ月分）`;
+  }
 
-    function sheetTypeClass(t) {
-      if (t === '試合') return 'st-match';
-      if (t === '自主練') return 'st-self';
-      return 'st-practice';
-    }
+  function buildPdfBaseTitle() {
+    const targetMonths = getTargetMonthsSorted();
+    const periodLabel = targetMonths.length === 0
+      ? formatMonthJP(getCurrentMonthISO())
+      : targetMonths.length === 1
+        ? formatMonthJP(targetMonths[0])
+        : `${formatMonthJP(targetMonths[0])}_${formatMonthJP(targetMonths[targetMonths.length - 1])}`;
+    const rawName = (state.profile.playerName || '').trim() || '選手名未設定';
+    const safeName = rawName.replace(/[\\/:*?"<>|\s]+/g, '') || '選手名未設定';
+    return `${safeName}_${periodLabel}`;
+  }
 
-    function condClass(c) {
-      if (c === '絶好調') return 'c-best';
-      if (c === '好調') return 'c-good';
-      if (c === '微妙') return 'c-meh';
-      if (c === '不調') return 'c-bad';
-      return 'c-best';
-    }
+  function renderLogCardForPdf(log) {
+    const act = normalizeActivityType(log.activityType);
+    const memo = log.memo ? esc(log.memo) : '<span class="unfilled-text">未記入</span>';
+    const parent = log.parentComment ? esc(log.parentComment) : '<span class="unfilled-text">未記入</span>';
+    return `
+      <div class="sheet-log-box">
+        <div class="sheet-log-head">
+          <span>${esc(formatDateJP(log.date))}</span>
+          <div class="sheet-log-head-right">
+            <span class="sheet-type-tag ${sheetTypeClass(act)}">${esc(act)}</span>
+            <span class="sheet-cond-box ${sheetCondClass(log.condition)}">${getConditionSvg(log.condition)}<span>${esc(log.condition)}</span></span>
+          </div>
+        </div>
+        <div class="sheet-log-row"><span class="sheet-log-key">01. 意識したこと：</span>${esc(log.focus)}</div>
+        <div class="sheet-log-row"><span class="sheet-log-key">02. 成功したこと：</span>${esc(log.success)}</div>
+        <div class="sheet-log-row"><span class="sheet-log-key">03. 失敗したこと：</span>${esc(log.failure)}</div>
+        <div class="sheet-log-row"><span class="sheet-log-key">04. 次どうするか：</span>${esc(log.next)}</div>
+        <div class="sheet-log-row"><span class="sheet-log-key">05. メモ・試合結果：</span>${memo}</div>
+        <div class="sheet-log-row"><span class="sheet-log-key">保護者コメント：</span>${parent}</div>
+      </div>
+    `;
+  }
 
-    function sheetCondClass(c) {
-      if (c === '絶好調') return 'sc-best';
-      if (c === '好調') return 'sc-good';
-      if (c === '微妙') return 'sc-meh';
-      if (c === '不調') return 'sc-bad';
-      return 'sc-best';
-    }
+  function renderPdfTab() {
+    const targetMonths = getTargetMonthsSorted();
+    const periodJP = formatTargetPeriodLabel(targetMonths);
 
-    function renderRecordList() {
-      const mount = document.getElementById('records-list-mount');
-      if (!mount) return;
+    const filteredLogs = state.logs
+      .filter((log) => {
+        const ym = (log.date || '').slice(0, 7);
+        return targetMonths.includes(ym);
+      })
+      .sort((a, b) => a.date.localeCompare(b.date));
 
-      const filtered = state.logs.filter((log) => {
-        if (state.listFilter === 'すべて') return true;
-        return normalizeActivityType(log.activityType) === state.listFilter;
-      });
+    const statusEl = document.getElementById('pdf-target-status');
+    if (statusEl) statusEl.textContent = `${periodJP}（${filteredLogs.length}件）`;
 
-      if (filtered.length === 0) {
-        const emptyHint = state.logs.length > 0 && state.listFilter !== 'すべて'
-          ? `「${esc(state.listFilter)}」の記録がありません。「すべて」を押すと全${state.logs.length}件が表示されます。`
-          : '「記録入力」タブから今日の振り返りを書いてみよう！';
-        mount.innerHTML = `
-          <div class="empty-box">
-            <div style="font-weight:800; color:#334155; margin-bottom:4px;">表示する記録がありません</div>
-            <div style="font-size:12px;">${emptyHint}</div>
+    const hintEl = document.getElementById('pdf-filename-hint');
+    if (hintEl) hintEl.textContent = `${buildPdfBaseTitle()}.pdf`;
+  }
+
+  function buildPdfSheetHtml() {
+    const targetMonths = getTargetMonthsSorted();
+    const periodJP = formatTargetPeriodLabel(targetMonths);
+    const isMulti = targetMonths.length > 1;
+
+    const filteredLogs = state.logs
+      .filter((log) => {
+        const ym = (log.date || '').slice(0, 7);
+        return targetMonths.includes(ym);
+      })
+      .sort((a, b) => a.date.localeCompare(b.date));
+
+    const pName = (state.profile.playerName || '').trim() || '選手名未設定';
+    const tName = (state.profile.teamName || '').trim();
+    const liftRec = Number(state.profile.liftingCount) || 0;
+    const liftPrev = state.profile.liftingPrevCount;
+    const liftDate = state.profile.liftingUpdatedDate || '';
+    const liftMonth = state.profile.liftingUpdatedMonth || '';
+
+    const pCnt = filteredLogs.filter((x) => normalizeActivityType(x.activityType) === '練習').length;
+    const mCnt = filteredLogs.filter((x) => normalizeActivityType(x.activityType) === '試合').length;
+    const sCnt = filteredLogs.filter((x) => normalizeActivityType(x.activityType) === '自主練').length;
+
+    let liftingBadgeHtml = '';
+    if (liftRec > 0 && liftMonth && targetMonths.includes(liftMonth)) {
+      const md = formatMD(liftDate);
+      if (liftPrev !== null && liftPrev !== undefined && liftRec > Number(liftPrev)) {
+        const diff = liftRec - Number(liftPrev);
+        liftingBadgeHtml = `
+          <div class="sheet-lifting-badge">
+            ★ NEW RECORD! 最高記録 ${liftRec}回達成（${esc(md)}更新・前回比 +${diff}回 UP!）
           </div>
         `;
-        return;
-      }
-
-      const sorted = [...filtered].sort((a, b) => {
-        if (a.date !== b.date) return b.date.localeCompare(a.date);
-        return (b.createdAt || 0) - (a.createdAt || 0);
-      });
-
-      const grouped = {};
-      const monthKeys = [];
-      sorted.forEach((log) => {
-        const ym = (log.date || getTodayISO()).slice(0, 7);
-        if (!grouped[ym]) {
-          grouped[ym] = [];
-          monthKeys.push(ym);
-        }
-        grouped[ym].push(log);
-      });
-
-      monthKeys.forEach((ym, i) => {
-        if (state.expandedMonths[ym] === undefined) {
-          state.expandedMonths[ym] = i === 0;
-        }
-      });
-
-      mount.innerHTML = monthKeys.map((ym) => {
-        const list = grouped[ym];
-        const isOpen = !!state.expandedMonths[ym];
-        const pCnt = list.filter((x) => normalizeActivityType(x.activityType) === '練習').length;
-        const mCnt = list.filter((x) => normalizeActivityType(x.activityType) === '試合').length;
-        const sCnt = list.filter((x) => normalizeActivityType(x.activityType) === '自主練').length;
-
-        const cards = list.map((log) => {
-          const act = normalizeActivityType(log.activityType);
-          const memoStr = log.memo ? esc(log.memo) : '<span class="unfilled-text">未記入</span>';
-          const parentStr = log.parentComment ? esc(log.parentComment) : '<span class="unfilled-text">未記入</span>';
-
-          return `
-            <article class="entry-card ${cardTypeClass(act)}">
-              <div class="entry-top-row">
-                <span class="entry-date">${esc(formatDateJP(log.date))}</span>
-                <div class="entry-btn-group">
-                  <button type="button" class="entry-mini-btn" onclick="openEditModal('${esc(log.id)}')"><span>編集</span></button>
-                  <button type="button" class="entry-mini-btn danger" onclick="deleteLog('${esc(log.id)}')"><span>削除</span></button>
-                </div>
-              </div>
-              <div class="entry-meta-row">
-                <span class="type-pill ${typeClass(act)}">${esc(act)}</span>
-                <span class="cond-pill ${condClass(log.condition)}">${getConditionSvg(log.condition)}<span>${esc(log.condition)}</span></span>
-              </div>
-              <div class="entry-item c-01">
-                <div class="entry-item-label">01. 意識したこと</div>
-                <div class="entry-item-body">${esc(log.focus)}</div>
-              </div>
-              <div class="entry-item c-02">
-                <div class="entry-item-label">02. 成功したこと</div>
-                <div class="entry-item-body">${esc(log.success)}</div>
-              </div>
-              <div class="entry-item c-03">
-                <div class="entry-item-label">03. 失敗したこと</div>
-                <div class="entry-item-body">${esc(log.failure)}</div>
-              </div>
-              <div class="entry-item c-04">
-                <div class="entry-item-label">04. 次どうするか</div>
-                <div class="entry-item-body">${esc(log.next)}</div>
-              </div>
-              <div class="entry-item c-05">
-                <div class="entry-item-label">05. メモ・試合結果</div>
-                <div class="entry-item-body">${memoStr}</div>
-              </div>
-              <div class="entry-item c-parent">
-                <div class="entry-item-label">保護者からのコメント</div>
-                <div class="entry-item-body">${parentStr}</div>
-              </div>
-            </article>
-          `;
-        }).join('');
-
-        return `
-          <div class="month-accordion ${isOpen ? 'open' : ''}">
-            <button type="button" class="month-acc-trigger" onclick="toggleMonthAccordion('${esc(ym)}')">
-              <div class="month-acc-top">
-                <div class="month-acc-left">
-                  <span class="month-acc-name">${esc(formatMonthJP(ym))}</span>
-                  <span class="month-acc-count">${list.length}件</span>
-                </div>
-                <span class="month-acc-arrow">▼</span>
-              </div>
-              <div class="month-acc-pills">
-                <span class="stat-chip sc-practice">練習 ${pCnt}</span>
-                <span class="stat-chip sc-match">試合 ${mCnt}</span>
-                <span class="stat-chip sc-self">自主練 ${sCnt}</span>
-              </div>
-            </button>
-            <div class="month-acc-content">
-              ${cards}
-            </div>
+      } else {
+        liftingBadgeHtml = `
+          <div class="sheet-lifting-badge">
+            ★ NEW RECORD! 最高記録 ${liftRec}回達成（${esc(md)}更新）
           </div>
+        `;
+      }
+    }
+
+    let entriesHtml = '';
+    if (filteredLogs.length === 0) {
+      entriesHtml = `<div style="text-align:center; padding:24px 10px; color:#64748B; font-size:13px;">${esc(periodJP)}の記録はまだありません。</div>`;
+    } else if (!isMulti) {
+      entriesHtml = filteredLogs.map(renderLogCardForPdf).join('');
+    } else {
+      const byMonth = {};
+      const mKeys = [];
+      filteredLogs.forEach((log) => {
+        const ym = log.date.slice(0, 7);
+        if (!byMonth[ym]) {
+          byMonth[ym] = [];
+          mKeys.push(ym);
+        }
+        byMonth[ym].push(log);
+      });
+      entriesHtml = mKeys.map((ym) => {
+        const mList = byMonth[ym];
+        return `
+          <div class="sheet-month-divider">
+            <span>${esc(formatMonthJP(ym))}</span>
+            <span>${mList.length}件</span>
+          </div>
+          ${mList.map(renderLogCardForPdf).join('')}
         `;
       }).join('');
     }
 
-    /* ------------------------------------------------------------------------
-       TAB 3: DIRECT MULTI-PAGE A4 PDF EXPORT VIA html2pdf.js
-       ------------------------------------------------------------------------ */
-    function getAvailableMonths() {
-      const set = new Set();
-      const curYm = getCurrentMonthISO();
-      set.add(curYm);
-      for (let i = 1; i <= 11; i++) {
-        set.add(shiftMonthISO(curYm, -i));
+    const teamMetaHtml = tName ? `<span>所属チーム: ${esc(tName)}</span>` : '';
+
+    return `
+      <div class="sheet-banner">
+        <div class="sheet-banner-top">
+          <span class="sheet-title">SOCCER NOTE — COACH REPORT</span>
+          <span class="sheet-month">${esc(periodJP)}</span>
+        </div>
+        <div class="sheet-meta">
+          <span>選手名: ${esc(pName)}</span>
+          ${teamMetaHtml}
+        </div>
+      </div>
+
+      <div class="sheet-summary-box">
+        <div class="sheet-summary-line">
+          <span>対象期間: ${esc(periodJP)}</span>
+          <span>合計 ${filteredLogs.length}回（練習 ${pCnt} / 試合 ${mCnt} / 自主練 ${sCnt}）</span>
+        </div>
+        <div class="sheet-lifting-line">
+          リフティング最高記録：${liftRec > 0 ? `${liftRec}回` : '未記録'}
+        </div>
+        ${liftingBadgeHtml}
+      </div>
+
+      <div>
+        ${entriesHtml}
+      </div>
+    `;
+  }
+
+  window.downloadDirectPdf = function () {
+    if (!state.pro.isPro) {
+      openProGateModal('PDF提出はPRO版限定機能です', 'シリアルコード認証でPRO版を解放してください。');
+      return;
+    }
+
+    const targetMonths = getTargetMonthsSorted();
+    if (targetMonths.length === 0) {
+      showToast('提出する月を1つ以上選択してください');
+      return;
+    }
+
+    const btn = document.getElementById('btn-direct-pdf');
+    const btnLabel = document.getElementById('btn-direct-pdf-label');
+
+    if (typeof window.html2pdf === 'undefined') {
+      showToast('PDFライブラリの読み込み中です。少し待ってから再度お試しください');
+      return;
+    }
+
+    const filename = `${buildPdfBaseTitle()}.pdf`;
+    const prevScrollX = window.scrollX || window.pageXOffset || 0;
+    const prevScrollY = window.scrollY || window.pageYOffset || 0;
+
+    if (btn) btn.disabled = true;
+    if (btnLabel) btnLabel.textContent = 'PDFを作成中...';
+    showToast('A4サイズのPDFを作成しています...');
+
+    window.scrollTo(0, 0);
+
+    const tempHost = document.createElement('div');
+    tempHost.setAttribute('aria-hidden', 'true');
+    tempHost.style.position = 'absolute';
+    tempHost.style.left = '0';
+    tempHost.style.top = '0';
+    tempHost.style.width = '720px';
+    tempHost.style.backgroundColor = '#FFFFFF';
+    tempHost.style.zIndex = '-1';
+    tempHost.style.pointerEvents = 'none';
+
+    const reportContainer = document.createElement('div');
+    reportContainer.className = 'pdf-report-root';
+    reportContainer.style.width = '720px';
+    reportContainer.style.maxWidth = '720px';
+    reportContainer.innerHTML = buildPdfSheetHtml();
+
+    tempHost.appendChild(reportContainer);
+    document.body.appendChild(tempHost);
+
+    const cleanupTempHost = () => {
+      if (tempHost && tempHost.parentNode) {
+        tempHost.parentNode.removeChild(tempHost);
       }
-      state.logs.forEach((log) => {
-        if (log.date && log.date.length >= 7) {
-          set.add(log.date.slice(0, 7));
+      window.scrollTo(prevScrollX, prevScrollY);
+      if (btn) btn.disabled = false;
+      if (btnLabel) btnLabel.textContent = 'PDFで直接保存する';
+    };
+
+    try {
+      const A4_PAGE_CONTENT_PX = 1018;
+      const containerTop = reportContainer.getBoundingClientRect().top;
+      let currentPageBottom = containerTop + A4_PAGE_CONTENT_PX;
+
+      const blocks = reportContainer.querySelectorAll('.sheet-month-divider, .sheet-log-box');
+      blocks.forEach((block, index) => {
+        const rect = block.getBoundingClientRect();
+        const blockHeight = rect.height;
+
+        if (rect.bottom > currentPageBottom && blockHeight < A4_PAGE_CONTENT_PX) {
+          const spacer = document.createElement('div');
+          const remainingSpace = Math.max(0, currentPageBottom - rect.top);
+          spacer.style.height = `${remainingSpace + 8}px`;
+          spacer.style.width = '100%';
+          spacer.style.pageBreakBefore = 'always';
+          spacer.style.breakBefore = 'page';
+
+          const prevEl = block.previousElementSibling;
+          if (block.classList.contains('sheet-log-box') && prevEl && prevEl.classList.contains('sheet-month-divider')) {
+            const divRect = prevEl.getBoundingClientRect();
+            const divSpace = Math.max(0, currentPageBottom - divRect.top);
+            spacer.style.height = `${divSpace + 8}px`;
+            prevEl.parentNode.insertBefore(spacer, prevEl);
+            currentPageBottom = divRect.top + divSpace + 8 + A4_PAGE_CONTENT_PX;
+          } else if (index > 0) {
+            block.parentNode.insertBefore(spacer, block);
+            currentPageBottom = rect.top + remainingSpace + 8 + A4_PAGE_CONTENT_PX;
+          }
         }
       });
-      if (state.profile.liftingUpdatedMonth) {
-        set.add(state.profile.liftingUpdatedMonth);
-      }
-      return Array.from(set).sort((a, b) => b.localeCompare(a));
-    }
 
-    function populateMonthControls() {
-      const months = getAvailableMonths();
-
-      const singleSel = document.getElementById('pdf-single-select');
-      if (singleSel) {
-        singleSel.innerHTML = months
-          .map((ym) => `<option value="${esc(ym)}">${esc(formatMonthJP(ym))}</option>`)
-          .join('');
-        if (!months.includes(state.pdfSingleMonth)) state.pdfSingleMonth = months[0];
-        singleSel.value = state.pdfSingleMonth;
-      }
-
-      const cbContainer = document.getElementById('pdf-multi-checkboxes');
-      if (cbContainer) {
-        state.pdfSelectedMonths = state.pdfSelectedMonths.filter((m) => months.includes(m));
-        if (state.pdfSelectedMonths.length === 0) {
-          state.pdfSelectedMonths = [months[0]];
+      const options = {
+        margin: [10, 10, 10, 10],
+        filename: filename,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: '#FFFFFF',
+          scrollX: 0,
+          scrollY: 0,
+          windowWidth: 740
+        },
+        jsPDF: {
+          unit: 'mm',
+          format: 'a4',
+          orientation: 'portrait'
+        },
+        pagebreak: {
+          mode: ['avoid-all', 'css', 'legacy'],
+          avoid: ['.sheet-log-box', '.sheet-month-divider', '.sheet-summary-box']
         }
-
-        cbContainer.innerHTML = months.map((ym) => {
-          const isChecked = state.pdfSelectedMonths.includes(ym);
-          const count = state.logs.filter((l) => (l.date || '').startsWith(ym)).length;
-          return `
-            <label class="month-cb-label ${isChecked ? 'checked' : ''}">
-              <input type="checkbox" value="${esc(ym)}" ${isChecked ? 'checked' : ''} onchange="toggleMultiMonthCheckbox('${esc(ym)}', this.checked)">
-              <span>${esc(formatMonthJP(ym))} (${count})</span>
-            </label>
-          `;
-        }).join('');
-      }
-    }
-
-    function getTargetMonthsSorted() {
-      if (state.pdfMode === 'multi') {
-        const list = [...state.pdfSelectedMonths].sort((a, b) => a.localeCompare(b));
-        return list;
-      }
-      const m = state.pdfSingleMonth || getCurrentMonthISO();
-      return [m];
-    }
-
-    window.setPdfMode = function (mode) {
-      state.pdfMode = mode;
-      document.getElementById('period-btn-single').classList.toggle('active', mode === 'single');
-      document.getElementById('period-btn-multi').classList.toggle('active', mode === 'multi');
-
-      const singleBox = document.getElementById('single-month-box');
-      const multiBox = document.getElementById('multi-month-box');
-
-      if (mode === 'multi') {
-        singleBox.style.display = 'none';
-        multiBox.style.display = 'block';
-      } else {
-        singleBox.style.display = 'block';
-        multiBox.style.display = 'none';
-      }
-
-      populateMonthControls();
-      renderPdfTab();
-    };
-
-    window.handleSingleMonthChange = function (val) {
-      state.pdfSingleMonth = val || getCurrentMonthISO();
-      renderPdfTab();
-    };
-
-    window.toggleMultiMonthCheckbox = function (ym, checked) {
-      if (checked) {
-        if (!state.pdfSelectedMonths.includes(ym)) {
-          state.pdfSelectedMonths.push(ym);
-        }
-      } else {
-        state.pdfSelectedMonths = state.pdfSelectedMonths.filter((m) => m !== ym);
-      }
-      populateMonthControls();
-      renderPdfTab();
-    };
-
-    window.selectAllPdfMonths = function () {
-      state.pdfSelectedMonths = getAvailableMonths();
-      populateMonthControls();
-      renderPdfTab();
-    };
-
-    window.clearAllPdfMonths = function () {
-      state.pdfSelectedMonths = [];
-      populateMonthControls();
-      renderPdfTab();
-    };
-
-    function formatTargetPeriodLabel(targetMonths) {
-      if (targetMonths.length === 0) return '未選択';
-      if (targetMonths.length === 1) return formatMonthJP(targetMonths[0]);
-      if (targetMonths.length === 2) {
-        return `${formatMonthJP(targetMonths[0])}・${formatMonthJP(targetMonths[1])}`;
-      }
-      return `${formatMonthJP(targetMonths[0])}〜${formatMonthJP(targetMonths[targetMonths.length - 1])}（${targetMonths.length}ヶ月分）`;
-    }
-
-    function buildPdfBaseTitle() {
-      const targetMonths = getTargetMonthsSorted();
-      const periodLabel = targetMonths.length === 0
-        ? formatMonthJP(getCurrentMonthISO())
-        : targetMonths.length === 1
-          ? formatMonthJP(targetMonths[0])
-          : `${formatMonthJP(targetMonths[0])}_${formatMonthJP(targetMonths[targetMonths.length - 1])}`;
-      const rawName = (state.profile.playerName || '').trim() || '選手名未設定';
-      const safeName = rawName.replace(/[\\/:*?"<>|\s]+/g, '') || '選手名未設定';
-      return `${safeName}_${periodLabel}`;
-    }
-
-    function renderLogCardForPdf(log) {
-      const act = normalizeActivityType(log.activityType);
-      const memo = log.memo ? esc(log.memo) : '<span class="unfilled-text">未記入</span>';
-      const parent = log.parentComment ? esc(log.parentComment) : '<span class="unfilled-text">未記入</span>';
-      return `
-        <div class="sheet-log-box">
-          <div class="sheet-log-head">
-            <span>${esc(formatDateJP(log.date))}</span>
-            <div class="sheet-log-head-right">
-              <span class="sheet-type-tag ${sheetTypeClass(act)}">${esc(act)}</span>
-              <span class="sheet-cond-box ${sheetCondClass(log.condition)}">${getConditionSvg(log.condition)}<span>${esc(log.condition)}</span></span>
-            </div>
-          </div>
-          <div class="sheet-log-row"><span class="sheet-log-key">01. 意識したこと：</span>${esc(log.focus)}</div>
-          <div class="sheet-log-row"><span class="sheet-log-key">02. 成功したこと：</span>${esc(log.success)}</div>
-          <div class="sheet-log-row"><span class="sheet-log-key">03. 失敗したこと：</span>${esc(log.failure)}</div>
-          <div class="sheet-log-row"><span class="sheet-log-key">04. 次どうするか：</span>${esc(log.next)}</div>
-          <div class="sheet-log-row"><span class="sheet-log-key">05. メモ・試合結果：</span>${memo}</div>
-          <div class="sheet-log-row"><span class="sheet-log-key">保護者コメント：</span>${parent}</div>
-        </div>
-      `;
-    }
-
-    function renderPdfTab() {
-      const targetMonths = getTargetMonthsSorted();
-      const periodJP = formatTargetPeriodLabel(targetMonths);
-
-      const filteredLogs = state.logs
-        .filter((log) => {
-          const ym = (log.date || '').slice(0, 7);
-          return targetMonths.includes(ym);
-        })
-        .sort((a, b) => a.date.localeCompare(b.date));
-
-      const statusEl = document.getElementById('pdf-target-status');
-      if (statusEl) statusEl.textContent = `${periodJP}（${filteredLogs.length}件）`;
-
-      const hintEl = document.getElementById('pdf-filename-hint');
-      if (hintEl) hintEl.textContent = `${buildPdfBaseTitle()}.pdf`;
-    }
-
-    function buildPdfSheetHtml() {
-      const targetMonths = getTargetMonthsSorted();
-      const periodJP = formatTargetPeriodLabel(targetMonths);
-      const isMulti = targetMonths.length > 1;
-
-      const filteredLogs = state.logs
-        .filter((log) => {
-          const ym = (log.date || '').slice(0, 7);
-          return targetMonths.includes(ym);
-        })
-        .sort((a, b) => a.date.localeCompare(b.date));
-
-      const pName = (state.profile.playerName || '').trim() || '選手名未設定';
-      const tName = (state.profile.teamName || '').trim();
-      const liftRec = Number(state.profile.liftingCount) || 0;
-      const liftPrev = state.profile.liftingPrevCount;
-      const liftDate = state.profile.liftingUpdatedDate || '';
-      const liftMonth = state.profile.liftingUpdatedMonth || '';
-
-      const pCnt = filteredLogs.filter((x) => normalizeActivityType(x.activityType) === '練習').length;
-      const mCnt = filteredLogs.filter((x) => normalizeActivityType(x.activityType) === '試合').length;
-      const sCnt = filteredLogs.filter((x) => normalizeActivityType(x.activityType) === '自主練').length;
-
-      let liftingBadgeHtml = '';
-      if (liftRec > 0 && liftMonth && targetMonths.includes(liftMonth)) {
-        const md = formatMD(liftDate);
-        if (liftPrev !== null && liftPrev !== undefined && liftRec > Number(liftPrev)) {
-          const diff = liftRec - Number(liftPrev);
-          liftingBadgeHtml = `
-            <div class="sheet-lifting-badge">
-              ★ NEW RECORD! 最高記録 ${liftRec}回達成（${esc(md)}更新・前回比 +${diff}回 UP!）
-            </div>
-          `;
-        } else {
-          liftingBadgeHtml = `
-            <div class="sheet-lifting-badge">
-              ★ NEW RECORD! 最高記録 ${liftRec}回達成（${esc(md)}更新）
-            </div>
-          `;
-        }
-      }
-
-      let entriesHtml = '';
-      if (filteredLogs.length === 0) {
-        entriesHtml = `<div style="text-align:center; padding:24px 10px; color:#64748B; font-size:13px;">${esc(periodJP)}の記録はまだありません。</div>`;
-      } else if (!isMulti) {
-        entriesHtml = filteredLogs.map(renderLogCardForPdf).join('');
-      } else {
-        const byMonth = {};
-        const mKeys = [];
-        filteredLogs.forEach((log) => {
-          const ym = log.date.slice(0, 7);
-          if (!byMonth[ym]) {
-            byMonth[ym] = [];
-            mKeys.push(ym);
-          }
-          byMonth[ym].push(log);
-        });
-        entriesHtml = mKeys.map((ym) => {
-          const mList = byMonth[ym];
-          return `
-            <div class="sheet-month-divider">
-              <span>${esc(formatMonthJP(ym))}</span>
-              <span>${mList.length}件</span>
-            </div>
-            ${mList.map(renderLogCardForPdf).join('')}
-          `;
-        }).join('');
-      }
-
-      const teamMetaHtml = tName ? `<span>所属チーム: ${esc(tName)}</span>` : '';
-
-      return `
-        <div class="sheet-banner">
-          <div class="sheet-banner-top">
-            <span class="sheet-title">SOCCER NOTE — COACH REPORT</span>
-            <span class="sheet-month">${esc(periodJP)}</span>
-          </div>
-          <div class="sheet-meta">
-            <span>選手名: ${esc(pName)}</span>
-            ${teamMetaHtml}
-          </div>
-        </div>
-
-        <div class="sheet-summary-box">
-          <div class="sheet-summary-line">
-            <span>対象期間: ${esc(periodJP)}</span>
-            <span>合計 ${filteredLogs.length}回（練習 ${pCnt} / 試合 ${mCnt} / 自主練 ${sCnt}）</span>
-          </div>
-          <div class="sheet-lifting-line">
-            リフティング最高記録：${liftRec > 0 ? `${liftRec}回` : '未記録'}
-          </div>
-          ${liftingBadgeHtml}
-        </div>
-
-        <div>
-          ${entriesHtml}
-        </div>
-      `;
-    }
-
-    window.downloadDirectPdf = function () {
-      const targetMonths = getTargetMonthsSorted();
-      if (targetMonths.length === 0) {
-        showToast('提出する月を1つ以上選択してください');
-        return;
-      }
-
-      const btn = document.getElementById('btn-direct-pdf');
-      const btnLabel = document.getElementById('btn-direct-pdf-label');
-
-      if (typeof window.html2pdf === 'undefined') {
-        showToast('PDFライブラリの読み込み中です。少し待ってから再度お試しください');
-        return;
-      }
-
-      const filename = `${buildPdfBaseTitle()}.pdf`;
-      const prevScrollX = window.scrollX || window.pageXOffset || 0;
-      const prevScrollY = window.scrollY || window.pageYOffset || 0;
-
-      if (btn) btn.disabled = true;
-      if (btnLabel) btnLabel.textContent = 'PDFを作成中...';
-      showToast('A4サイズのPDFを作成しています...');
-
-      window.scrollTo(0, 0);
-
-      const tempHost = document.createElement('div');
-      tempHost.setAttribute('aria-hidden', 'true');
-      tempHost.style.position = 'absolute';
-      tempHost.style.left = '0';
-      tempHost.style.top = '0';
-      tempHost.style.width = '720px';
-      tempHost.style.backgroundColor = '#FFFFFF';
-      tempHost.style.zIndex = '-1';
-      tempHost.style.pointerEvents = 'none';
-
-      const reportContainer = document.createElement('div');
-      reportContainer.className = 'pdf-report-root';
-      reportContainer.style.width = '720px';
-      reportContainer.style.maxWidth = '720px';
-      reportContainer.innerHTML = buildPdfSheetHtml();
-
-      tempHost.appendChild(reportContainer);
-      document.body.appendChild(tempHost);
-
-      const cleanupTempHost = () => {
-        if (tempHost && tempHost.parentNode) {
-          tempHost.parentNode.removeChild(tempHost);
-        }
-        window.scrollTo(prevScrollX, prevScrollY);
-        if (btn) btn.disabled = false;
-        if (btnLabel) btnLabel.textContent = 'PDFで直接保存する';
       };
 
-      try {
-        const A4_PAGE_CONTENT_PX = 1018;
-        const containerTop = reportContainer.getBoundingClientRect().top;
-        let currentPageBottom = containerTop + A4_PAGE_CONTENT_PX;
-
-        const blocks = reportContainer.querySelectorAll('.sheet-month-divider, .sheet-log-box');
-        blocks.forEach((block, index) => {
-          const rect = block.getBoundingClientRect();
-          const blockHeight = rect.height;
-
-          if (rect.bottom > currentPageBottom && blockHeight < A4_PAGE_CONTENT_PX) {
-            const spacer = document.createElement('div');
-            const remainingSpace = Math.max(0, currentPageBottom - rect.top);
-            spacer.style.height = `${remainingSpace + 8}px`;
-            spacer.style.width = '100%';
-            spacer.style.pageBreakBefore = 'always';
-            spacer.style.breakBefore = 'page';
-
-            const prevEl = block.previousElementSibling;
-            if (block.classList.contains('sheet-log-box') && prevEl && prevEl.classList.contains('sheet-month-divider')) {
-              const divRect = prevEl.getBoundingClientRect();
-              const divSpace = Math.max(0, currentPageBottom - divRect.top);
-              spacer.style.height = `${divSpace + 8}px`;
-              prevEl.parentNode.insertBefore(spacer, prevEl);
-              currentPageBottom = divRect.top + divSpace + 8 + A4_PAGE_CONTENT_PX;
-            } else if (index > 0) {
-              block.parentNode.insertBefore(spacer, block);
-              currentPageBottom = rect.top + remainingSpace + 8 + A4_PAGE_CONTENT_PX;
-            }
-          }
-        });
-
-        const options = {
-          margin: [10, 10, 10, 10],
-          filename: filename,
-          image: { type: 'jpeg', quality: 0.98 },
-          html2canvas: {
-            scale: 2,
-            useCORS: true,
-            backgroundColor: '#FFFFFF',
-            scrollX: 0,
-            scrollY: 0,
-            windowWidth: 740
-          },
-          jsPDF: {
-            unit: 'mm',
-            format: 'a4',
-            orientation: 'portrait'
-          },
-          pagebreak: {
-            mode: ['avoid-all', 'css', 'legacy'],
-            avoid: ['.sheet-log-box', '.sheet-month-divider', '.sheet-summary-box']
-          }
-        };
-
-        requestAnimationFrame(() => {
-          window.html2pdf()
-            .set(options)
-            .from(reportContainer)
-            .save()
-            .then(() => {
-              showToast(`「${filename}」を保存しました！`);
-            })
-            .catch((err) => {
-              console.warn(err);
-              showToast('PDFの作成に失敗しました。もう一度お試しください');
-            })
-            .finally(cleanupTempHost);
-        });
-      } catch (err) {
-        console.warn(err);
-        cleanupTempHost();
-        showToast('PDFの作成中にエラーが発生しました');
-      }
-    };
-
-    /* ------------------------------------------------------------------------
-       TAB 4: SETTINGS (PLAYER NAME & TEAM NAME)
-       ------------------------------------------------------------------------ */
-    window.saveSettings = function (e) {
-      e.preventDefault();
-
-      const rawName = document.getElementById('setting-player-name').value.trim();
-      const rawTeam = document.getElementById('setting-team-name').value.trim();
-      const pName = Array.from(rawName).slice(0, 10).join('');
-      const tName = Array.from(rawTeam).slice(0, 20).join('');
-
-      state.profile.playerName = pName;
-      state.profile.teamName = tName;
-
-      persistProfile();
-      syncHeaderAndSettings();
-      showToast('プロフィール設定を保存しました');
-    };
-
-    /* ------------------------------------------------------------------------
-       INITIALIZATION
-       ------------------------------------------------------------------------ */
-    function initApp() {
-      enforceTextareaLimits();
-      loadData();
-      document.getElementById('inp-date').value = getTodayISO();
-
-      document.querySelectorAll('textarea[data-counter]').forEach(bindPassiveCounter);
-      refreshAllCounters();
-
-      syncHeaderAndSettings();
-      populateMonthControls();
-      renderRecordList();
-      renderPdfTab();
+      requestAnimationFrame(() => {
+        window.html2pdf()
+          .set(options)
+          .from(reportContainer)
+          .save()
+          .then(() => {
+            showToast(`「${filename}」を保存しました！`);
+          })
+          .catch((err) => {
+            console.warn(err);
+            showToast('PDFの作成に失敗しました。もう一度お試しください');
+          })
+          .finally(cleanupTempHost);
+      });
+    } catch (err) {
+      console.warn(err);
+      cleanupTempHost();
+      showToast('PDFの作成中にエラーが発生しました');
     }
+  };
 
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initApp);
-    } else {
-      initApp();
+  /* ------------------------------------------------------------------------
+     TAB 4: SETTINGS (PLAYER NAME & TEAM NAME)
+     ------------------------------------------------------------------------ */
+  window.saveSettings = function (e) {
+    e.preventDefault();
+
+    const rawName = document.getElementById('setting-player-name').value.trim();
+    const rawTeam = document.getElementById('setting-team-name').value.trim();
+    const pName = Array.from(rawName).slice(0, 10).join('');
+    const tName = Array.from(rawTeam).slice(0, 20).join('');
+
+    state.profile.playerName = pName;
+    state.profile.teamName = tName;
+
+    persistProfile(true);
+    syncHeaderAndSettings();
+    showToast('プロフィール設定を保存しました');
+  };
+
+  /* ------------------------------------------------------------------------
+     INITIALIZATION & AUTH LISTENER
+     ------------------------------------------------------------------------ */
+  function initApp() {
+    enforceTextareaLimits();
+    loadData();
+    document.getElementById('inp-date').value = getTodayISO();
+
+    document.querySelectorAll('textarea[data-counter]').forEach(bindPassiveCounter);
+    refreshAllCounters();
+
+    syncHeaderAndSettings();
+    populateMonthControls();
+    renderRecordList();
+    renderPdfTab();
+
+    if (firebaseReady && auth) {
+      onAuthStateChanged(auth, async (user) => {
+        if (user) {
+          state.pro.uid = user.uid;
+          state.pro.email = user.email || state.pro.email;
+          await pullDataFromCloud(user.uid);
+        }
+      });
     }
-  })();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initApp);
+  } else {
+    initApp();
+  }
 </script>
 </body>
 </html>
