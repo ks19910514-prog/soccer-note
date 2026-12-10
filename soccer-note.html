@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>SOCCER NOTE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy-950: #08111e;
+      --navy-900: #0d1b2a;
+      --navy-800: #1b263b;
+      --navy-700: #273755;
+      --emerald-500: #10b981;
+      --emerald-600: #059669;
+      --emerald-50: #ecfdf5;
+      --amber-500: #f59e0b;
+      --amber-50: #fffbeb;
+      --amber-200: #fde68a;
+      --slate-50: #f8fafc;
+      --slate-100: #f1f5f9;
+      --slate-200: #e2e8f0;
+      --slate-400: #94a3b8;
+      --slate-500: #64748b;
+      --slate-700: #334155;
+      --slate-900: #0f172a;
+      --c-01: #0ea5e9;
+      --c-02: #10b981;
+      --c-03: #f59e0b;
+      --c-04: #8b5cf6;
+      --c-05: #ec4899;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--slate-100);
+      color: var(--slate-900);
+      line-height: 1.5;
+      padding-bottom: calc(82px + var(--safe-bottom));
+    }
+
+    /* シークレットモード警告バナー */
+    .incognito-banner {
+      display: none;
+      background: #fef2f2;
+      color: #b91c1c;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 8px 14px;
+      text-align: center;
+      border-bottom: 1px solid #fecaca;
+    }
+    .incognito-banner.show { display: block; }
+
+    /* 3層ダークネイビーヘッダー */
+    .app-header {
+      background: linear-gradient(180deg, var(--navy-950) 0%, var(--navy-900) 100%);
+      color: #fff;
+      padding-top: calc(12px + var(--safe-top));
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 16px rgba(8, 17, 30, 0.25);
+    }
+
+    .header-inner {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 0 14px 12px;
+    }
+
+    /* 第1層: ブランド & トータル記録 */
+    .header-tier-1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .brand-area {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-emblem {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--emerald-500), #047857);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);
+    }
+
+    .brand-titles { min-width: 0; }
+    .brand-sub {
+      font-family: 'Oswald', sans-serif;
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      color: var(--emerald-500);
+      font-weight: 700;
+      line-height: 1.1;
+    }
+    .brand-main {
+      font-family: 'Oswald', sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+
+    .header-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .plan-badge {
+      font-size: 10px;
+      font-weight: 900;
+      padding: 4px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+    }
+    .plan-badge.free {
+      background: rgba(245, 158, 11, 0.2);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+    .plan-badge.pro {
+      background: rgba(16, 185, 129, 0.22);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+
+    .total-pill {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .total-pill strong {
+      color: #fbbf24;
+      font-size: 13px;
+    }
+
+    /* 第2層: PLAYER & 所属チーム */
+    .header-tier-2 {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 8px;
+      padding: 6px 10px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .player-info-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+      overflow: hidden;
+    }
+    .tag-player {
+      font-family: 'Oswald', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--emerald-500);
+      background: rgba(16, 185, 129, 0.15);
+      padding: 2px 6px;
+      border-radius: 4px;
+      flex-shrink: 0;
+    }
+    .player-name-text {
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .team-name-text {
+      font-size: 11px;
+      color: var(--slate-400);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* 第3層: リフティング最高記録バー */
+    .header-tier-3 {
+      background: linear-gradient(90deg, rgba(16, 185, 129, 0.18), rgba(14, 165, 233, 0.14));
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 8px;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .lifting-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+    }
+    .lifting-count {
+      font-family: 'Oswald', sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: #6ee7b7;
+    }
+    .lifting-date {
+      font-size: 10px;
+      color: var(--slate-400);
+    }
+    .lifting-edit-btn {
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      padding: 3px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    /* メインコンテナ */
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .view-section { display: none; }
+    .view-section.active { display: block; }
+
+    /* カード共通 */
+    .card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+      border: 1px solid var(--slate-200);
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 900;
+      color: var(--navy-900);
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* フォーム要素 */
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .form-group { margin-bottom: 12px; }
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--slate-700);
+      margin-bottom: 5px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
+    input[type="date"],
+    input[type="month"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--slate-200);
+      border-radius: 10px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--slate-900);
+      background: #fff;
+      transition: border-color 0.15s;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--emerald-500);
+    }
+    textarea {
+      resize: vertical;
+      min-height: 74px;
+    }
+
+    /* 振り返り5カード */
+    .ref-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+      border: 1px solid var(--slate-200);
+      border-left-width: 5px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+    .ref-01 { border-left-color: var(--c-01); }
+    .ref-02 { border-left-color: var(--c-02); }
+    .ref-03 { border-left-color: var(--c-03); }
+    .ref-04 { border-left-color: var(--c-04); }
+    .ref-05 { border-left-color: var(--c-05); }
+
+    .ref-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .ref-num {
+      font-family: 'Oswald', sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fff;
+      padding: 2px 7px;
+      border-radius: 5px;
+    }
+    .ref-01 .ref-num { background: var(--c-01); }
+    .ref-02 .ref-num { background: var(--c-02); }
+    .ref-03 .ref-num { background: var(--c-03); }
+    .ref-04 .ref-num { background: var(--c-04); }
+    .ref-05 .ref-num { background: var(--c-05); }
+
+    .ref-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--navy-900);
+    }
+
+    /* 保護者コメントカード */
+    .parent-card {
+      background: var(--amber-50);
+      border: 1.5px solid var(--amber-200);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 16px;
+    }
+    .parent-title {
+      font-size: 13px;
+      font-weight: 900;
+      color: #92400e;
+      margin-bottom: 8px;
+    }
+    .parent-card textarea {
+      background: #fff;
+      border-color: var(--amber-200);
+    }
+
+    /* ボタン */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      padding: 13px 16px;
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 900;
+      font-family: inherit;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--emerald-500), var(--emerald-600));
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+    }
+    .btn-navy {
+      background: var(--navy-900);
+      color: #fff;
+    }
+    .btn-outline {
+      background: #fff;
+      color: var(--slate-700);
+      border: 1.5px solid var(--slate-200);
+    }
+    .btn-danger {
+      background: #fef2f2;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+    }
+    .btn-sm {
+      padding: 8px 12px;
+      font-size: 12px;
+      border-radius: 8px;
+      width: auto;
+    }
+
+    /* フィルタータブ */
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 10px;
+    }
+    .filter-chip {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--slate-200);
+      background: #fff;
+      color: var(--slate-700);
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .filter-chip.active {
+      background: var(--navy-900);
+      color: #fff;
+      border-color: var(--navy-900);
+    }
+
+    /* 記録アイテム */
+    .log-item {
+      background: #fff;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+      border: 1px solid var(--slate-200);
+    }
+    .log-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .log-date-type {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .log-date {
+      font-family: 'Oswald', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+    .type-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+    }
+    .type-練習 { background: #e0f2fe; color: #0369a1; }
+    .type-試合 { background: #fef3c7; color: #b45309; }
+    .type-自主練 { background: #dcfce7; color: #15803d; }
+
+    .log-row {
+      font-size: 13px;
+      margin-bottom: 6px;
+      padding-left: 8px;
+      border-left: 3px solid var(--slate-200);
+    }
+    .log-row strong {
+      display: block;
+      font-size: 11px;
+      color: var(--slate-500);
+    }
+    .log-parent-box {
+      margin-top: 8px;
+      background: var(--amber-50);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 12px;
+      color: #78350f;
+    }
+
+    /* クラウドステータスボックス */
+    .cloud-box {
+      background: linear-gradient(135deg, var(--navy-900), var(--navy-800));
+      color: #fff;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .cloud-box h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cloud-box p {
+      margin: 0 0 12px;
+      font-size: 12px;
+      color: var(--slate-200);
+    }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: rgba(255,255,255,0.1);
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+    }
+    .auth-tab {
+      padding: 8px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 7px;
+      cursor: pointer;
+      color: var(--slate-200);
+    }
+    .auth-tab.active {
+      background: #fff;
+      color: var(--navy-900);
+    }
+    .cloud-box input {
+      background: rgba(255,255,255,0.95);
+      border: none;
+      margin-bottom: 8px;
+    }
+
+    /* ボトムナビ */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #fff;
+      border-top: 1px solid var(--slate-200);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 6px 4px calc(6px + var(--safe-bottom));
+      z-index: 40;
+    }
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      border: none;
+      background: none;
+      color: var(--slate-400);
+      font-size: 10px;
+      font-weight: 700;
+      font-family: inherit;
+      padding: 4px 0;
+      cursor: pointer;
+      position: relative;
+    }
+    .nav-item.active { color: var(--emerald-600); }
+    .nav-item svg { width: 22px; height: 22px; }
+    .lock-dot {
+      position: absolute;
+      top: 2px;
+      right: 24%;
+      font-size: 10px;
+    }
+
+    /* モーダル */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 17, 30, 0.65);
+      z-index: 60;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.show { display: flex; }
+    .modal-card {
+      background: #fff;
+      border-radius: 18px;
+      padding: 20px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+    .modal-title {
+      font-size: 17px;
+      font-weight: 900;
+      color: var(--navy-900);
+      margin: 0 0 14px;
+    }
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    /* トースト通知 */
+    .toast {
+      position: fixed;
+      top: calc(16px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-100px);
+      background: var(--navy-900);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      z-index: 100;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+      transition: transform 0.25s ease;
+      white-space: nowrap;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    /* A4印刷用スタイル */
+    #print-area { display: none; }
+    @media print {
+      body * { visibility: hidden; }
+      #print-area, #print-area * { visibility: visible; }
+      #print-area {
+        display: block !important;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #fff;
+        color: #000;
+        padding: 12mm;
+      }
+      @page { size: A4 portrait; margin: 10mm; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="incognitoBanner" class="incognito-banner">
+    ⚠️ シークレットモードで開いています。未ログインのまま閉じると記録が消えます。
+  </div>
+
+  <div id="toast" class="toast">保存しました</div>
+
+  <!-- ヘッダー -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-tier-1">
+        <div class="brand-area">
+          <div class="brand-emblem">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4">
+              <circle cx="12" cy="12" r="9"/>
+              <polygon points="12 7 16 10 14.5 15 9.5 15 8 10"/>
+            </svg>
+          </div>
+          <div class="brand-titles">
+            <div class="brand-sub">JUNIOR PLAYER LOG</div>
+            <div class="brand-main">SOCCER NOTE</div>
+          </div>
+        </div>
+        <div class="header-badges">
+          <span id="planBadge" class="plan-badge free" onclick="switchTab('settings')">FREE (10件まで)</span>
+          <div class="total-pill">トータル記録 <strong id="totalCount">0</strong>件</div>
+        </div>
+      </div>
+
+      <div class="header-tier-2">
+        <div class="player-info-left">
+          <span class="tag-player">PLAYER</span>
+          <span id="headerPlayerName" class="player-name-text">選手名未設定</span>
+          <span id="headerTeamName" class="team-name-text"></span>
+        </div>
+      </div>
+
+      <div class="header-tier-3" onclick="openLiftingModal()">
+        <div class="lifting-left">
+          <span>⚽ リフティング最高</span>
+          <span class="lifting-count"><span id="headerLiftingCount">0</span>回</span>
+          <span id="headerLiftingDate" class="lifting-date"></span>
+        </div>
+        <span class="lifting-edit-btn">記録更新</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 1. 記録入力タブ -->
+    <section id="tab-input" class="view-section active">
+      <div class="card">
+        <div class="section-title">
+          <span id="formHeading">新しい記録をつける</span>
+          <button id="cancelEditBtn" class="btn btn-outline btn-sm" style="display:none;" onclick="resetForm()">キャンセル</button>
+        </div>
+
+        <input type="hidden" id="editId" value="" />
+
+        <div class="form-row">
+          <div>
+            <label class="form-label">日付</label>
+            <input type="date" id="logDate" />
+          </div>
+          <div>
+            <label class="form-label">活動種別</label>
+            <select id="logType">
+              <option value="練習">練習</option>
+              <option value="試合">試合</option>
+              <option value="自主練">自主練</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="ref-card ref-01">
+        <div class="ref-header">
+          <span class="ref-num">01</span>
+          <span class="ref-title">今日のテーマ・目標</span>
+        </div>
+        <textarea id="ref01" placeholder="意識して取り組んだこと"></textarea>
+      </div>
+
+      <div class="ref-card ref-02">
+        <div class="ref-header">
+          <span class="ref-num">02</span>
+          <span class="ref-title">うまくいったプレー・成長したこと</span>
+        </div>
+        <textarea id="ref02" placeholder="できたこと・成功体験"></textarea>
+      </div>
+
+      <div class="ref-card ref-03">
+        <div class="ref-header">
+          <span class="ref-num">03</span>
+          <span class="ref-title">課題・うまくいかなかったこと</span>
+        </div>
+        <textarea id="ref03" placeholder="ミスしたこと・改善したい場面"></textarea>
+      </div>
+
+      <div class="ref-card ref-04">
+        <div class="ref-header">
+          <span class="ref-num">04</span>
+          <span class="ref-title">次回の練習・試合で意識すること</span>
+        </div>
+        <textarea id="ref04" placeholder="次の具体的なアクション"></textarea>
+      </div>
+
+      <div class="ref-card ref-05">
+        <div class="ref-header">
+          <span class="ref-num">05</span>
+          <span class="ref-title">自由メモ（体調・気づき・コーチの言葉）</span>
+        </div>
+        <textarea id="ref05" placeholder="感じたことやメモ"></textarea>
+      </div>
+
+      <div class="parent-card">
+        <div class="parent-title">👪 保護者からの応援コメント</div>
+        <textarea id="parentComment" placeholder="頑張っていた姿や気づいたことなど"></textarea>
+      </div>
+
+      <button class="btn btn-primary" onclick="saveLog()">この内容で記録を保存する</button>
+    </section>
+
+    <!-- 2. 記録一覧タブ -->
+    <section id="tab-list" class="view-section">
+      <div class="filter-bar">
+        <button class="filter-chip active" data-filter="すべて" onclick="setFilter('すべて')">すべて</button>
+        <button class="filter-chip" data-filter="練習" onclick="setFilter('練習')">練習</button>
+        <button class="filter-chip" data-filter="試合" onclick="setFilter('試合')">試合</button>
+        <button class="filter-chip" data-filter="自主練" onclick="setFilter('自主練')">自主練</button>
+      </div>
+      <div id="logListContainer"></div>
+    </section>
+
+    <!-- 3. PDF提出タブ -->
+    <section id="tab-pdf" class="view-section">
+      <div class="card">
+        <div class="section-title">コーチ提出用 A4レポート作成</div>
+        <div class="form-group">
+          <label class="form-label">出力する年月を選択</label>
+          <input type="month" id="pdfMonth" />
+        </div>
+        <button class="btn btn-navy" onclick="printMonthlyReport()">A4サイズでPDF保存・印刷する</button>
+      </div>
+    </section>
+
+    <!-- 4. 設定・クラウド同期タブ -->
+    <section id="tab-settings" class="view-section">
+      <!-- クラウド同期 / シリアルコード認証 -->
+      <div class="cloud-box" id="cloudAuthBox">
+        <div id="loggedOutPanel">
+          <h3>☁️ クラウド自動同期（製品版ロック解除）</h3>
+          <p>購入者専用シリアルコードとメールアドレスを登録すると、記録件数が無制限になり、PDF出力・クラウド引き継ぎが解放されます。</p>
+
+          <div class="auth-tabs">
+            <div id="tabRegister" class="auth-tab active" onclick="switchAuthMode('register')">初回登録（コード入力）</div>
+            <div id="tabLogin" class="auth-tab" onclick="switchAuthMode('login')">登録済みログイン</div>
+          </div>
+
+          <div id="serialFieldWrap">
+            <input type="text" id="serialCodeInput" placeholder="シリアルコード（例: SN-XXXX-XXXX）" />
+          </div>
+          <input type="email" id="authEmail" placeholder="メールアドレス" />
+          <input type="password" id="authPassword" placeholder="パスワード（6文字以上）" />
+
+          <button id="authSubmitBtn" class="btn btn-primary" onclick="handleAuthSubmit()">シリアルコード認証してクラウド登録</button>
+        </div>
+
+        <div id="loggedInPanel" style="display:none;">
+          <h3>✅ クラウド自動同期中（製品版）</h3>
+          <p id="loggedInUserText" style="margin-bottom:10px;"></p>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-outline btn-sm" style="flex:1;" onclick="syncNow()">今すぐ手動同期</button>
+            <button class="btn btn-danger btn-sm" style="flex:1;" onclick="handleLogout()">バックアップしてログアウト</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- プロフィール設定 -->
+      <div class="card">
+        <div class="section-title">選手プロフィール設定</div>
+        <div class="form-group">
+          <label class="form-label">選手名（15文字以内）</label>
+          <input type="text" id="settingPlayerName" maxlength="15" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">所属チーム（20文字以内）</label>
+          <input type="text" id="settingTeamName" maxlength="20" />
+        </div>
+        <button class="btn btn-primary" onclick="saveProfile()">プロフィールを保存する</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ボトムナビ -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" data-tab="input" onclick="switchTab('input')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+      <span>記録入力</span>
+    </button>
+    <button class="nav-item" data-tab="list" onclick="switchTab('list')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+      <span>記録一覧</span>
+    </button>
+    <button class="nav-item" data-tab="pdf" onclick="handlePdfTabClick()">
+      <span id="pdfLockIcon" class="lock-dot">🔒</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      <span>PDF提出</span>
+    </button>
+    <button class="nav-item" data-tab="settings" onclick="switchTab('settings')">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>設定</span>
+    </button>
+  </nav>
+
+  <!-- リフティング記録更新モーダル -->
+  <div id="liftingModal" class="modal-backdrop">
+    <div class="modal-card">
+      <h3 class="modal-title">リフティング最高記録の更新</h3>
+      <div class="form-group">
+        <label class="form-label">新しい最高回数（回）</label>
+        <input type="number" id="modalLiftingCount" min="0" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">記録達成日</label>
+        <input type="date" id="modalLiftingDate" />
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeLiftingModal()">キャンセル</button>
+        <button class="btn btn-primary" onclick="saveLiftingRecord()">保存する</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 製品版解除案内モーダル -->
+  <div id="upgradeModal" class="modal-backdrop">
+    <div class="modal-card">
+      <h3 class="modal-title">🔒 製品版（クラウド同期）のご案内</h3>
+      <p id="upgradeReasonText" style="font-size:13px; color:#334155; margin:0 0 14px;"></p>
+      <div class="modal-actions">
+        <button class="btn btn-outline" onclick="closeUpgradeModal()">閉じる</button>
+        <button class="btn btn-primary" onclick="goToUnlock()">シリアルコード入力へ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- A4印刷専用エリア -->
+  <div id="print-area"></div>
+
+  <!-- Firebase SDK (Compat v10) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script>
+    // Firebase設定（soccer-note-7527d）
+    const firebaseConfig = {
+      apiKey: "AIzaSyAAn2WezSmRU1Kwa8STclfQFUw00IFSkKg",
+      authDomain: "soccer-note-7527d.firebaseapp.com",
+      projectId: "soccer-note-7527d",
+      storageBucket: "soccer-note-7527d.firebasestorage.app",
+      messagingSenderId: "735572447768",
+      appId: "1:735572447768:web:bc3aaa5e09ffa6993f296d",
+      measurementId: "G-MQ31QQ55ME"
+    };
+
+    const FREE_MAX_LOGS = 10;
+    const STORAGE_KEY = 'soccer_note_data_v2';
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    let currentUser = null;
+    let authMode = 'register';
+    let currentFilter = 'すべて';
+
+    let appState = {
+      profile: { playerName: '', teamName: '' },
+      lifting: { count: 0, date: '' },
+      logs: []
+    };
+
+    // シークレットモード簡易検知
+    async function detectIncognito() {
+      try {
+        if ('storage' in navigator && 'estimate' in navigator.storage) {
+          const { quota } = await navigator.storage.estimate();
+          if (quota && quota < 120000000) {
+            document.getElementById('incognitoBanner').classList.add('show');
+          }
+        }
+      } catch (e) {}
+    }
+
+    // ローカル保存データの読み込み
+    function loadLocalData() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          appState = {
+            profile: parsed.profile || { playerName: '', teamName: '' },
+            lifting: parsed.lifting || { count: 0, date: '' },
+            logs: Array.isArray(parsed.logs) ? parsed.logs : []
+          };
+        }
+      } catch (e) {}
+    }
+
+    // 保存（ログイン中ならローカル＋クラウド両方に自動保存）
+    async function persistData() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+
+      if (db && currentUser) {
+        try {
+          await db.collection('users').doc(currentUser.uid).set({
+            email: currentUser.email,
+            profile: appState.profile,
+            lifting: appState.lifting,
+            logs: appState.logs,
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+          }, { merge: true });
+        } catch (err) {
+          console.error('Cloud sync error:', err);
+        }
+      }
+    }
+
+    // クラウドからデータ取得（未ログイン時の記録があれば統合）
+    async function loadFromCloud(user) {
+      if (!db || !user) return;
+      const docRef = db.collection('users').doc(user.uid);
+      const snap = await docRef.get();
+      if (snap.exists) {
+        const data = snap.data();
+        const cloudLogs = Array.isArray(data.logs) ? data.logs : [];
+        const map = new Map();
+        cloudLogs.forEach(item => map.set(item.id, item));
+        appState.logs.forEach(item => { if (!map.has(item.id)) map.set(item.id, item); });
+
+        appState.logs = Array.from(map.values()).sort((a, b) => b.date.localeCompare(a.date));
+        if (data.profile && data.profile.playerName) appState.profile = data.profile;
+        if (data.lifting && data.lifting.count > (appState.lifting.count || 0)) appState.lifting = data.lifting;
+      }
+      await persistData();
+      renderAll();
+    }
+
+    // UI全体の描画更新
+    function renderAll() {
+      const isPro = !!currentUser;
+
+      const badge = document.getElementById('planBadge');
+      const lockIcon = document.getElementById('pdfLockIcon');
+      if (isPro) {
+        badge.className = 'plan-badge pro';
+        badge.textContent = 'PRO クラウド同期中';
+        lockIcon.style.display = 'none';
+        document.getElementById('loggedOutPanel').style.display = 'none';
+        document.getElementById('loggedInPanel').style.display = 'block';
+        document.getElementById('loggedInUserText').textContent = `ログイン中: ${currentUser.email}`;
+      } else {
+        badge.className = 'plan-badge free';
+        badge.textContent = `FREE (${appState.logs.length}/${FREE_MAX_LOGS}件)`;
+        lockIcon.style.display = 'inline';
+        document.getElementById('loggedOutPanel').style.display = 'block';
+        document.getElementById('loggedInPanel').style.display = 'none';
+      }
+
+      document.getElementById('totalCount').textContent = appState.logs.length;
+      document.getElementById('headerPlayerName').textContent = appState.profile.playerName || '選手名未設定';
+      document.getElementById('headerTeamName').textContent = appState.profile.teamName ? `｜ ${appState.profile.teamName}` : '';
+      document.getElementById('headerLiftingCount').textContent = appState.lifting.count || 0;
+      document.getElementById('headerLiftingDate').textContent = appState.lifting.date ? `(${appState.lifting.date})` : '';
+
+      document.getElementById('settingPlayerName').value = appState.profile.playerName || '';
+      document.getElementById('settingTeamName').value = appState.profile.teamName || '';
+
+      renderLogList();
+    }
+
+    // 記録一覧描画
+    function renderLogList() {
+      const container = document.getElementById('logListContainer');
+      const filtered = currentFilter === 'すべて'
+        ? appState.logs
+        : appState.logs.filter(l => l.type === currentFilter);
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="card" style="text-align:center; color:#64748b; font-size:13px;">まだ記録がありません</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(log => `
+        <div class="log-item">
+          <div class="log-top">
+            <div class="log-date-type">
+              <span class="log-date">${escapeHtml(log.date)}</span>
+              <span class="type-badge type-${escapeHtml(log.type)}">${escapeHtml(log.type)}</span>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-outline btn-sm" onclick="editLog('${log.id}')">編集</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteLog('${log.id}')">削除</button>
+            </div>
+          </div>
+          ${log.ref01 ? `<div class="log-row"><strong>01 テーマ・目標</strong>${escapeHtml(log.ref01)}</div>` : ''}
+          ${log.ref02 ? `<div class="log-row"><strong>02 うまくいったこと</strong>${escapeHtml(log.ref02)}</div>` : ''}
+          ${log.ref03 ? `<div class="log-row"><strong>03 課題</strong>${escapeHtml(log.ref03)}</div>` : ''}
+          ${log.ref04 ? `<div class="log-row"><strong>04 次回意識すること</strong>${escapeHtml(log.ref04)}</div>` : ''}
+          ${log.ref05 ? `<div class="log-row"><strong>05 自由メモ</strong>${escapeHtml(log.ref05)}</div>` : ''}
+          ${log.parentComment ? `<div class="log-parent-box"><strong>👪 保護者コメント:</strong> ${escapeHtml(log.parentComment)}</div>` : ''}
+        </div>
+      `).join('');
+    }
+
+    // 記録保存（無料版は10件制限）
+    async function saveLog() {
+      const editId = document.getElementById('editId').value;
+      const isPro = !!currentUser;
+
+      if (!editId && !isPro && appState.logs.length >= FREE_MAX_LOGS) {
+        openUpgradeModal('無料版で保存できる記録は10件までです。BASEで購入したシリアルコードを登録すると、無制限のクラウド保存が解放されます。');
+        return;
+      }
+
+      const entry = {
+        id: editId || 'log_' + Date.now(),
+        date: document.getElementById('logDate').value || getTodayStr(),
+        type: document.getElementById('logType').value,
+        ref01: document.getElementById('ref01').value.trim(),
+        ref02: document.getElementById('ref02').value.trim(),
+        ref03: document.getElementById('ref03').value.trim(),
+        ref04: document.getElementById('ref04').value.trim(),
+        ref05: document.getElementById('ref05').value.trim(),
+        parentComment: document.getElementById('parentComment').value.trim()
+      };
+
+      if (editId) {
+        const idx = appState.logs.findIndex(l => l.id === editId);
+        if (idx !== -1) appState.logs[idx] = entry;
+      } else {
+        appState.logs.unshift(entry);
+      }
+
+      appState.logs.sort((a, b) => b.date.localeCompare(a.date));
+      await persistData();
+      resetForm();
+      setFilter('すべて');
+      renderAll();
+      switchTab('list');
+      showToast(isPro ? 'クラウドに保存しました' : '端末に保存しました');
+    }
+
+    function editLog(id) {
+      const log = appState.logs.find(l => l.id === id);
+      if (!log) return;
+      document.getElementById('editId').value = log.id;
+      document.getElementById('logDate').value = log.date;
+      document.getElementById('logType').value = log.type;
+      document.getElementById('ref01').value = log.ref01 || '';
+      document.getElementById('ref02').value = log.ref02 || '';
+      document.getElementById('ref03').value = log.ref03 || '';
+      document.getElementById('ref04').value = log.ref04 || '';
+      document.getElementById('ref05').value = log.ref05 || '';
+      document.getElementById('parentComment').value = log.parentComment || '';
+      document.getElementById('formHeading').textContent = '記録を編集する';
+      document.getElementById('cancelEditBtn').style.display = 'inline-flex';
+      switchTab('input');
+    }
+
+    async function deleteLog(id) {
+      if (!confirm('この記録を削除しますか？')) return;
+      appState.logs = appState.logs.filter(l => l.id !== id);
+      await persistData();
+      renderAll();
+      showToast('削除しました');
+    }
+
+    function resetForm() {
+      document.getElementById('editId').value = '';
+      document.getElementById('logDate').value = getTodayStr();
+      document.getElementById('logType').value = '練習';
+      ['ref01', 'ref02', 'ref03', 'ref04', 'ref05', 'parentComment'].forEach(id => {
+        document.getElementById(id).value = '';
+      });
+      document.getElementById('formHeading').textContent = '新しい記録をつける';
+      document.getElementById('cancelEditBtn').style.display = 'none';
+    }
+
+    // プロフィール保存
+    async function saveProfile() {
+      appState.profile.playerName = document.getElementById('settingPlayerName').value.trim();
+      appState.profile.teamName = document.getElementById('settingTeamName').value.trim();
+      await persistData();
+      renderAll();
+      showToast('プロフィールを保存しました');
+    }
+
+    // リフティング更新モーダル
+    function openLiftingModal() {
+      document.getElementById('modalLiftingCount').value = appState.lifting.count || '';
+      document.getElementById('modalLiftingDate').value = appState.lifting.date || getTodayStr();
+      document.getElementById('liftingModal').classList.add('show');
+    }
+    function closeLiftingModal() {
+      document.getElementById('liftingModal').classList.remove('show');
+    }
+    async function saveLiftingRecord() {
+      const cnt = parseInt(document.getElementById('modalLiftingCount').value, 10) || 0;
+      const dt = document.getElementById('modalLiftingDate').value || getTodayStr();
+      appState.lifting = { count: cnt, date: dt };
+      await persistData();
+      renderAll();
+      closeLiftingModal();
+      showToast('リフティング記録を更新しました');
+    }
+
+    // PDFタブ制御（無料版はロック）
+    function handlePdfTabClick() {
+      if (!currentUser) {
+        openUpgradeModal('コーチ提出用PDF作成機能は製品版限定です。BASEで購入したシリアルコードを登録すると解放されます。');
+        return;
+      }
+      switchTab('pdf');
+    }
+
+    // A4レポート印刷
+    function printMonthlyReport() {
+      const ym = document.getElementById('pdfMonth').value;
+      if (!ym) { alert('出力する年月を選択してください'); return; }
+      const targetLogs = appState.logs
+        .filter(l => l.date.startsWith(ym))
+        .sort((a, b) => a.date.localeCompare(b.date));
+
+      if (targetLogs.length === 0) {
+        alert('選択した年月の記録がありません');
+        return;
+      }
+
+      const isNewRecord = appState.lifting.date && appState.lifting.date.startsWith(ym);
+      const printArea = document.getElementById('print-area');
+      printArea.innerHTML = `
+        <div style="border-bottom:2px solid #0d1b2a; padding-bottom:8px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:flex-end;">
+          <div>
+            <div style="font-size:11px; color:#059669; font-weight:bold;">JUNIOR PLAYER LOG / SOCCER NOTE</div>
+            <h1 style="margin:2px 0 0; font-size:20px;">${ym.replace('-', '年')}月 サッカーノート提出レポート</h1>
+          </div>
+          <div style="text-align:right; font-size:12px;">
+            <div>選手名: <strong>${escapeHtml(appState.profile.playerName || '未設定')}</strong></div>
+            <div>所属チーム: ${escapeHtml(appState.profile.teamName || '未設定')}</div>
+            <div>リフティング最高: <strong>${appState.lifting.count || 0}回</strong> ${isNewRecord ? '<span style="background:#f59e0b;color:#fff;padding:1px 5px;border-radius:3px;font-size:10px;">NEW RECORD!</span>' : ''}</div>
+          </div>
+        </div>
+        ${targetLogs.map(log => `
+          <div style="border:1px solid #cbd5e1; border-radius:6px; padding:10px; margin-bottom:10px; page-break-inside:avoid;">
+            <div style="font-weight:bold; font-size:13px; border-bottom:1px solid #e2e8f0; padding-bottom:4px; margin-bottom:6px;">
+              ${escapeHtml(log.date)} ［${escapeHtml(log.type)}］
+            </div>
+            <div style="font-size:11px; line-height:1.5;">
+              ${log.ref01 ? `<div><strong>01 目標:</strong> ${escapeHtml(log.ref01)}</div>` : ''}
+              ${log.ref02 ? `<div><strong>02 成長:</strong> ${escapeHtml(log.ref02)}</div>` : ''}
+              ${log.ref03 ? `<div><strong>03 課題:</strong> ${escapeHtml(log.ref03)}</div>` : ''}
+              ${log.ref04 ? `<div><strong>04 次回:</strong> ${escapeHtml(log.ref04)}</div>` : ''}
+              ${log.ref05 ? `<div><strong>05 メモ:</strong> ${escapeHtml(log.ref05)}</div>` : ''}
+              ${log.parentComment ? `<div style="margin-top:4px; background:#fffbeb; padding:4px 6px;"><strong>保護者コメント:</strong> ${escapeHtml(log.parentComment)}</div>` : ''}
+            </div>
+          </div>
+        `).join('')}
+      `;
+      window.print();
+    }
+
+    // 認証モード切替
+    function switchAuthMode(mode) {
+      authMode = mode;
+      document.getElementById('tabRegister').classList.toggle('active', mode === 'register');
+      document.getElementById('tabLogin').classList.toggle('active', mode === 'login');
+      document.getElementById('serialFieldWrap').style.display = mode === 'register' ? 'block' : 'none';
+      document.getElementById('authSubmitBtn').textContent = mode === 'register'
+        ? 'シリアルコード認証してクラウド登録'
+        : 'ログインして記録を引き継ぐ';
+    }
+
+    // シリアルコード検証＋新規登録 / ログイン実行
+    async function handleAuthSubmit() {
+      const email = document.getElementById('authEmail').value.trim();
+      const password = document.getElementById('authPassword').value;
+      const serial = document.getElementById('serialCodeInput').value.trim().toUpperCase();
+
+      if (!email || !password) {
+        alert('メールアドレスとパスワードを入力してください');
+        return;
+      }
+
+      try {
+        if (authMode === 'login') {
+          await auth.signInWithEmailAndPassword(email, password);
+          showToast('ログインしました');
+          return;
+        }
+
+        if (!serial) {
+          alert('BASEで購入したシリアルコードを入力してください');
+          return;
+        }
+
+        const serialRef = db.collection('serial_codes').doc(serial);
+        const serialSnap = await serialRef.get();
+
+        if (!serialSnap.exists) {
+          alert('無効なシリアルコードです。入力内容をご確認ください。');
+          return;
+        }
+
+        const sData = serialSnap.data();
+        const maxUses = sData.maxUses || 1;
+        const usedCount = sData.usedCount || 0;
+
+        if (sData.active === false || usedCount >= maxUses) {
+          alert('このシリアルコードはすでに使用済み（上限到達）です。');
+          return;
+        }
+
+        const cred = await auth.createUserWithEmailAndPassword(email, password);
+
+        await db.runTransaction(async (tx) => {
+          const freshSnap = await tx.get(serialRef);
+          const freshData = freshSnap.data();
+          const newCount = (freshData.usedCount || 0) + 1;
+          tx.update(serialRef, {
+            usedCount: newCount,
+            active: newCount < (freshData.maxUses || 1),
+            usedBy: firebase.firestore.FieldValue.arrayUnion(cred.user.uid),
+            lastUsedAt: firebase.firestore.FieldValue.serverTimestamp()
+          });
+        });
+
+        await loadFromCloud(cred.user);
+        showToast('製品版の登録が完了しました！');
+      } catch (err) {
+        alert('エラー: ' + (err.message || '認証に失敗しました'));
+      }
+    }
+
+    async function syncNow() {
+      await persistData();
+      showToast('クラウドと最新状態を同期しました');
+    }
+
+    async function handleLogout() {
+      if (!auth) return;
+      await persistData();
+      await auth.signOut();
+      showToast('クラウドにバックアップしてログアウトしました');
+    }
+
+    // モーダル・ナビ制御
+    function openUpgradeModal(reason) {
+      document.getElementById('upgradeReasonText').textContent = reason;
+      document.getElementById('upgradeModal').classList.add('show');
+    }
+    function closeUpgradeModal() {
+      document.getElementById('upgradeModal').classList.remove('show');
+    }
+    function goToUnlock() {
+      closeUpgradeModal();
+      switchTab('settings');
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-' + tabName).classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(el => {
+        el.classList.toggle('active', el.dataset.tab === tabName);
+      });
+    }
+
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-chip').forEach(el => {
+        el.classList.toggle('active', el.dataset.filter === filter);
+      });
+      renderLogList();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2400);
+    }
+
+    function getTodayStr() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // 初期化処理
+    window.addEventListener('DOMContentLoaded', () => {
+      detectIncognito();
+      loadLocalData();
+      document.getElementById('logDate').value = getTodayStr();
+      document.getElementById('pdfMonth').value = getTodayStr().slice(0, 7);
+      renderAll();
+
+      auth.onAuthStateChanged(async (user) => {
+        currentUser = user;
+        if (user) {
+          await loadFromCloud(user);
+        } else {
+          renderAll();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
