@@ -1751,40 +1751,36 @@
     .sheet-log-key { font-weight: 800; color: #0F172A; }
 
     /* ==========================================================================
-       8. INLINE PAGE-BOTTOM AD SLOT (NON-FIXED) + FIXED BOTTOM NAVIGATION BAR
+       8. INLINE PAGE-BOTTOM AD SLOT (NON-FIXED, CENTERED) + BOTTOM NAVIGATION
        ========================================================================== */
     .inline-ad-section {
-      padding: 6px 11px 16px;
+      padding: 6px 11px 18px;
       display: flex;
       justify-content: center;
-    }
-
-    .ad-placeholder-inner {
-      width: 100%;
-      max-width: 320px;
-      min-height: 54px;
-      border: 1px dashed #94A3B8;
-      border-radius: 10px;
-      background-color: #FFFFFF;
-      display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 8px 10px;
-      font-size: 11px;
-      font-weight: 700;
-      color: #64748B;
       text-align: center;
     }
 
-    .ad-tag-badge {
-      background-color: #CBD5E1;
-      color: #334155;
-      font-size: 9px;
-      font-weight: 900;
-      padding: 1px 5px;
-      border-radius: 4px;
-      letter-spacing: 0.04em;
+    .inline-ad-section a {
+      display: inline-block;
+      line-height: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    .inline-ad-section img[width="320"] {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    .inline-ad-section img[width="1"] {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
     }
 
     .bottom-tabbar {
@@ -2361,15 +2357,12 @@
   </section>
 
   <!-- ========================================================================
-       INLINE PAGE-BOTTOM AD SLOT (NON-FIXED, SCROLLS WITH PAGE)
+       INLINE PAGE-BOTTOM AD SLOT (A8.net 320x50 BANNER)
        ======================================================================== -->
   <div id="app-ad-banner" class="inline-ad-section" aria-label="広告スペース">
-    <!-- ▼▼▼ ここに広告タグ（忍者AdMax / Google AdSense / A8.net等）を貼り付け ▼▼▼ -->
-    <div class="ad-placeholder-inner">
-      <span class="ad-tag-badge">PR</span>
-      <span>広告表示スペース（バナー対応）</span>
-    </div>
-    <!-- ▲▲▲ ここまで広告タグ貼り付けエリア ▲▲▲ -->
+    <a href="https://px.a8.net/svt/ejp?a8mat=4BIND3+B7NXP6+4ABU+67JU9" rel="nofollow">
+    <img border="0" width="320" height="50" alt="" src="https://www26.a8.net/svt/bgt?aid=261210567678&wid=002&eno=01&mid=s00000020001001043000&mc=1"></a>
+    <img border="0" width="1" height="1" src="https://www18.a8.net/0.gif?a8mat=4BIND3+B7NXP6+4ABU+67JU9" alt="">
   </div>
 
   <!-- ========================================================================
