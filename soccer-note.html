@@ -1759,7 +1759,7 @@
     .sheet-log-key { font-weight: 800; color: #0F172A; }
 
     /* ==========================================================================
-       8. INLINE PAGE-BOTTOM AD SLOT (SHOWN ONLY IN FREE MODE) + BOTTOM NAVIGATION
+       8. INLINE PAGE-BOTTOM AD SLOT + BOTTOM NAVIGATION
        ========================================================================== */
     .inline-ad-section {
       padding: 6px 11px 18px;
@@ -2365,7 +2365,7 @@
   </section>
 
   <!-- ========================================================================
-       INLINE PAGE-BOTTOM AD SLOT (SHOWN ONLY FOR FREE USERS)
+       INLINE PAGE-BOTTOM AD SLOT (SHOWN IN BOTH FREE & PRO VERSIONS)
        ======================================================================== -->
   <div id="app-ad-banner" class="inline-ad-section" aria-label="広告スペース">
     <a href="https://px.a8.net/svt/ejp?a8mat=4BIND3+B7NXP6+4ABU+67JU9" rel="nofollow">
@@ -3293,7 +3293,6 @@
     const proCard = document.getElementById('pro-license-card');
     const lockedView = document.getElementById('pro-locked-view');
     const unlockedView = document.getElementById('pro-unlocked-view');
-    const adBanner = document.getElementById('app-ad-banner');
 
     if (state.pro.isPro) {
       if (planBadge) {
@@ -3304,7 +3303,6 @@
       if (proCard) proCard.classList.add('is-unlocked');
       if (lockedView) lockedView.style.display = 'none';
       if (unlockedView) unlockedView.style.display = 'block';
-      if (adBanner) adBanner.style.display = 'none';
       const emailEl = document.getElementById('pro-user-email');
       const serialEl = document.getElementById('pro-user-serial');
       if (emailEl) emailEl.textContent = state.pro.email || '認証済み';
@@ -3318,7 +3316,6 @@
       if (proCard) proCard.classList.remove('is-unlocked');
       if (lockedView) lockedView.style.display = 'block';
       if (unlockedView) unlockedView.style.display = 'none';
-      if (adBanner) adBanner.style.display = 'flex';
     }
 
     const playerEl = document.getElementById('header-player-name');
