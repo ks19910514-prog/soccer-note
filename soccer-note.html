@@ -140,6 +140,171 @@
     }
 
     /* ==========================================================================
+       1.5 TITLE / LAUNCH SCREEN (PRO LOGIN OR GUEST FREE START)
+       ========================================================================== */
+    .title-screen-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      background: radial-gradient(circle at top center, #1E293B 0%, #0F172A 68%, #090D16 100%);
+      color: #FFFFFF;
+      z-index: 75;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: calc(26px + env(safe-area-inset-top, 0px)) 16px calc(36px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .title-screen-overlay.hidden {
+      display: none !important;
+      pointer-events: none !important;
+    }
+
+    .title-hero {
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .title-emblem {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 12px;
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.24) 0%, rgba(15, 23, 42, 0.9) 100%);
+      border: 2px solid #10B981;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.28);
+    }
+
+    .title-kicker {
+      font-size: 10.5px;
+      font-weight: 900;
+      letter-spacing: 0.14em;
+      color: #10B981;
+      margin-bottom: 4px;
+    }
+
+    .title-logo {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      color: #FFFFFF;
+      margin: 0 0 6px;
+      line-height: 1.15;
+    }
+
+    .title-tagline {
+      font-size: 12.5px;
+      color: #CBD5E1;
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .title-card {
+      background-color: #FFFFFF;
+      color: #0F172A;
+      border-radius: 20px;
+      padding: 16px 14px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+      border-top: 4px solid #F59E0B;
+    }
+
+    .title-mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background-color: #F1F5F9;
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 13px;
+    }
+
+    .title-mode-btn {
+      padding: 9px 4px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: #64748B;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .title-mode-btn.active {
+      background-color: #0F172A;
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.2);
+    }
+
+    .title-pro-benefits {
+      background-color: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: 11px;
+      padding: 9px 11px;
+      margin-bottom: 12px;
+      font-size: 11.5px;
+      color: #78350F;
+      line-height: 1.55;
+    }
+
+    .title-pro-benefits strong {
+      color: #B45309;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .title-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 15px 0 12px;
+      color: #94A3B8;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .title-divider::before,
+    .title-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: #E2E8F0;
+    }
+
+    .guest-start-btn {
+      width: 100%;
+      padding: 13px 12px;
+      border-radius: 13px;
+      border: 1.5px solid #CBD5E1;
+      background-color: #F8FAFC;
+      color: #1E293B;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: background-color 0.15s ease;
+    }
+
+    .guest-start-btn:active {
+      background-color: #E2E8F0;
+    }
+
+    .guest-sub-note {
+      font-size: 11px;
+      font-weight: 700;
+      color: #64748B;
+    }
+
+    /* ==========================================================================
        2. 3-ROW HEADER (WITH PLAN STATUS BADGE)
        ========================================================================== */
     .app-header {
@@ -475,7 +640,7 @@
     }
 
     .form-block {
-      margin-bottom: 14px;
+      margin-bottom: 13px;
     }
 
     .form-block:last-child {
@@ -738,7 +903,7 @@
       border-radius: 14px;
       background: linear-gradient(135deg, #10B981 0%, #059669 100%);
       color: #FFFFFF;
-      font-size: 15.5px;
+      font-size: 15px;
       font-weight: 800;
       letter-spacing: 0.02em;
       cursor: pointer;
@@ -1230,7 +1395,7 @@
     }
 
     /* ==========================================================================
-       7.5 PRO UPGRADE & AUTH SETTINGS CARDS
+       7.5 PRO STATUS CARD IN SETTINGS
        ========================================================================== */
     .pro-card-highlight {
       background: linear-gradient(180deg, #FFFBEB 0%, #FFFFFF 45%);
@@ -1242,57 +1407,23 @@
       border-color: #A7F3D0;
     }
 
-    .auth-mode-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background-color: #F1F5F9;
-      padding: 4px;
-      border-radius: 11px;
-      margin-bottom: 13px;
-    }
-
-    .auth-mode-btn {
-      padding: 8px 4px;
-      border-radius: 8px;
-      border: none;
-      background: transparent;
-      color: #64748B;
-      font-size: 12.5px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .auth-mode-btn.active {
-      background-color: #FFFFFF;
-      color: #0F172A;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
-    }
-
-    .pro-feature-list {
-      margin: 0 0 12px;
-      padding: 10px 12px;
-      background-color: #FFFFFF;
-      border: 1px solid #FDE68A;
-      border-radius: 11px;
-      list-style: none;
-      font-size: 12px;
-      color: #78350F;
-      line-height: 1.65;
-    }
-
-    .pro-feature-list li::before {
-      content: "✓ ";
-      color: #D97706;
-      font-weight: 900;
-    }
-
     .pro-unlocked-box {
       background-color: #ECFDF5;
       border: 1px solid #6EE7B7;
       border-radius: 12px;
       padding: 12px;
       color: #065F46;
+      font-size: 12.5px;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .free-status-box {
+      background-color: #FFFBEB;
+      border: 1px solid #FDE68A;
+      border-radius: 12px;
+      padding: 12px;
+      color: #78350F;
       font-size: 12.5px;
       line-height: 1.6;
       margin-bottom: 12px;
@@ -1535,7 +1666,7 @@
       position: fixed;
       inset: 0;
       background-color: rgba(15, 23, 42, 0.72);
-      z-index: 80;
+      z-index: 85;
       align-items: center;
       justify-content: center;
       padding: 12px;
@@ -1581,7 +1712,7 @@
       border-radius: 999px;
       font-size: 12px;
       font-weight: 800;
-      z-index: 90;
+      z-index: 95;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
@@ -1600,6 +1731,74 @@
 
 <div class="app-container">
   <!-- ========================================================================
+       TITLE / LAUNCH SCREEN (PRO LOGIN OR GUEST START)
+       ======================================================================== -->
+  <section id="title-screen" class="title-screen-overlay" aria-label="タイトル画面">
+    <div>
+      <div class="title-hero">
+        <div class="title-emblem" aria-hidden="true">
+          <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <circle cx="12" cy="11" r="3"></circle>
+          </svg>
+        </div>
+        <div class="title-kicker">JUNIOR PLAYER GROWTH LOG</div>
+        <h1 class="title-logo">SOCCER NOTE</h1>
+        <p class="title-tagline">日々の練習・試合の振り返りと成長を可視化する<br>ジュニアサッカー専用デジタルノート</p>
+      </div>
+
+      <div class="title-card">
+        <div class="title-mode-tabs">
+          <button type="button" id="title-tab-register" class="title-mode-btn active" onclick="switchTitleAuthMode('register')">シリアルコード登録</button>
+          <button type="button" id="title-tab-login" class="title-mode-btn" onclick="switchTitleAuthMode('login')">PROログイン</button>
+        </div>
+
+        <div id="title-pro-benefits" class="title-pro-benefits">
+          <strong>★ PRO版特典（シリアルコード認証）</strong>
+          記録件数無制限 / コーチ提出用A4レポートPDF出力 / クラウド自動同期（機種変更引き継ぎ対応）
+        </div>
+
+        <form id="title-auth-form" onsubmit="handleTitleAuthSubmit(event)" novalidate>
+          <div class="form-block" id="title-serial-block">
+            <div class="label-row">
+              <label for="title-serial" class="field-title">シリアルコード</label>
+              <span class="tag-required">必須</span>
+            </div>
+            <input type="text" id="title-serial" placeholder="例：SN-TEST-001" autocapitalize="characters" autocomplete="off">
+          </div>
+
+          <div class="form-block">
+            <div class="label-row">
+              <label for="title-email" class="field-title">メールアドレス</label>
+              <span class="tag-required">必須</span>
+            </div>
+            <input type="email" id="title-email" placeholder="example@mail.com" autocomplete="email">
+          </div>
+
+          <div class="form-block">
+            <div class="label-row">
+              <label for="title-password" class="field-title">パスワード（6文字以上）</label>
+              <span class="tag-required">必須</span>
+            </div>
+            <input type="password" id="title-password" placeholder="6文字以上のパスワード" autocomplete="current-password">
+          </div>
+
+          <button type="submit" id="btn-title-submit" class="primary-cta gold-cta">
+            <span id="btn-title-submit-label">PRO版を解放してスタート</span>
+          </button>
+        </form>
+
+        <div class="title-divider">または</div>
+
+        <button type="button" class="guest-start-btn" onclick="startAsGuest()">
+          <span>ゲストとして無料版で始める</span>
+          <span class="guest-sub-note">登録不要・累計10件まで記録可能</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
        3-ROW HEADER
        ======================================================================== -->
   <header class="app-header">
@@ -1617,7 +1816,7 @@
         </div>
       </div>
       <div class="header-right-badges">
-        <button type="button" id="header-plan-badge" class="plan-status-pill is-free" onclick="switchTab('tab-settings')">
+        <button type="button" id="header-plan-badge" class="plan-status-pill is-free" onclick="openTitleScreenFromApp()">
           <span>FREE (0/10件)</span>
         </button>
         <div class="header-total-pill" aria-label="トータル記録数">
@@ -1878,61 +2077,31 @@
   </section>
 
   <!-- ========================================================================
-       TAB 4: 設定 (PRO LICENSE / CLOUD SYNC + PLAYER PROFILE)
+       TAB 4: 設定 (ACCOUNT STATUS + PLAYER PROFILE)
        ======================================================================== -->
   <section id="tab-settings" class="tab-panel">
+    <!-- ACCOUNT / PLAN STATUS CARD -->
     <section id="pro-license-card" class="academy-card pro-card-highlight">
       <div class="section-header">
         <div class="section-header-left">
-          <span class="pro-chip">PRO LICENSE</span>
-          <span class="section-title">PRO版認証・クラウド同期</span>
+          <span class="pro-chip">PLAN &amp; ACCOUNT</span>
+          <span class="section-title">現在のプラン・アカウント</span>
         </div>
         <span class="section-en">ACCOUNT</span>
       </div>
 
+      <!-- View A: When Guest / Free -->
       <div id="pro-locked-view">
-        <ul class="pro-feature-list">
-          <li>記録件数の上限（10件）を解除して無制限に保存</li>
-          <li>コーチ提出用のA4レポートPDF出力（1ヶ月・複数月）を解放</li>
-          <li>クラウド自動同期で機種変更・別端末でもデータを引き継ぎ</li>
-        </ul>
-
-        <div class="auth-mode-tabs">
-          <button type="button" id="auth-tab-register" class="auth-mode-btn active" onclick="switchAuthMode('register')">シリアルコード登録</button>
-          <button type="button" id="auth-tab-login" class="auth-mode-btn" onclick="switchAuthMode('login')">登録済みログイン</button>
+        <div class="free-status-box">
+          <strong>現在：ゲスト利用（無料版 / 累計10件まで）</strong><br>
+          タイトル画面からシリアルコード認証またはPROログインを行うと、件数無制限・A4 PDF作成・クラウド自動同期が解放されます。
         </div>
-
-        <form id="pro-auth-form" onsubmit="handleProAuthSubmit(event)" novalidate>
-          <div class="form-block" id="serial-code-block">
-            <div class="label-row">
-              <label for="auth-serial" class="field-title">シリアルコード</label>
-              <span class="tag-required">必須</span>
-            </div>
-            <input type="text" id="auth-serial" placeholder="例：SN-TEST-001" autocapitalize="characters" autocomplete="off">
-          </div>
-
-          <div class="form-block">
-            <div class="label-row">
-              <label for="auth-email" class="field-title">メールアドレス</label>
-              <span class="tag-required">必須</span>
-            </div>
-            <input type="email" id="auth-email" placeholder="example@mail.com" autocomplete="email">
-          </div>
-
-          <div class="form-block">
-            <div class="label-row">
-              <label for="auth-password" class="field-title">パスワード（6文字以上）</label>
-              <span class="tag-required">必須</span>
-            </div>
-            <input type="password" id="auth-password" placeholder="6文字以上のパスワード" autocomplete="current-password">
-          </div>
-
-          <button type="submit" id="btn-pro-submit" class="primary-cta gold-cta">
-            <span id="btn-pro-submit-label">シリアルコード認証してPRO版を解放</span>
-          </button>
-        </form>
+        <button type="button" class="primary-cta gold-cta" onclick="openTitleScreenFromApp()">
+          <span>タイトル画面でPRO版認証・ログインする</span>
+        </button>
       </div>
 
+      <!-- View B: When PRO Unlocked -->
       <div id="pro-unlocked-view" style="display:none;">
         <div class="pro-unlocked-box">
           <strong>★ PRO版 認証済み（クラウド自動同期中）</strong><br>
@@ -2187,11 +2356,11 @@
   <div class="modal-box" style="border-top-color: #F59E0B;">
     <h3 class="modal-heading" id="pro-gate-title">PRO版限定機能です</h3>
     <p class="modal-text" id="pro-gate-desc">
-      無料版（FREE）では記録10件までご利用いただけます。シリアルコードを入力してPRO版を解放すると、記録無制限・コーチ提出用PDF作成・クラウド自動同期がすべて使えるようになります。
+      無料版（ゲスト利用）では記録10件までご利用いただけます。タイトル画面からシリアルコード認証でPRO版を解放すると、記録無制限・コーチ提出用PDF作成・クラウド自動同期がすべて使えるようになります。
     </p>
     <div class="modal-actions">
       <button type="button" class="secondary-cta" onclick="closeProGateModal()"><span>閉じる</span></button>
-      <button type="button" class="primary-cta gold-cta" style="padding: 11px; font-size: 13.5px;" onclick="goToProSettings()"><span>シリアルコード入力へ</span></button>
+      <button type="button" class="primary-cta gold-cta" style="padding: 11px; font-size: 13.5px;" onclick="goToTitleProAuth()"><span>タイトル画面で認証</span></button>
     </div>
   </div>
 </div>
@@ -2271,7 +2440,7 @@
       serialCode: '',
       uid: ''
     },
-    authMode: 'register',
+    titleAuthMode: 'register',
     activityType: '練習',
     condition: '絶好調',
     editingId: null,
@@ -2351,6 +2520,160 @@
   }
 
   /* ------------------------------------------------------------------------
+     TITLE SCREEN CONTROLS
+     ------------------------------------------------------------------------ */
+  function hideTitleScreen() {
+    const ts = document.getElementById('title-screen');
+    if (ts) ts.classList.add('hidden');
+  }
+
+  function showTitleScreen() {
+    const ts = document.getElementById('title-screen');
+    if (ts) {
+      ts.classList.remove('hidden');
+      ts.scrollTo({ top: 0, behavior: 'auto' });
+    }
+  }
+
+  window.openTitleScreenFromApp = function () {
+    showTitleScreen();
+  };
+
+  window.startAsGuest = function () {
+    hideTitleScreen();
+    syncHeaderAndSettings();
+    showToast('ゲスト（無料版・10件まで）で開始しました');
+  };
+
+  window.switchTitleAuthMode = function (mode) {
+    state.titleAuthMode = mode;
+    document.getElementById('title-tab-register').classList.toggle('active', mode === 'register');
+    document.getElementById('title-tab-login').classList.toggle('active', mode === 'login');
+
+    const serialBlock = document.getElementById('title-serial-block');
+    const benefitsBox = document.getElementById('title-pro-benefits');
+    const btnLabel = document.getElementById('btn-title-submit-label');
+
+    if (mode === 'register') {
+      serialBlock.style.display = 'block';
+      benefitsBox.style.display = 'block';
+      btnLabel.textContent = 'PRO版を解放してスタート';
+    } else {
+      serialBlock.style.display = 'none';
+      benefitsBox.style.display = 'none';
+      btnLabel.textContent = 'ログインしてデータを復元';
+    }
+  };
+
+  window.handleTitleAuthSubmit = async function (e) {
+    e.preventDefault();
+    const serialRaw = (document.getElementById('title-serial').value || '').trim().toUpperCase();
+    const email = (document.getElementById('title-email').value || '').trim();
+    const password = (document.getElementById('title-password').value || '').trim();
+
+    if (state.titleAuthMode === 'register' && !serialRaw) {
+      showToast('シリアルコードを入力してください');
+      return;
+    }
+    if (!email || !email.includes('@')) {
+      showToast('正しいメールアドレスを入力してください');
+      return;
+    }
+    if (password.length < 6) {
+      showToast('パスワードは6文字以上で入力してください');
+      return;
+    }
+
+    const submitBtn = document.getElementById('btn-title-submit');
+    if (submitBtn) submitBtn.disabled = true;
+
+    try {
+      if (state.titleAuthMode === 'register') {
+        const serialDocRef = doc(db, 'serial_codes', serialRaw);
+        const serialSnap = await getDoc(serialDocRef);
+
+        if (!serialSnap.exists()) {
+          showToast('無効なシリアルコードです。入力内容をご確認ください');
+          return;
+        }
+
+        const sData = serialSnap.data();
+        const isActive = sData.active !== false;
+        const maxUses = typeof sData.maxUses === 'number' ? sData.maxUses : 1;
+        const usedCount = typeof sData.usedCount === 'number' ? sData.usedCount : 0;
+
+        if (!isActive || usedCount >= maxUses || sData.used === true) {
+          showToast('このシリアルコードは利用上限に達しているか無効です');
+          return;
+        }
+
+        let userCred = null;
+        try {
+          userCred = await createUserWithEmailAndPassword(auth, email, password);
+        } catch (authErr) {
+          if (authErr.code === 'auth/email-already-in-use') {
+            userCred = await signInWithEmailAndPassword(auth, email, password);
+          } else {
+            throw authErr;
+          }
+        }
+
+        const uid = userCred.user.uid;
+        const nextUsedCount = usedCount + 1;
+        const stillActive = nextUsedCount < maxUses;
+
+        await updateDoc(serialDocRef, {
+          usedCount: nextUsedCount,
+          active: stillActive,
+          lastUsedBy: uid,
+          lastUsedEmail: email,
+          lastUsedAt: serverTimestamp()
+        });
+
+        state.pro = {
+          isPro: true,
+          email: email,
+          serialCode: serialRaw,
+          uid: uid
+        };
+        persistProState();
+        await pushDataToCloud();
+        syncHeaderAndSettings();
+        hideTitleScreen();
+        showToast('PRO版が解放され、クラウド同期が有効になりました！');
+
+      } else {
+        const userCred = await signInWithEmailAndPassword(auth, email, password);
+        const uid = userCred.user.uid;
+        state.pro.uid = uid;
+        state.pro.email = email;
+        const restored = await pullDataFromCloud(uid);
+        if (restored && state.pro.isPro) {
+          hideTitleScreen();
+          showToast('PROアカウントにログインし、データを復元しました！');
+        } else {
+          showToast('ログインしましたがPROライセンスが見つかりません');
+        }
+      }
+    } catch (err) {
+      console.warn(err);
+      if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password') {
+        showToast('メールアドレスまたはパスワードが正しくありません');
+      } else if (err.code === 'auth/operation-not-allowed') {
+        showToast('FirebaseのAuthenticationで「メール/パスワード」を有効にしてください');
+      } else if (err.code === 'auth/unauthorized-domain') {
+        showToast('承認済みドメイン設定を確認してください');
+      } else if (err.code === 'permission-denied') {
+        showToast('Firestoreのセキュリティルール設定を確認してください');
+      } else {
+        showToast('認証エラー：' + (err.message || '通信状況を確認してください'));
+      }
+    } finally {
+      if (submitBtn) submitBtn.disabled = false;
+    }
+  };
+
+  /* ------------------------------------------------------------------------
      PRO GATE MODAL
      ------------------------------------------------------------------------ */
   function openProGateModal(title, desc) {
@@ -2367,9 +2690,9 @@
     if (modal) modal.classList.remove('open');
   };
 
-  window.goToProSettings = function () {
+  window.goToTitleProAuth = function () {
     window.closeProGateModal();
-    window.switchTab('tab-settings');
+    showTitleScreen();
   };
 
   /* ------------------------------------------------------------------------
@@ -2435,137 +2758,6 @@
     showToast('クラウド同期が完了しました！');
   };
 
-  /* ------------------------------------------------------------------------
-     PRO SERIAL CODE AUTHENTICATION (MATCHES active / maxUses / usedCount)
-     ------------------------------------------------------------------------ */
-  window.switchAuthMode = function (mode) {
-    state.authMode = mode;
-    document.getElementById('auth-tab-register').classList.toggle('active', mode === 'register');
-    document.getElementById('auth-tab-login').classList.toggle('active', mode === 'login');
-
-    const serialBlock = document.getElementById('serial-code-block');
-    const btnLabel = document.getElementById('btn-pro-submit-label');
-
-    if (mode === 'register') {
-      serialBlock.style.display = 'block';
-      btnLabel.textContent = 'シリアルコード認証してPRO版を解放';
-    } else {
-      serialBlock.style.display = 'none';
-      btnLabel.textContent = 'ログインしてデータを復元';
-    }
-  };
-
-  window.handleProAuthSubmit = async function (e) {
-    e.preventDefault();
-    const serialRaw = (document.getElementById('auth-serial').value || '').trim().toUpperCase();
-    const email = (document.getElementById('auth-email').value || '').trim();
-    const password = (document.getElementById('auth-password').value || '').trim();
-
-    if (state.authMode === 'register' && !serialRaw) {
-      showToast('シリアルコードを入力してください');
-      return;
-    }
-    if (!email || !email.includes('@')) {
-      showToast('正しいメールアドレスを入力してください');
-      return;
-    }
-    if (password.length < 6) {
-      showToast('パスワードは6文字以上で入力してください');
-      return;
-    }
-
-    const submitBtn = document.getElementById('btn-pro-submit');
-    if (submitBtn) submitBtn.disabled = true;
-
-    try {
-      if (state.authMode === 'register') {
-        // 1. Validate serial code in Firestore (serial_codes/{serialRaw})
-        const serialDocRef = doc(db, 'serial_codes', serialRaw);
-        const serialSnap = await getDoc(serialDocRef);
-
-        if (!serialSnap.exists()) {
-          showToast('無効なシリアルコードです。入力内容をご確認ください');
-          return;
-        }
-
-        const sData = serialSnap.data();
-        const isActive = sData.active !== false;
-        const maxUses = typeof sData.maxUses === 'number' ? sData.maxUses : 1;
-        const usedCount = typeof sData.usedCount === 'number' ? sData.usedCount : 0;
-
-        if (!isActive || usedCount >= maxUses || sData.used === true) {
-          showToast('このシリアルコードは利用上限に達しているか無効です');
-          return;
-        }
-
-        // 2. Create or Sign-In Firebase Auth user
-        let userCred = null;
-        try {
-          userCred = await createUserWithEmailAndPassword(auth, email, password);
-        } catch (authErr) {
-          if (authErr.code === 'auth/email-already-in-use') {
-            userCred = await signInWithEmailAndPassword(auth, email, password);
-          } else {
-            throw authErr;
-          }
-        }
-
-        const uid = userCred.user.uid;
-        const nextUsedCount = usedCount + 1;
-        const stillActive = nextUsedCount < maxUses;
-
-        // 3. Increment usedCount and deactivate if maxUses reached
-        await updateDoc(serialDocRef, {
-          usedCount: nextUsedCount,
-          active: stillActive,
-          lastUsedBy: uid,
-          lastUsedEmail: email,
-          lastUsedAt: serverTimestamp()
-        });
-
-        // 4. Activate PRO and sync existing records to cloud
-        state.pro = {
-          isPro: true,
-          email: email,
-          serialCode: serialRaw,
-          uid: uid
-        };
-        persistProState();
-        await pushDataToCloud();
-        syncHeaderAndSettings();
-        showToast('PRO版が解放され、クラウド同期が有効になりました！');
-
-      } else {
-        // Login mode
-        const userCred = await signInWithEmailAndPassword(auth, email, password);
-        const uid = userCred.user.uid;
-        state.pro.uid = uid;
-        state.pro.email = email;
-        const restored = await pullDataFromCloud(uid);
-        if (restored && state.pro.isPro) {
-          showToast('PROアカウントにログインし、データを復元しました！');
-        } else {
-          showToast('ログインしましたがPROライセンスが見つかりません');
-        }
-      }
-    } catch (err) {
-      console.warn(err);
-      if (err.code === 'auth/invalid-credential' || err.code === 'auth/wrong-password') {
-        showToast('メールアドレスまたはパスワードが正しくありません');
-      } else if (err.code === 'auth/operation-not-allowed') {
-        showToast('FirebaseのAuthenticationで「メール/パスワード」を有効にしてください');
-      } else if (err.code === 'auth/unauthorized-domain') {
-        showToast('Firebaseの承認済みドメインに ks19910514-prog.github.io を追加してください');
-      } else if (err.code === 'permission-denied') {
-        showToast('Firestoreのセキュリティルール設定を確認してください');
-      } else {
-        showToast('認証エラー：' + (err.message || '通信状況を確認してください'));
-      }
-    } finally {
-      if (submitBtn) submitBtn.disabled = false;
-    }
-  };
-
   window.handleProLogout = async function () {
     try {
       if (firebaseReady && auth) {
@@ -2577,6 +2769,7 @@
     state.pro = { isPro: false, email: '', serialCode: '', uid: '' };
     persistProState();
     syncHeaderAndSettings();
+    showTitleScreen();
     showToast('ログアウトしました');
   };
 
@@ -2801,7 +2994,7 @@
     if (tabId === 'tab-pdf' && !state.pro.isPro) {
       openProGateModal(
         'PDF提出はPRO版限定機能です',
-        'コーチ提出用A4レポートPDFの作成機能は、PRO版（シリアルコード認証）で解放されます。「設定」画面からシリアルコードを入力してください。'
+        'コーチ提出用A4レポートPDFの作成機能は、PRO版（シリアルコード認証）で解放されます。タイトル画面からシリアルコード認証またはログインを行ってください。'
       );
       return;
     }
@@ -2921,7 +3114,7 @@
     if (!state.pro.isPro && state.logs.length >= FREE_RECORD_LIMIT) {
       openProGateModal(
         '無料版の記録上限（10件）に達しました',
-        '無料版では最大10件まで記録を保存できます。シリアルコード認証でPRO版を解放すると、件数無制限＆クラウド同期でずっと記録を残せます。'
+        'ゲスト（無料版）では最大10件まで記録を保存できます。タイトル画面からシリアルコード認証でPRO版を解放すると、件数無制限＆クラウド同期でずっと記録を残せます。'
       );
       return;
     }
@@ -3584,7 +3777,7 @@
 
   window.downloadDirectPdf = function () {
     if (!state.pro.isPro) {
-      openProGateModal('PDF提出はPRO版限定機能です', 'シリアルコード認証でPRO版を解放してください。');
+      openProGateModal('PDF提出はPRO版限定機能です', 'タイトル画面からシリアルコード認証でPRO版を解放してください。');
       return;
     }
 
@@ -3751,12 +3944,22 @@
     renderRecordList();
     renderPdfTab();
 
+    // If already unlocked as PRO, skip title screen automatically
+    if (state.pro.isPro) {
+      hideTitleScreen();
+    } else {
+      showTitleScreen();
+    }
+
     if (firebaseReady && auth) {
       onAuthStateChanged(auth, async (user) => {
         if (user) {
           state.pro.uid = user.uid;
           state.pro.email = user.email || state.pro.email;
-          await pullDataFromCloud(user.uid);
+          const restored = await pullDataFromCloud(user.uid);
+          if (restored && state.pro.isPro) {
+            hideTitleScreen();
+          }
         }
       });
     }
