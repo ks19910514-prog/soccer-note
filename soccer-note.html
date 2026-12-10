@@ -1,1396 +1,3263 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>SOCCER NOTE</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+  <!-- html2pdf.js for direct multi-page A4 PDF export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
   <style>
-    :root {
-      --navy-950: #08111e;
-      --navy-900: #0d1b2a;
-      --navy-800: #1b263b;
-      --navy-700: #273755;
-      --emerald-500: #10b981;
-      --emerald-600: #059669;
-      --emerald-50: #ecfdf5;
-      --amber-500: #f59e0b;
-      --amber-50: #fffbeb;
-      --amber-200: #fde68a;
-      --slate-50: #f8fafc;
-      --slate-100: #f1f5f9;
-      --slate-200: #e2e8f0;
-      --slate-400: #94a3b8;
-      --slate-500: #64748b;
-      --slate-700: #334155;
-      --slate-900: #0f172a;
-      --c-01: #0ea5e9;
-      --c-02: #10b981;
-      --c-03: #f59e0b;
-      --c-04: #8b5cf6;
-      --c-05: #ec4899;
-      --safe-top: env(safe-area-inset-top, 0px);
-      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    /* ==========================================================================
+       1. BASE RESET & MOBILE VIEWPORT OPTIMIZATION (320px - 480px+)
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-
-    body {
+    html, body {
       margin: 0;
       padding: 0;
-      font-family: 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--slate-100);
-      color: var(--slate-900);
-      line-height: 1.5;
-      padding-bottom: calc(82px + var(--safe-bottom));
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+      background-color: #CBD5E1;
+      color: #0F172A;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-text-size-adjust: 100%;
     }
 
-    /* シークレットモード警告バナー */
-    .incognito-banner {
-      display: none;
-      background: #fef2f2;
-      color: #b91c1c;
+    input, select, textarea, button {
+      font-family: inherit;
+      box-sizing: border-box;
+    }
+
+    button {
+      touch-action: manipulation;
+      pointer-events: auto;
+    }
+
+    button > * {
+      pointer-events: none;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      display: block;
+      -webkit-appearance: none;
+      appearance: none;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 12px;
+      background-color: #FFFFFF;
+      color: #0F172A;
+      padding: 11px 13px;
+      font-size: 16px;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="date"],
+    select {
+      min-height: 46px;
+      height: 46px;
+      line-height: 22px;
+      font-weight: 800;
+      background-color: #F8FAFC;
+      color: #0F172A;
+      overflow: hidden;
+    }
+
+    input[type="date"] {
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    select {
+      padding-right: 34px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23475569' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 11px center;
+      background-size: 16px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      background-color: #FFFFFF;
+      border-color: #10B981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 104px;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      line-height: 1.6;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+
+    textarea::placeholder {
+      font-size: 12.5px;
+      color: #64748B;
+      line-height: 1.45;
+    }
+
+    .char-counter {
+      text-align: right;
       font-size: 11px;
       font-weight: 700;
-      padding: 8px 14px;
-      text-align: center;
-      border-bottom: 1px solid #fecaca;
-    }
-    .incognito-banner.show { display: block; }
-
-    /* 3層ダークネイビーヘッダー */
-    .app-header {
-      background: linear-gradient(180deg, var(--navy-950) 0%, var(--navy-900) 100%);
-      color: #fff;
-      padding-top: calc(12px + var(--safe-top));
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      box-shadow: 0 4px 16px rgba(8, 17, 30, 0.25);
+      color: #64748B;
+      margin-top: 5px;
+      letter-spacing: 0.02em;
     }
 
-    .header-inner {
-      max-width: 640px;
+    .char-counter.near-limit { color: #D97706; }
+    .char-counter.over-limit { color: #DC2626; font-weight: 800; }
+
+    .app-container {
+      width: 100%;
+      max-width: 480px;
       margin: 0 auto;
-      padding: 0 14px 12px;
+      min-height: 100dvh;
+      background-color: #F1F5F9;
+      padding-bottom: 140px;
+      position: relative;
+      z-index: 1;
+      overflow-x: hidden;
+      box-shadow: 0 0 36px rgba(15, 23, 42, 0.14);
     }
 
-    /* 第1層: ブランド & トータル記録 */
-    .header-tier-1 {
+    /* ==========================================================================
+       2. 3-ROW HEADER (NO TOP CLIPPING, ZERO OVERLAP ON 320px-375px)
+       ========================================================================== */
+    .app-header {
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+      color: #FFFFFF;
+      padding: calc(14px + env(safe-area-inset-top, 0px)) 12px 14px;
+      border-bottom-left-radius: 20px;
+      border-bottom-right-radius: 20px;
+      border-bottom: 3px solid #10B981;
+      position: relative;
+      z-index: 50;
+      pointer-events: auto;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.28);
+    }
+
+    .header-row-1 {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
+      width: 100%;
     }
 
-    .brand-area {
+    .brand-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
       min-width: 0;
+      flex: 1 1 auto;
     }
 
-    .brand-emblem {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--emerald-500), #047857);
+    .shield-badge {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1.5px solid #10B981;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.35);
     }
 
-    .brand-titles { min-width: 0; }
-    .brand-sub {
-      font-family: 'Oswald', sans-serif;
-      font-size: 9px;
-      letter-spacing: 0.14em;
-      color: var(--emerald-500);
-      font-weight: 700;
-      line-height: 1.1;
-    }
-    .brand-main {
-      font-family: 'Oswald', sans-serif;
-      font-size: 19px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
+    .brand-titles {
+      display: flex;
+      flex-direction: column;
       line-height: 1.15;
+      min-width: 0;
+    }
+
+    .brand-sub {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #10B981;
       white-space: nowrap;
     }
 
-    .header-badges {
+    .brand-main {
+      font-size: clamp(14px, 4.2vw, 17px);
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+
+    .header-total-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22) 0%, rgba(16, 185, 129, 0.1) 100%);
+      border: 1.5px solid #10B981;
+      border-radius: 999px;
+      padding: 5px 9px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.22);
+    }
+
+    .header-total-label {
+      font-size: 11px;
+      font-weight: 800;
+      color: #A7F3D0;
+    }
+
+    .header-total-val {
+      font-size: 11.5px;
+      font-weight: 900;
+      color: #FBBF24;
+    }
+
+    .header-player-bar {
       display: flex;
       align-items: center;
-      gap: 6px;
+      justify-content: space-between;
+      gap: 8px;
+      background-color: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 11px;
+      padding: 6px 10px;
+      margin-bottom: 7px;
+    }
+
+    .player-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .player-badge {
+      background-color: #10B981;
+      color: #0F172A;
+      font-size: 9.5px;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      padding: 2px 6px;
+      border-radius: 5px;
+      white-space: nowrap;
       flex-shrink: 0;
     }
 
-    .plan-badge {
-      font-size: 10px;
-      font-weight: 900;
-      padding: 4px 8px;
-      border-radius: 999px;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-    }
-    .plan-badge.free {
-      background: rgba(245, 158, 11, 0.2);
-      color: #fcd34d;
-      border: 1px solid rgba(245, 158, 11, 0.4);
-    }
-    .plan-badge.pro {
-      background: rgba(16, 185, 129, 0.22);
-      color: #6ee7b7;
-      border: 1px solid rgba(16, 185, 129, 0.45);
+    .player-name-val {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #FFFFFF;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .total-pill {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 999px;
-      padding: 5px 10px;
+    .team-pill-tag {
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 800;
+      color: #CBD5E1;
+      background-color: rgba(15, 23, 42, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-radius: 6px;
+      padding: 2px 7px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 46%;
+      flex-shrink: 1;
+    }
+
+    .header-lifting-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background-color: rgba(16, 185, 129, 0.13);
+      border: 1px solid rgba(16, 185, 129, 0.38);
+      border-radius: 11px;
+      padding: 6px 9px;
+    }
+
+    .lifting-bar-left {
       display: flex;
       align-items: center;
       gap: 4px;
-      white-space: nowrap;
-    }
-    .total-pill strong {
-      color: #fbbf24;
-      font-size: 13px;
+      min-width: 0;
+      flex: 1 1 auto;
     }
 
-    /* 第2層: PLAYER & 所属チーム */
-    .header-tier-2 {
-      background: rgba(255, 255, 255, 0.06);
-      border-radius: 8px;
-      padding: 6px 10px;
-      margin-bottom: 8px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 12px;
-    }
-    .player-info-left {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-      overflow: hidden;
-    }
-    .tag-player {
-      font-family: 'Oswald', sans-serif;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--emerald-500);
-      background: rgba(16, 185, 129, 0.15);
-      padding: 2px 6px;
-      border-radius: 4px;
+    .lifting-prefix {
+      font-size: 11px;
+      font-weight: 800;
+      color: #A7F3D0;
+      white-space: nowrap;
       flex-shrink: 0;
     }
-    .player-name-text {
-      font-weight: 700;
+
+    .lifting-count-val {
+      font-size: 13px;
+      font-weight: 900;
+      color: #F59E0B;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .team-name-text {
-      font-size: 11px;
-      color: var(--slate-400);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      flex-shrink: 0;
     }
 
-    /* 第3層: リフティング最高記録バー */
-    .header-tier-3 {
-      background: linear-gradient(90deg, rgba(16, 185, 129, 0.18), rgba(14, 165, 233, 0.14));
-      border: 1px solid rgba(16, 185, 129, 0.3);
-      border-radius: 8px;
-      padding: 7px 10px;
+    .lifting-btn {
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 7px;
+      padding: 5px 9px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(16, 185, 129, 0.3);
+    }
+
+    .lifting-btn:active { opacity: 0.9; }
+
+    /* ==========================================================================
+       3. SECTION HEADERS (ZERO OVERLAP ON NARROW VIEWPORTS)
+       ========================================================================== */
+    .tab-panel {
+      display: none;
+      padding: 13px 11px 120px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .academy-card {
+      background-color: #FFFFFF;
+      border-radius: 18px;
+      padding: 15px 13px;
+      margin-bottom: 13px;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    .section-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      cursor: pointer;
+      flex-wrap: wrap;
+      position: static;
+      padding-bottom: 9px;
+      margin-bottom: 12px;
+      border-bottom: 1.5px solid #F1F5F9;
     }
-    .lifting-left {
+
+    .section-header-left {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 12px;
+      flex-wrap: wrap;
+      min-width: 0;
+      flex: 1 1 auto;
     }
-    .lifting-count {
-      font-family: 'Oswald', sans-serif;
-      font-size: 17px;
-      font-weight: 700;
-      color: #6ee7b7;
-    }
-    .lifting-date {
+
+    .step-chip {
+      background-color: #0F172A;
+      color: #10B981;
       font-size: 10px;
-      color: var(--slate-400);
-    }
-    .lifting-edit-btn {
-      font-size: 11px;
-      font-weight: 700;
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-      padding: 3px 9px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
       border-radius: 6px;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
-    /* メインコンテナ */
-    .container {
-      max-width: 640px;
-      margin: 0 auto;
-      padding: 14px;
-    }
-
-    .view-section { display: none; }
-    .view-section.active { display: block; }
-
-    /* カード共通 */
-    .card {
-      background: #fff;
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 12px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-      border: 1px solid var(--slate-200);
+    .parent-step-chip {
+      background-color: #E11D48;
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .section-title {
       font-size: 15px;
-      font-weight: 900;
-      color: var(--navy-900);
-      margin: 0 0 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+      font-weight: 800;
+      color: #0F172A;
+      line-height: 1.3;
+      word-break: keep-all;
     }
 
-    /* フォーム要素 */
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-    .form-group { margin-bottom: 12px; }
-    .form-label {
-      display: block;
-      font-size: 12px;
+    .section-en {
+      font-size: 10px;
       font-weight: 700;
-      color: var(--slate-700);
-      margin-bottom: 5px;
-    }
-
-    input[type="text"],
-    input[type="email"],
-    input[type="password"],
-    input[type="number"],
-    input[type="date"],
-    input[type="month"],
-    select,
-    textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1.5px solid var(--slate-200);
-      border-radius: 10px;
-      font-size: 15px;
-      font-family: inherit;
-      color: var(--slate-900);
-      background: #fff;
-      transition: border-color 0.15s;
-    }
-    input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--emerald-500);
-    }
-    textarea {
-      resize: vertical;
-      min-height: 74px;
-    }
-
-    /* 振り返り5カード */
-    .ref-card {
-      background: #fff;
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 12px;
-      border: 1px solid var(--slate-200);
-      border-left-width: 5px;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
-    }
-    .ref-01 { border-left-color: var(--c-01); }
-    .ref-02 { border-left-color: var(--c-02); }
-    .ref-03 { border-left-color: var(--c-03); }
-    .ref-04 { border-left-color: var(--c-04); }
-    .ref-05 { border-left-color: var(--c-05); }
-
-    .ref-header {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-    .ref-num {
-      font-family: 'Oswald', sans-serif;
-      font-size: 12px;
-      font-weight: 700;
-      color: #fff;
-      padding: 2px 7px;
-      border-radius: 5px;
-    }
-    .ref-01 .ref-num { background: var(--c-01); }
-    .ref-02 .ref-num { background: var(--c-02); }
-    .ref-03 .ref-num { background: var(--c-03); }
-    .ref-04 .ref-num { background: var(--c-04); }
-    .ref-05 .ref-num { background: var(--c-05); }
-
-    .ref-title {
-      font-size: 13px;
-      font-weight: 900;
-      color: var(--navy-900);
-    }
-
-    /* 保護者コメントカード */
-    .parent-card {
-      background: var(--amber-50);
-      border: 1.5px solid var(--amber-200);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 16px;
-    }
-    .parent-title {
-      font-size: 13px;
-      font-weight: 900;
-      color: #92400e;
-      margin-bottom: 8px;
-    }
-    .parent-card textarea {
-      background: #fff;
-      border-color: var(--amber-200);
-    }
-
-    /* ボタン */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      width: 100%;
-      padding: 13px 16px;
-      border: none;
-      border-radius: 12px;
-      font-size: 15px;
-      font-weight: 900;
-      font-family: inherit;
-      cursor: pointer;
-      transition: transform 0.1s, opacity 0.15s;
-    }
-    .btn:active { transform: scale(0.98); }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--emerald-500), var(--emerald-600));
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
-    }
-    .btn-navy {
-      background: var(--navy-900);
-      color: #fff;
-    }
-    .btn-outline {
-      background: #fff;
-      color: var(--slate-700);
-      border: 1.5px solid var(--slate-200);
-    }
-    .btn-danger {
-      background: #fef2f2;
-      color: #dc2626;
-      border: 1px solid #fecaca;
-    }
-    .btn-sm {
-      padding: 8px 12px;
-      font-size: 12px;
-      border-radius: 8px;
-      width: auto;
-    }
-
-    /* フィルタータブ */
-    .filter-bar {
-      display: flex;
-      gap: 6px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      margin-bottom: 10px;
-    }
-    .filter-chip {
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      border: 1px solid var(--slate-200);
-      background: #fff;
-      color: var(--slate-700);
+      letter-spacing: 0.06em;
+      color: #94A3B8;
       white-space: nowrap;
-      cursor: pointer;
-    }
-    .filter-chip.active {
-      background: var(--navy-900);
-      color: #fff;
-      border-color: var(--navy-900);
+      flex-shrink: 0;
     }
 
-    /* 記録アイテム */
-    .log-item {
-      background: #fff;
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 10px;
-      border: 1px solid var(--slate-200);
-    }
-    .log-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 8px;
-    }
-    .log-date-type {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .log-date {
-      font-family: 'Oswald', sans-serif;
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--navy-900);
-    }
-    .type-badge {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 6px;
-    }
-    .type-練習 { background: #e0f2fe; color: #0369a1; }
-    .type-試合 { background: #fef3c7; color: #b45309; }
-    .type-自主練 { background: #dcfce7; color: #15803d; }
-
-    .log-row {
-      font-size: 13px;
-      margin-bottom: 6px;
-      padding-left: 8px;
-      border-left: 3px solid var(--slate-200);
-    }
-    .log-row strong {
-      display: block;
-      font-size: 11px;
-      color: var(--slate-500);
-    }
-    .log-parent-box {
-      margin-top: 8px;
-      background: var(--amber-50);
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 12px;
-      color: #78350f;
+    @media (max-width: 440px) {
+      .section-en {
+        display: none;
+      }
     }
 
-    /* クラウドステータスボックス */
-    .cloud-box {
-      background: linear-gradient(135deg, var(--navy-900), var(--navy-800));
-      color: #fff;
-      border-radius: 14px;
-      padding: 16px;
+    .form-block {
       margin-bottom: 14px;
     }
-    .cloud-box h3 {
-      margin: 0 0 6px;
-      font-size: 15px;
+
+    .form-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .label-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 7px;
+    }
+
+    .field-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #1E293B;
       display: flex;
       align-items: center;
       gap: 6px;
-    }
-    .cloud-box p {
-      margin: 0 0 12px;
-      font-size: 12px;
-      color: var(--slate-200);
-    }
-    .auth-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      background: rgba(255,255,255,0.1);
-      padding: 4px;
-      border-radius: 10px;
-      margin-bottom: 12px;
-    }
-    .auth-tab {
-      padding: 8px;
-      text-align: center;
-      font-size: 12px;
-      font-weight: 700;
-      border-radius: 7px;
-      cursor: pointer;
-      color: var(--slate-200);
-    }
-    .auth-tab.active {
-      background: #fff;
-      color: var(--navy-900);
-    }
-    .cloud-box input {
-      background: rgba(255,255,255,0.95);
-      border: none;
-      margin-bottom: 8px;
+      white-space: nowrap;
+      word-break: keep-all;
     }
 
-    /* ボトムナビ */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: #fff;
-      border-top: 1px solid var(--slate-200);
+    .tag-required {
+      background-color: #FEF2F2;
+      color: #DC2626;
+      border: 1px solid #FECACA;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tag-optional {
+      background-color: #FFFFFF;
+      color: #64748B;
+      border: 1px solid #CBD5E1;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       4. ACTIVITY TYPE (3 DISTINCT COLORS) & CONDITION (4 SVG CHOICES)
+       ========================================================================== */
+    .activity-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background-color: #F8FAFC;
+      padding: 4px;
+      border-radius: 13px;
+      border: 1px solid #E2E8F0;
+    }
+
+    .activity-option {
+      padding: 10px 3px;
+      border-radius: 9px;
+      border: 1.5px solid transparent;
+      font-size: 13px;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+      white-space: nowrap;
+      word-break: keep-all;
+      transition: all 0.14s ease;
+    }
+
+    .activity-option[data-value="練習"] {
+      background-color: #F0F9FF;
+      border-color: #BAE6FD;
+      color: #0369A1;
+    }
+    .activity-option[data-value="練習"].active {
+      background-color: #0284C7;
+      border-color: #0284C7;
+      color: #FFFFFF;
+      box-shadow: 0 3px 8px rgba(2, 132, 199, 0.32);
+    }
+
+    .activity-option[data-value="試合"] {
+      background-color: #FFFBEB;
+      border-color: #FDE68A;
+      color: #B45309;
+    }
+    .activity-option[data-value="試合"].active {
+      background-color: #D97706;
+      border-color: #D97706;
+      color: #FFFFFF;
+      box-shadow: 0 3px 8px rgba(217, 119, 6, 0.32);
+    }
+
+    .activity-option[data-value="自主練"] {
+      background-color: #FAF5FF;
+      border-color: #E9D5FF;
+      color: #6D28D9;
+    }
+    .activity-option[data-value="自主練"].active {
+      background-color: #7C3AED;
+      border-color: #7C3AED;
+      color: #FFFFFF;
+      box-shadow: 0 3px 8px rgba(124, 58, 237, 0.32);
+    }
+
+    .condition-grid-4 {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      padding: 6px 4px calc(6px + var(--safe-bottom));
-      z-index: 40;
+      gap: 5px;
     }
-    .nav-item {
+
+    .cond-card-btn {
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
-      border: none;
-      background: none;
-      color: var(--slate-400);
-      font-size: 10px;
-      font-weight: 700;
-      font-family: inherit;
-      padding: 4px 0;
+      gap: 4px;
+      padding: 10px 2px;
+      border-radius: 12px;
+      border: 1.5px solid #CBD5E1;
+      background-color: #F8FAFC;
+      color: #475569;
       cursor: pointer;
-      position: relative;
-    }
-    .nav-item.active { color: var(--emerald-600); }
-    .nav-item svg { width: 22px; height: 22px; }
-    .lock-dot {
-      position: absolute;
-      top: 2px;
-      right: 24%;
-      font-size: 10px;
+      min-width: 0;
+      transition: all 0.14s ease;
     }
 
-    /* モーダル */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(8, 17, 30, 0.65);
-      z-index: 60;
+    .cond-card-btn svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
+      transition: transform 0.14s ease;
+    }
+
+    .cond-card-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1.2;
+      white-space: nowrap;
+      word-break: keep-all;
+    }
+
+    .cond-card-btn.cond-active[data-value="絶好調"] {
+      background-color: #ECFDF5;
+      border-color: #10B981;
+      color: #065F46;
+      box-shadow: 0 2px 8px rgba(16, 185, 129, 0.22);
+    }
+
+    .cond-card-btn.cond-active[data-value="好調"] {
+      background-color: #EFF6FF;
+      border-color: #2563EB;
+      color: #1E40AF;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.22);
+    }
+
+    .cond-card-btn.cond-active[data-value="微妙"] {
+      background-color: #FFFBEB;
+      border-color: #D97706;
+      color: #92400E;
+      box-shadow: 0 2px 8px rgba(217, 119, 6, 0.22);
+    }
+
+    .cond-card-btn.cond-active[data-value="不調"] {
+      background-color: #FFF1F2;
+      border-color: #E11D48;
+      color: #9F1239;
+      box-shadow: 0 2px 8px rgba(225, 29, 72, 0.22);
+    }
+
+    .cond-card-btn.cond-active svg { transform: scale(1.06); }
+
+    /* ==========================================================================
+       5. 01-05 COLOR-CODED REFLECTION CARDS & STEP 03 PARENT COMMENT CARD
+       ========================================================================== */
+    .ref-block {
+      border-radius: 13px;
+      padding: 11px 11px 10px;
+      margin-bottom: 12px;
+      border: 1px solid transparent;
+      border-left-width: 4.5px;
+    }
+
+    .ref-block:last-child { margin-bottom: 0; }
+
+    .num-badge {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
-    }
-    .modal-backdrop.show { display: flex; }
-    .modal-card {
-      background: #fff;
-      border-radius: 18px;
-      padding: 20px;
-      width: 100%;
-      max-width: 400px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-    }
-    .modal-title {
-      font-size: 17px;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      color: #FFFFFF;
+      font-size: 11px;
       font-weight: 900;
-      color: var(--navy-900);
-      margin: 0 0 14px;
+      flex-shrink: 0;
     }
+
+    .ref-theme-01 { background-color: #EFF6FF; border-color: #DBEAFE; border-left-color: #2563EB; }
+    .ref-theme-01 .num-badge { background-color: #2563EB; }
+    .ref-theme-01 .field-title { color: #1E3A8A; }
+    .ref-theme-01 textarea { border-color: #BFDBFE; }
+    .ref-theme-01 textarea:focus { border-color: #2563EB; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.16); }
+
+    .ref-theme-02 { background-color: #ECFDF5; border-color: #D1FAE5; border-left-color: #059669; }
+    .ref-theme-02 .num-badge { background-color: #059669; }
+    .ref-theme-02 .field-title { color: #064E3B; }
+    .ref-theme-02 textarea { border-color: #A7F3D0; }
+    .ref-theme-02 textarea:focus { border-color: #059669; box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.16); }
+
+    .ref-theme-03 { background-color: #FFFBEB; border-color: #FEF3C7; border-left-color: #D97706; }
+    .ref-theme-03 .num-badge { background-color: #D97706; }
+    .ref-theme-03 .field-title { color: #78350F; }
+    .ref-theme-03 textarea { border-color: #FDE68A; }
+    .ref-theme-03 textarea:focus { border-color: #D97706; box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.16); }
+
+    .ref-theme-04 { background-color: #EEF2FF; border-color: #E0E7FF; border-left-color: #4F46E5; }
+    .ref-theme-04 .num-badge { background-color: #4F46E5; }
+    .ref-theme-04 .field-title { color: #312E81; }
+    .ref-theme-04 textarea { border-color: #C7D2FE; }
+    .ref-theme-04 textarea:focus { border-color: #4F46E5; box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.16); }
+
+    .ref-theme-05 { background-color: #F0FDFA; border-color: #CCFBF1; border-left-color: #0D9488; }
+    .ref-theme-05 .num-badge { background-color: #0D9488; }
+    .ref-theme-05 .field-title { color: #115E59; }
+    .ref-theme-05 textarea { border-color: #99F6E4; }
+    .ref-theme-05 textarea:focus { border-color: #0D9488; box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.16); }
+
+    .parent-card-warm {
+      background: linear-gradient(180deg, #FFF1F2 0%, #FFFBEB 55%, #FFFFFF 100%);
+      border: 1.5px solid #FECDD3;
+    }
+
+    .parent-card-warm .section-header {
+      border-bottom-color: #FFE4E6;
+    }
+
+    .parent-card-warm textarea {
+      min-height: 96px;
+      border-color: #FECDD3;
+      background-color: #FFFBFB;
+    }
+
+    .parent-card-warm textarea:focus {
+      border-color: #E11D48;
+      background-color: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.14);
+    }
+
+    .primary-cta {
+      width: 100%;
+      padding: 14px 14px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+      color: #FFFFFF;
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .primary-cta:active { transform: scale(0.99); }
+    .primary-cta:disabled { opacity: 0.72; cursor: wait; }
+
+    .secondary-cta {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 12px;
+      background-color: #FFFFFF;
+      color: #334155;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .danger-outline-cta {
+      width: 100%;
+      padding: 12px 12px;
+      border: 1.5px solid #FECACA;
+      border-radius: 12px;
+      background-color: #FEF2F2;
+      color: #DC2626;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       6. TAB 2: RECORD HISTORY
+       ========================================================================== */
+    .filter-card {
+      background-color: #FFFFFF;
+      border-radius: 16px;
+      padding: 11px;
+      margin-bottom: 12px;
+      border: 1px solid #E2E8F0;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .filter-pills-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+
+    .filter-tab-btn {
+      padding: 8px 2px;
+      border-radius: 9px;
+      border: 1.5px solid #CBD5E1;
+      background-color: #F8FAFC;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.14s ease;
+    }
+
+    .filter-tab-btn.active {
+      background-color: #0F172A;
+      border-color: #0F172A;
+      color: #FFFFFF;
+    }
+
+    .filter-tab-btn[data-filter="練習"] { background-color: #F0F9FF; border-color: #BAE6FD; color: #0369A1; }
+    .filter-tab-btn[data-filter="練習"].active { background-color: #0284C7; border-color: #0284C7; color: #FFFFFF; }
+
+    .filter-tab-btn[data-filter="試合"] { background-color: #FFFBEB; border-color: #FDE68A; color: #B45309; }
+    .filter-tab-btn[data-filter="試合"].active { background-color: #D97706; border-color: #D97706; color: #FFFFFF; }
+
+    .filter-tab-btn[data-filter="自主練"] { background-color: #FAF5FF; border-color: #E9D5FF; color: #6D28D9; }
+    .filter-tab-btn[data-filter="自主練"].active { background-color: #7C3AED; border-color: #7C3AED; color: #FFFFFF; }
+
+    .accordion-bar-right {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .all-toggle-btn {
+      background-color: #F1F5F9;
+      border: 1px solid #CBD5E1;
+      color: #334155;
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .month-accordion {
+      margin-bottom: 11px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #CBD5E1;
+      background-color: #FFFFFF;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    .month-acc-trigger {
+      width: 100%;
+      background: linear-gradient(135deg, #0F172A 0%, #1E293B 100%);
+      color: #FFFFFF;
+      border: none;
+      padding: 12px 13px;
+      text-align: left;
+      cursor: pointer;
+      display: block;
+    }
+
+    .month-acc-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+
+    .month-acc-left {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+    }
+
+    .month-acc-name {
+      font-size: 15px;
+      font-weight: 900;
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+
+    .month-acc-count {
+      background-color: #10B981;
+      color: #0F172A;
+      font-size: 10.5px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .month-acc-arrow {
+      font-size: 11.5px;
+      color: #10B981;
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .month-accordion.open .month-acc-arrow { transform: rotate(180deg); }
+
+    .month-acc-pills {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .stat-chip {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .stat-chip.sc-practice { background-color: rgba(2, 132, 199, 0.28); border-color: #38BDF8; color: #E0F2FE; }
+    .stat-chip.sc-match    { background-color: rgba(217, 119, 6, 0.28); border-color: #FBBF24; color: #FEF3C7; }
+    .stat-chip.sc-self     { background-color: rgba(124, 58, 237, 0.28); border-color: #C084FC; color: #F3E8FF; }
+
+    .month-acc-content {
+      display: none;
+      padding: 10px;
+      background-color: #F8FAFC;
+    }
+
+    .month-accordion.open .month-acc-content { display: block; }
+
+    .entry-card {
+      background-color: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-top-width: 4px;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+
+    .entry-card.card-practice { border-top-color: #0284C7; }
+    .entry-card.card-match    { border-top-color: #D97706; }
+    .entry-card.card-self     { border-top-color: #7C3AED; }
+    .entry-card:last-child { margin-bottom: 0; }
+
+    .entry-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 7px;
+    }
+
+    .entry-date {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #0F172A;
+      white-space: nowrap;
+    }
+
+    .entry-btn-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .entry-mini-btn {
+      padding: 5px 9px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      border: 1px solid #CBD5E1;
+      background-color: #F8FAFC;
+      color: #334155;
+    }
+
+    .entry-mini-btn.danger {
+      border-color: #FECACA;
+      background-color: #FEF2F2;
+      color: #DC2626;
+    }
+
+    .entry-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding-bottom: 8px;
+      margin-bottom: 8px;
+      border-bottom: 1px solid #F1F5F9;
+    }
+
+    .type-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .type-pill.practice { background-color: #E0F2FE; border-color: #7DD3FC; color: #0369A1; }
+    .type-pill.match    { background-color: #FEF3C7; border-color: #FCD34D; color: #B45309; }
+    .type-pill.self     { background-color: #F3E8FF; border-color: #D8B4FE; color: #6D28D9; }
+
+    .cond-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .cond-pill svg { width: 12px; height: 12px; flex-shrink: 0; }
+    .cond-pill.c-best { background-color: #ECFDF5; color: #065F46; border: 1px solid #A7F3D0; }
+    .cond-pill.c-good { background-color: #EFF6FF; color: #1E40AF; border: 1px solid #BFDBFE; }
+    .cond-pill.c-meh  { background-color: #FFFBEB; color: #92400E; border: 1px solid #FDE68A; }
+    .cond-pill.c-bad  { background-color: #FFF1F2; color: #9F1239; border: 1px solid #FECDD3; }
+
+    .entry-item {
+      margin-bottom: 7px;
+      padding: 7px 9px;
+      border-radius: 9px;
+      border-left: 3.5px solid #CBD5E1;
+      background-color: #F8FAFC;
+    }
+
+    .entry-item:last-child { margin-bottom: 0; }
+    .entry-item.c-01 { background-color: #EFF6FF; border-left-color: #2563EB; }
+    .entry-item.c-01 .entry-item-label { color: #1E40AF; }
+    .entry-item.c-02 { background-color: #ECFDF5; border-left-color: #059669; }
+    .entry-item.c-02 .entry-item-label { color: #065F46; }
+    .entry-item.c-03 { background-color: #FFFBEB; border-left-color: #D97706; }
+    .entry-item.c-03 .entry-item-label { color: #92400E; }
+    .entry-item.c-04 { background-color: #EEF2FF; border-left-color: #4F46E5; }
+    .entry-item.c-04 .entry-item-label { color: #3730A3; }
+    .entry-item.c-05 { background-color: #F0FDFA; border-left-color: #0D9488; }
+    .entry-item.c-05 .entry-item-label { color: #115E59; }
+    .entry-item.c-parent { background-color: #FFF1F2; border-left-color: #E11D48; }
+    .entry-item.c-parent .entry-item-label { color: #9F1239; }
+
+    .entry-item-label {
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 2px;
+      white-space: nowrap;
+    }
+
+    .entry-item-body {
+      font-size: 13px;
+      color: #0F172A;
+      white-space: pre-wrap;
+      word-break: normal;
+      overflow-wrap: break-word;
+      line-height: 1.55;
+    }
+
+    .unfilled-text { color: #94A3B8; font-style: italic; font-size: 12px; }
+
+    .empty-box {
+      text-align: center;
+      padding: 34px 14px;
+      background-color: #FFFFFF;
+      border-radius: 16px;
+      border: 1.5px dashed #CBD5E1;
+      color: #64748B;
+    }
+
+    /* ==========================================================================
+       7. TAB 3: PDF SUBMISSION
+       ========================================================================== */
+    .pdf-vertical-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .period-2col-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .period-choice-btn {
+      padding: 11px 6px;
+      border-radius: 11px;
+      border: 1.5px solid #CBD5E1;
+      background-color: #F8FAFC;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 800;
+      text-align: center;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .period-choice-btn.active {
+      background-color: #0F172A;
+      border-color: #0F172A;
+      color: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.22);
+    }
+
+    .month-picker-panel {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 10px 11px;
+    }
+
+    .month-picker-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: #334155;
+      margin-bottom: 7px;
+      display: block;
+    }
+
+    .multi-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .multi-mini-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mini-chip-btn {
+      background-color: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      color: #334155;
+      border-radius: 7px;
+      padding: 4px 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .month-checkbox-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .month-cb-label {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background-color: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 9px;
+      padding: 8px 9px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #1E293B;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .month-cb-label.checked {
+      background-color: #ECFDF5;
+      border-color: #10B981;
+      color: #065F46;
+    }
+
+    .month-cb-label input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin: 0;
+      accent-color: #10B981;
+      -webkit-appearance: checkbox;
+      appearance: checkbox;
+      flex-shrink: 0;
+    }
+
+    .target-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      background-color: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      color: #065F46;
+      border-radius: 10px;
+      padding: 10px 11px;
+      font-size: 12.5px;
+      font-weight: 800;
+    }
+
+    .target-status-val {
+      text-align: right;
+    }
+
+    .guide-panel {
+      background-color: #F8FAFC;
+      border: 1px solid #E2E8F0;
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 12px;
+      color: #475569;
+      line-height: 1.6;
+      word-break: normal;
+      overflow-wrap: break-word;
+    }
+
+    /* Temporary Off-Screen A4 Report Styles for html2pdf.js */
+    .pdf-report-root {
+      background-color: #FFFFFF;
+      padding: 12px 16px;
+      color: #0F172A;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+    }
+
+    .sheet-banner {
+      background-color: #0F172A;
+      color: #FFFFFF;
+      padding: 13px 14px;
+      border-radius: 9px;
+      border-bottom: 3px solid #10B981;
+      margin-bottom: 12px;
+    }
+
+    .sheet-banner-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 4px 8px;
+      margin-bottom: 6px;
+    }
+
+    .sheet-title { font-size: 14px; font-weight: 900; letter-spacing: 0.03em; color: #FFFFFF; white-space: nowrap; }
+    .sheet-month { font-size: 12.5px; font-weight: 800; color: #10B981; }
+    .sheet-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px 16px;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #E2E8F0;
+    }
+
+    .sheet-summary-box {
+      background-color: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 9px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+    }
+
+    .sheet-summary-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #1E293B;
+    }
+
+    .sheet-lifting-line {
+      margin-top: 7px;
+      padding-top: 7px;
+      border-top: 1px dashed #CBD5E1;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: #0F172A;
+    }
+
+    .sheet-lifting-badge {
+      margin-top: 6px;
+      background-color: #FEF3C7;
+      border: 1.5px solid #F59E0B;
+      color: #78350F;
+      border-radius: 7px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 900;
+      line-height: 1.45;
+    }
+
+    .sheet-month-divider {
+      background-color: #1E293B;
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 7px;
+      border-left: 4px solid #10B981;
+      margin: 12px 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      page-break-after: avoid;
+      break-after: avoid;
+    }
+
+    .sheet-log-box {
+      border: 1px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 10px 11px;
+      margin-bottom: 9px;
+      page-break-inside: avoid;
+      break-inside: avoid;
+      background-color: #FFFFFF;
+    }
+
+    .sheet-log-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid #E2E8F0;
+      font-size: 12px;
+      font-weight: 800;
+      color: #0F172A;
+    }
+
+    .sheet-log-head-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .sheet-type-tag {
+      border-radius: 5px;
+      padding: 2px 7px;
+      font-size: 11px;
+      font-weight: 800;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .sheet-type-tag.st-practice { background-color: #E0F2FE; border-color: #7DD3FC; color: #0369A1; }
+    .sheet-type-tag.st-match    { background-color: #FEF3C7; border-color: #FCD34D; color: #B45309; }
+    .sheet-type-tag.st-self     { background-color: #F3E8FF; border-color: #D8B4FE; color: #6D28D9; }
+
+    .sheet-cond-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-width: 82px;
+      padding: 3px 9px;
+      border-radius: 5px;
+      border: 1px solid #CBD5E1;
+      background-color: #F8FAFC;
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.25;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .sheet-cond-box svg { width: 13px; height: 13px; min-width: 13px; min-height: 13px; display: block; flex-shrink: 0; }
+    .sheet-cond-box.sc-best { background-color: #ECFDF5; border-color: #A7F3D0; color: #065F46; }
+    .sheet-cond-box.sc-good { background-color: #EFF6FF; border-color: #BFDBFE; color: #1E40AF; }
+    .sheet-cond-box.sc-meh  { background-color: #FFFBEB; border-color: #FDE68A; color: #92400E; }
+    .sheet-cond-box.sc-bad  { background-color: #FFF1F2; border-color: #FECDD3; color: #9F1239; }
+
+    .sheet-log-row {
+      font-size: 11.5px;
+      line-height: 1.5;
+      margin-bottom: 4px;
+      color: #1E293B;
+      word-break: normal;
+      overflow-wrap: break-word;
+      white-space: pre-wrap;
+    }
+
+    .sheet-log-row:last-child { margin-bottom: 0; }
+    .sheet-log-key { font-weight: 800; color: #0F172A; }
+
+    /* ==========================================================================
+       8. FIXED BOTTOM NAVIGATION BAR
+       ========================================================================== */
+    .bottom-tabbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      background-color: #0F172A;
+      border-top: 1.5px solid #1E293B;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding-top: 8px;
+      padding-bottom: calc(34px + env(safe-area-inset-bottom, 0px));
+      z-index: 60;
+      pointer-events: auto;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.25);
+    }
+
+    .tabbar-item {
+      background: none;
+      border: none;
+      color: #94A3B8;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 46px;
+      padding: 4px 2px;
+      cursor: pointer;
+      pointer-events: auto;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .tabbar-item svg { width: 20px; height: 20px; stroke: currentColor; pointer-events: none; }
+    .tabbar-item span { pointer-events: none; }
+    .tabbar-item.active { color: #10B981; font-weight: 800; }
+
+    /* ==========================================================================
+       9. MODALS & TOAST
+       ========================================================================== */
+    .modal-overlay {
+      display: none;
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.72);
+      z-index: 80;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow-y: auto;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 420px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background-color: #FFFFFF;
+      border-radius: 18px;
+      padding: 18px 14px;
+      border-top: 4px solid #10B981;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-heading { font-size: 16px; font-weight: 900; color: #0F172A; margin: 0 0 6px; }
+    .modal-text { font-size: 12.5px; color: #475569; margin: 0 0 12px; line-height: 1.5; }
+
     .modal-actions {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
+      gap: 8px;
       margin-top: 14px;
     }
 
-    /* トースト通知 */
-    .toast {
+    .toast-banner {
       position: fixed;
-      top: calc(16px + var(--safe-top));
+      top: 16px;
       left: 50%;
-      transform: translateX(-50%) translateY(-100px);
-      background: var(--navy-900);
-      color: #fff;
-      padding: 10px 18px;
+      transform: translateX(-50%) translateY(-16px);
+      background-color: #0F172A;
+      color: #FFFFFF;
+      border: 1.5px solid #10B981;
+      padding: 10px 16px;
       border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      z-index: 100;
-      box-shadow: 0 8px 20px rgba(0,0,0,0.25);
-      transition: transform 0.25s ease;
-      white-space: nowrap;
+      font-size: 12px;
+      font-weight: 800;
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      max-width: 92vw;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
     }
-    .toast.show { transform: translateX(-50%) translateY(0); }
 
-    /* A4印刷用スタイル */
-    #print-area { display: none; }
-    @media print {
-      body * { visibility: hidden; }
-      #print-area, #print-area * { visibility: visible; }
-      #print-area {
-        display: block !important;
-        position: absolute;
-        left: 0;
-        top: 0;
-        width: 100%;
-        background: #fff;
-        color: #000;
-        padding: 12mm;
-      }
-      @page { size: A4 portrait; margin: 10mm; }
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
 <body>
 
-  <div id="incognitoBanner" class="incognito-banner">
-    ⚠️ シークレットモードで開いています。未ログインのまま閉じると記録が消えます。
-  </div>
-
-  <div id="toast" class="toast">保存しました</div>
-
-  <!-- ヘッダー -->
+<div class="app-container">
+  <!-- ========================================================================
+       3-ROW HEADER
+       ======================================================================== -->
   <header class="app-header">
-    <div class="header-inner">
-      <div class="header-tier-1">
-        <div class="brand-area">
-          <div class="brand-emblem">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4">
-              <circle cx="12" cy="12" r="9"/>
-              <polygon points="12 7 16 10 14.5 15 9.5 15 8 10"/>
-            </svg>
-          </div>
-          <div class="brand-titles">
-            <div class="brand-sub">JUNIOR PLAYER LOG</div>
-            <div class="brand-main">SOCCER NOTE</div>
-          </div>
+    <!-- Row 1: Shield Icon + Title + Total Records Pill Badge -->
+    <div class="header-row-1">
+      <div class="brand-left">
+        <div class="shield-badge" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <circle cx="12" cy="11" r="3"></circle>
+          </svg>
         </div>
-        <div class="header-badges">
-          <span id="planBadge" class="plan-badge free" onclick="switchTab('settings')">FREE (10件まで)</span>
-          <div class="total-pill">トータル記録 <strong id="totalCount">0</strong>件</div>
+        <div class="brand-titles">
+          <span class="brand-sub">JUNIOR PLAYER LOG</span>
+          <span class="brand-main">SOCCER NOTE</span>
         </div>
       </div>
+      <div class="header-total-pill" aria-label="トータル記録数">
+        <span class="header-total-label">トータル記録</span>
+        <span id="header-total-count" class="header-total-val">0件</span>
+      </div>
+    </div>
 
-      <div class="header-tier-2">
-        <div class="player-info-left">
-          <span class="tag-player">PLAYER</span>
-          <span id="headerPlayerName" class="player-name-text">選手名未設定</span>
-          <span id="headerTeamName" class="team-name-text"></span>
-        </div>
+    <!-- Row 2: Player Bar (Player Name + Team Tag) -->
+    <div class="header-player-bar">
+      <div class="player-bar-left">
+        <span class="player-badge">PLAYER</span>
+        <span id="header-player-name" class="player-name-val">選手名未設定</span>
       </div>
+      <span id="header-team-name" class="team-pill-tag" style="display:none;"></span>
+    </div>
 
-      <div class="header-tier-3" onclick="openLiftingModal()">
-        <div class="lifting-left">
-          <span>⚽ リフティング最高</span>
-          <span class="lifting-count"><span id="headerLiftingCount">0</span>回</span>
-          <span id="headerLiftingDate" class="lifting-date"></span>
-        </div>
-        <span class="lifting-edit-btn">記録更新</span>
+    <!-- Row 3: Lifting Record Bar -->
+    <div class="header-lifting-bar">
+      <div class="lifting-bar-left">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+          <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+          <path d="M4 22h16"></path>
+          <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+          <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+          <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+        </svg>
+        <span class="lifting-prefix">リフティング最高:</span>
+        <span id="header-lifting-value" class="lifting-count-val">未記録</span>
       </div>
+      <button type="button" class="lifting-btn" onclick="openLiftingModal()"><span>記録更新</span></button>
     </div>
   </header>
 
-  <main class="container">
-    <!-- 1. 記録入力タブ -->
-    <section id="tab-input" class="view-section active">
-      <div class="card">
-        <div class="section-title">
-          <span id="formHeading">新しい記録をつける</span>
-          <button id="cancelEditBtn" class="btn btn-outline btn-sm" style="display:none;" onclick="resetForm()">キャンセル</button>
-        </div>
-
-        <input type="hidden" id="editId" value="" />
-
-        <div class="form-row">
-          <div>
-            <label class="form-label">日付</label>
-            <input type="date" id="logDate" />
+  <!-- ========================================================================
+       TAB 1: 記録入力 (LOG INPUT)
+       ======================================================================== -->
+  <main id="tab-input" class="tab-panel active">
+    <form id="note-form" onsubmit="saveLog(event)" novalidate>
+      <!-- STEP 01 基本情報 -->
+      <section class="academy-card">
+        <div class="section-header">
+          <div class="section-header-left">
+            <span class="step-chip">STEP 01</span>
+            <span class="section-title">基本情報</span>
           </div>
-          <div>
-            <label class="form-label">活動種別</label>
-            <select id="logType">
-              <option value="練習">練習</option>
-              <option value="試合">試合</option>
-              <option value="自主練">自主練</option>
-            </select>
+          <span class="section-en">SESSION INFO</span>
+        </div>
+
+        <div class="form-block">
+          <div class="label-row">
+            <label for="inp-date" class="field-title">日付</label>
           </div>
+          <input type="date" id="inp-date">
         </div>
-      </div>
 
-      <div class="ref-card ref-01">
-        <div class="ref-header">
-          <span class="ref-num">01</span>
-          <span class="ref-title">今日のテーマ・目標</span>
-        </div>
-        <textarea id="ref01" placeholder="意識して取り組んだこと"></textarea>
-      </div>
-
-      <div class="ref-card ref-02">
-        <div class="ref-header">
-          <span class="ref-num">02</span>
-          <span class="ref-title">うまくいったプレー・成長したこと</span>
-        </div>
-        <textarea id="ref02" placeholder="できたこと・成功体験"></textarea>
-      </div>
-
-      <div class="ref-card ref-03">
-        <div class="ref-header">
-          <span class="ref-num">03</span>
-          <span class="ref-title">課題・うまくいかなかったこと</span>
-        </div>
-        <textarea id="ref03" placeholder="ミスしたこと・改善したい場面"></textarea>
-      </div>
-
-      <div class="ref-card ref-04">
-        <div class="ref-header">
-          <span class="ref-num">04</span>
-          <span class="ref-title">次回の練習・試合で意識すること</span>
-        </div>
-        <textarea id="ref04" placeholder="次の具体的なアクション"></textarea>
-      </div>
-
-      <div class="ref-card ref-05">
-        <div class="ref-header">
-          <span class="ref-num">05</span>
-          <span class="ref-title">自由メモ（体調・気づき・コーチの言葉）</span>
-        </div>
-        <textarea id="ref05" placeholder="感じたことやメモ"></textarea>
-      </div>
-
-      <div class="parent-card">
-        <div class="parent-title">👪 保護者からの応援コメント</div>
-        <textarea id="parentComment" placeholder="頑張っていた姿や気づいたことなど"></textarea>
-      </div>
-
-      <button class="btn btn-primary" onclick="saveLog()">この内容で記録を保存する</button>
-    </section>
-
-    <!-- 2. 記録一覧タブ -->
-    <section id="tab-list" class="view-section">
-      <div class="filter-bar">
-        <button class="filter-chip active" data-filter="すべて" onclick="setFilter('すべて')">すべて</button>
-        <button class="filter-chip" data-filter="練習" onclick="setFilter('練習')">練習</button>
-        <button class="filter-chip" data-filter="試合" onclick="setFilter('試合')">試合</button>
-        <button class="filter-chip" data-filter="自主練" onclick="setFilter('自主練')">自主練</button>
-      </div>
-      <div id="logListContainer"></div>
-    </section>
-
-    <!-- 3. PDF提出タブ -->
-    <section id="tab-pdf" class="view-section">
-      <div class="card">
-        <div class="section-title">コーチ提出用 A4レポート作成</div>
-        <div class="form-group">
-          <label class="form-label">出力する年月を選択</label>
-          <input type="month" id="pdfMonth" />
-        </div>
-        <button class="btn btn-navy" onclick="printMonthlyReport()">A4サイズでPDF保存・印刷する</button>
-      </div>
-    </section>
-
-    <!-- 4. 設定・クラウド同期タブ -->
-    <section id="tab-settings" class="view-section">
-      <!-- クラウド同期 / シリアルコード認証 -->
-      <div class="cloud-box" id="cloudAuthBox">
-        <div id="loggedOutPanel">
-          <h3>☁️ クラウド自動同期（製品版ロック解除）</h3>
-          <p>購入者専用シリアルコードとメールアドレスを登録すると、記録件数が無制限になり、PDF出力・クラウド引き継ぎが解放されます。</p>
-
-          <div class="auth-tabs">
-            <div id="tabRegister" class="auth-tab active" onclick="switchAuthMode('register')">初回登録（コード入力）</div>
-            <div id="tabLogin" class="auth-tab" onclick="switchAuthMode('login')">登録済みログイン</div>
+        <div class="form-block">
+          <div class="label-row">
+            <span class="field-title">活動種別</span>
           </div>
-
-          <div id="serialFieldWrap">
-            <input type="text" id="serialCodeInput" placeholder="シリアルコード（例: SN-XXXX-XXXX）" />
-          </div>
-          <input type="email" id="authEmail" placeholder="メールアドレス" />
-          <input type="password" id="authPassword" placeholder="パスワード（6文字以上）" />
-
-          <button id="authSubmitBtn" class="btn btn-primary" onclick="handleAuthSubmit()">シリアルコード認証してクラウド登録</button>
-        </div>
-
-        <div id="loggedInPanel" style="display:none;">
-          <h3>✅ クラウド自動同期中（製品版）</h3>
-          <p id="loggedInUserText" style="margin-bottom:10px;"></p>
-          <div style="display:flex; gap:8px;">
-            <button class="btn btn-outline btn-sm" style="flex:1;" onclick="syncNow()">今すぐ手動同期</button>
-            <button class="btn btn-danger btn-sm" style="flex:1;" onclick="handleLogout()">バックアップしてログアウト</button>
+          <div class="activity-grid-3" id="activity-type-group">
+            <button type="button" class="activity-option active" data-value="練習" onclick="selectActivityType('練習')"><span>練習</span></button>
+            <button type="button" class="activity-option" data-value="試合" onclick="selectActivityType('試合')"><span>試合</span></button>
+            <button type="button" class="activity-option" data-value="自主練" onclick="selectActivityType('自主練')"><span>自主練</span></button>
           </div>
         </div>
-      </div>
 
-      <!-- プロフィール設定 -->
-      <div class="card">
-        <div class="section-title">選手プロフィール設定</div>
-        <div class="form-group">
-          <label class="form-label">選手名（15文字以内）</label>
-          <input type="text" id="settingPlayerName" maxlength="15" />
+        <div class="form-block">
+          <div class="label-row">
+            <span class="field-title">体調</span>
+          </div>
+          <div class="condition-grid-4" id="condition-group">
+            <button type="button" class="cond-card-btn cond-active" data-value="絶好調" onclick="selectCondition('絶好調')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.4">
+                <circle cx="12" cy="12" r="9.5"></circle>
+                <circle cx="12" cy="12" r="4.8"></circle>
+              </svg>
+              <span class="cond-card-label">絶好調</span>
+            </button>
+            <button type="button" class="cond-card-btn" data-value="好調" onclick="selectCondition('好調')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.6">
+                <circle cx="12" cy="12" r="9"></circle>
+              </svg>
+              <span class="cond-card-label">好調</span>
+            </button>
+            <button type="button" class="cond-card-btn" data-value="微妙" onclick="selectCondition('微妙')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.6" stroke-linejoin="round">
+                <polygon points="12 3.5 21.5 20 2.5 20"></polygon>
+              </svg>
+              <span class="cond-card-label">微妙</span>
+            </button>
+            <button type="button" class="cond-card-btn" data-value="不調" onclick="selectCondition('不調')">
+              <svg viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2.7" stroke-linecap="round">
+                <line x1="5" y1="5" x2="19" y2="19"></line>
+                <line x1="19" y1="5" x2="5" y2="19"></line>
+              </svg>
+              <span class="cond-card-label">不調</span>
+            </button>
+          </div>
         </div>
-        <div class="form-group">
-          <label class="form-label">所属チーム（20文字以内）</label>
-          <input type="text" id="settingTeamName" maxlength="20" />
+      </section>
+
+      <!-- STEP 02 振り返り (5 Distinct Color-Coded Cards) -->
+      <section class="academy-card">
+        <div class="section-header">
+          <div class="section-header-left">
+            <span class="step-chip">STEP 02</span>
+            <span class="section-title">振り返り</span>
+          </div>
+          <span class="section-en">REFLECTION</span>
         </div>
-        <button class="btn btn-primary" onclick="saveProfile()">プロフィールを保存する</button>
-      </div>
-    </section>
+
+        <!-- 01. 意識したこと (Royal Blue) -->
+        <div class="ref-block ref-theme-01">
+          <div class="label-row">
+            <label for="inp-focus" class="field-title"><span class="num-badge">01</span>意識したこと</label>
+            <span class="tag-required">必須</span>
+          </div>
+          <textarea id="inp-focus" rows="4" maxlength="500" data-counter="cnt-focus" data-label="01. 意識したこと"></textarea>
+          <div id="cnt-focus" class="char-counter">0 / 500文字</div>
+        </div>
+
+        <!-- 02. 成功したこと (Emerald Green) -->
+        <div class="ref-block ref-theme-02">
+          <div class="label-row">
+            <label for="inp-success" class="field-title"><span class="num-badge">02</span>成功したこと</label>
+            <span class="tag-required">必須</span>
+          </div>
+          <textarea id="inp-success" rows="4" maxlength="500" data-counter="cnt-success" data-label="02. 成功したこと"></textarea>
+          <div id="cnt-success" class="char-counter">0 / 500文字</div>
+        </div>
+
+        <!-- 03. 失敗したこと (Amber Orange) -->
+        <div class="ref-block ref-theme-03">
+          <div class="label-row">
+            <label for="inp-fail" class="field-title"><span class="num-badge">03</span>失敗したこと</label>
+            <span class="tag-required">必須</span>
+          </div>
+          <textarea id="inp-fail" rows="4" maxlength="500" data-counter="cnt-fail" data-label="03. 失敗したこと"></textarea>
+          <div id="cnt-fail" class="char-counter">0 / 500文字</div>
+        </div>
+
+        <!-- 04. 次どうするか (Indigo Purple) -->
+        <div class="ref-block ref-theme-04">
+          <div class="label-row">
+            <label for="inp-next" class="field-title"><span class="num-badge">04</span>次どうするか</label>
+            <span class="tag-required">必須</span>
+          </div>
+          <textarea id="inp-next" rows="4" maxlength="500" data-counter="cnt-next" data-label="04. 次どうするか"></textarea>
+          <div id="cnt-next" class="char-counter">0 / 500文字</div>
+        </div>
+
+        <!-- 05. メモ・試合結果 (Teal Cyan) -->
+        <div class="ref-block ref-theme-05">
+          <div class="label-row">
+            <label for="inp-memo" class="field-title"><span class="num-badge">05</span>メモ・試合結果</label>
+            <span class="tag-optional">任意</span>
+          </div>
+          <textarea id="inp-memo" rows="4" maxlength="500" data-counter="cnt-memo" data-label="05. メモ・試合結果" placeholder="試合結果・当日の出来事・気づいたこと・コーチへのメッセージなどなんでもOK"></textarea>
+          <div id="cnt-memo" class="char-counter">0 / 500文字</div>
+        </div>
+      </section>
+
+      <!-- STEP 03 保護者からのコメント (Rose/Gold Card) -->
+      <section class="academy-card parent-card-warm">
+        <div class="section-header">
+          <div class="section-header-left">
+            <span class="parent-step-chip">STEP 03</span>
+            <span class="section-title">保護者からのコメント</span>
+          </div>
+          <span class="section-en">PARENT NOTE</span>
+        </div>
+        <div class="form-block">
+          <div class="label-row">
+            <label for="inp-parent" class="field-title">応援・フィードバック</label>
+            <span class="tag-optional">任意</span>
+          </div>
+          <textarea id="inp-parent" rows="4" maxlength="500" data-counter="cnt-parent" data-label="保護者からのコメント"></textarea>
+          <div id="cnt-parent" class="char-counter">0 / 500文字</div>
+        </div>
+      </section>
+
+      <button type="submit" class="primary-cta"><span>記録を保存する</span></button>
+    </form>
   </main>
 
-  <!-- ボトムナビ -->
-  <nav class="bottom-nav">
-    <button class="nav-item active" data-tab="input" onclick="switchTab('input')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+  <!-- ========================================================================
+       TAB 2: 記録一覧 (LOG HISTORY)
+       ======================================================================== -->
+  <section id="tab-list" class="tab-panel">
+    <div class="filter-card">
+      <div class="filter-pills-4" id="list-filter-bar">
+        <button type="button" class="filter-tab-btn active" data-filter="すべて" onclick="setListFilter('すべて')"><span>すべて</span></button>
+        <button type="button" class="filter-tab-btn" data-filter="練習" onclick="setListFilter('練習')"><span>練習</span></button>
+        <button type="button" class="filter-tab-btn" data-filter="試合" onclick="setListFilter('試合')"><span>試合</span></button>
+        <button type="button" class="filter-tab-btn" data-filter="自主練" onclick="setListFilter('自主練')"><span>自主練</span></button>
+      </div>
+      <div class="accordion-bar-right">
+        <button type="button" class="all-toggle-btn" onclick="toggleAllAccordions()"><span>すべて開閉</span></button>
+      </div>
+    </div>
+
+    <div id="records-list-mount"></div>
+  </section>
+
+  <!-- ========================================================================
+       TAB 3: PDF提出 (CLEAN DIRECT MULTI-PAGE PDF EXPORT ONLY)
+       ======================================================================== -->
+  <section id="tab-pdf" class="tab-panel">
+    <div class="academy-card">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="step-chip">COACH REPORT</span>
+          <span class="section-title">コーチ提出用PDF作成</span>
+        </div>
+        <span class="section-en">EXPORT</span>
+      </div>
+
+      <div class="pdf-vertical-stack">
+        <div>
+          <div class="label-row">
+            <span class="field-title">提出期間</span>
+          </div>
+          <div class="period-2col-btns">
+            <button type="button" id="period-btn-single" class="period-choice-btn active" onclick="setPdfMode('single')"><span>1ヶ月分</span></button>
+            <button type="button" id="period-btn-multi" class="period-choice-btn" onclick="setPdfMode('multi')"><span>複数月まとめ</span></button>
+          </div>
+        </div>
+
+        <!-- Single Month Dropdown -->
+        <div id="single-month-box" class="month-picker-panel">
+          <label for="pdf-single-select" class="month-picker-label">提出する月を選択</label>
+          <select id="pdf-single-select" onchange="handleSingleMonthChange(this.value)"></select>
+        </div>
+
+        <!-- Multi-Month Checkbox List -->
+        <div id="multi-month-box" class="month-picker-panel" style="display:none;">
+          <div class="multi-toolbar">
+            <span class="month-picker-label" style="margin:0;">提出する月をチェック（複数選択可）</span>
+            <div class="multi-mini-actions">
+              <button type="button" class="mini-chip-btn" onclick="selectAllPdfMonths()"><span>全選択</span></button>
+              <button type="button" class="mini-chip-btn" onclick="clearAllPdfMonths()"><span>解除</span></button>
+            </div>
+          </div>
+          <div id="pdf-multi-checkboxes" class="month-checkbox-grid"></div>
+        </div>
+
+        <div class="target-status-bar">
+          <span>対象期間・件数</span>
+          <span id="pdf-target-status" class="target-status-val">2026年12月（0件）</span>
+        </div>
+
+        <button type="button" id="btn-direct-pdf" class="primary-cta" onclick="downloadDirectPdf()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span id="btn-direct-pdf-label">PDFで直接保存する</span>
+        </button>
+
+        <div class="guide-panel">
+          保存ファイル名：<strong id="pdf-filename-hint">選手名未設定_2026年12月.pdf</strong><br>
+          上の「PDFで直接保存する」を押すとA4サイズのPDFファイルが直接作成されます。複数ページになる場合も記録カードの途中で切れずに自動改ページされます。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       TAB 4: 設定 (PLAYER NAME & TEAM NAME PROFILE SETTINGS)
+       ======================================================================== -->
+  <section id="tab-settings" class="tab-panel">
+    <form class="academy-card" onsubmit="saveSettings(event)" novalidate>
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="step-chip">PROFILE</span>
+          <span class="section-title">選手プロフィール設定</span>
+        </div>
+        <span class="section-en">SETTINGS</span>
+      </div>
+
+      <div class="form-block">
+        <div class="label-row">
+          <label for="setting-player-name" class="field-title">選手名（10文字以内）</label>
+        </div>
+        <input type="text" id="setting-player-name" maxlength="10">
+      </div>
+
+      <div class="form-block">
+        <div class="label-row">
+          <label for="setting-team-name" class="field-title">所属チーム（20文字以内）</label>
+        </div>
+        <input type="text" id="setting-team-name" maxlength="20">
+      </div>
+
+      <button type="submit" class="primary-cta"><span>設定を保存する</span></button>
+    </form>
+
+    <section class="academy-card">
+      <div class="section-header">
+        <div class="section-header-left">
+          <span class="step-chip">DATA</span>
+          <span class="section-title">データ管理</span>
+        </div>
+        <span class="section-en">MANAGE</span>
+      </div>
+      <div class="pdf-vertical-stack">
+        <button type="button" class="danger-outline-cta" onclick="openClearModal()"><span>全データを削除する</span></button>
+      </div>
+    </section>
+  </section>
+
+  <!-- ========================================================================
+       FIXED BOTTOM NAVIGATION (4 COLUMNS, GUARANTEED TOUCHABLE)
+       ======================================================================== -->
+  <nav class="bottom-tabbar" aria-label="メインナビゲーション">
+    <button type="button" class="tabbar-item active" data-tab="tab-input" onclick="switchTab('tab-input')">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 20h9"></path>
+        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+      </svg>
       <span>記録入力</span>
     </button>
-    <button class="nav-item" data-tab="list" onclick="switchTab('list')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+    <button type="button" class="tabbar-item" data-tab="tab-list" onclick="switchTab('tab-list')">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="8" y1="6" x2="21" y2="6"></line>
+        <line x1="8" y1="12" x2="21" y2="12"></line>
+        <line x1="8" y1="18" x2="21" y2="18"></line>
+        <line x1="3" y1="6" x2="3.01" y2="6"></line>
+        <line x1="3" y1="12" x2="3.01" y2="12"></line>
+        <line x1="3" y1="18" x2="3.01" y2="18"></line>
+      </svg>
       <span>記録一覧</span>
     </button>
-    <button class="nav-item" data-tab="pdf" onclick="handlePdfTabClick()">
-      <span id="pdfLockIcon" class="lock-dot">🔒</span>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+    <button type="button" class="tabbar-item" data-tab="tab-pdf" onclick="switchTab('tab-pdf')">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+        <polyline points="14 2 14 8 20 8"></polyline>
+        <line x1="16" y1="13" x2="8" y2="13"></line>
+        <line x1="16" y1="17" x2="8" y2="17"></line>
+      </svg>
       <span>PDF提出</span>
     </button>
-    <button class="nav-item" data-tab="settings" onclick="switchTab('settings')">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    <button type="button" class="tabbar-item" data-tab="tab-settings" onclick="switchTab('tab-settings')">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
       <span>設定</span>
     </button>
   </nav>
+</div>
 
-  <!-- リフティング記録更新モーダル -->
-  <div id="liftingModal" class="modal-backdrop">
-    <div class="modal-card">
-      <h3 class="modal-title">リフティング最高記録の更新</h3>
-      <div class="form-group">
-        <label class="form-label">新しい最高回数（回）</label>
-        <input type="number" id="modalLiftingCount" min="0" />
-      </div>
-      <div class="form-group">
-        <label class="form-label">記録達成日</label>
-        <input type="date" id="modalLiftingDate" />
-      </div>
-      <div class="modal-actions">
-        <button class="btn btn-outline" onclick="closeLiftingModal()">キャンセル</button>
-        <button class="btn btn-primary" onclick="saveLiftingRecord()">保存する</button>
-      </div>
+<!-- ==========================================================================
+     MODAL 1: LIFTING RECORD QUICK-UPDATE
+     ========================================================================== -->
+<div id="lifting-modal" class="modal-overlay" onclick="handleBackdropClick(event, 'lifting-modal')">
+  <div class="modal-box">
+    <h3 class="modal-heading" style="margin-bottom: 12px;">リフティング最高記録の更新</h3>
+    <div class="form-block">
+      <label for="modal-lifting-input" class="month-picker-label">新しい最高回数（回）</label>
+      <input type="number" id="modal-lifting-input" min="0" max="99999" inputmode="numeric">
+    </div>
+    <div class="form-block">
+      <label for="modal-lifting-date" class="month-picker-label">記録達成日</label>
+      <input type="date" id="modal-lifting-date">
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="secondary-cta" onclick="closeLiftingModal()"><span>キャンセル</span></button>
+      <button type="button" class="primary-cta" style="padding: 11px; font-size: 13.5px;" onclick="saveLiftingRecord()"><span>保存する</span></button>
     </div>
   </div>
+</div>
 
-  <!-- 製品版解除案内モーダル -->
-  <div id="upgradeModal" class="modal-backdrop">
-    <div class="modal-card">
-      <h3 class="modal-title">🔒 製品版（クラウド同期）のご案内</h3>
-      <p id="upgradeReasonText" style="font-size:13px; color:#334155; margin:0 0 14px;"></p>
-      <div class="modal-actions">
-        <button class="btn btn-outline" onclick="closeUpgradeModal()">閉じる</button>
-        <button class="btn btn-primary" onclick="goToUnlock()">シリアルコード入力へ</button>
+<!-- ==========================================================================
+     MODAL 2: EDIT RECORD
+     ========================================================================== -->
+<div id="edit-modal" class="modal-overlay" onclick="handleBackdropClick(event, 'edit-modal')">
+  <div class="modal-box">
+    <h3 class="modal-heading">記録を編集する</h3>
+
+    <div class="form-block">
+      <label for="edit-date" class="month-picker-label">日付</label>
+      <input type="date" id="edit-date">
+    </div>
+
+    <div class="form-block">
+      <span class="month-picker-label">活動種別</span>
+      <div class="activity-grid-3" id="edit-activity-group">
+        <button type="button" class="activity-option" data-value="練習" onclick="selectEditActivity('練習')"><span>練習</span></button>
+        <button type="button" class="activity-option" data-value="試合" onclick="selectEditActivity('試合')"><span>試合</span></button>
+        <button type="button" class="activity-option" data-value="自主練" onclick="selectEditActivity('自主練')"><span>自主練</span></button>
       </div>
     </div>
+
+    <div class="form-block">
+      <span class="month-picker-label">体調</span>
+      <div class="condition-grid-4" id="edit-condition-group">
+        <button type="button" class="cond-card-btn" data-value="絶好調" onclick="selectEditCondition('絶好調')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.4">
+            <circle cx="12" cy="12" r="9.5"></circle>
+            <circle cx="12" cy="12" r="4.8"></circle>
+          </svg>
+          <span class="cond-card-label">絶好調</span>
+        </button>
+        <button type="button" class="cond-card-btn" data-value="好調" onclick="selectEditCondition('好調')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.6">
+            <circle cx="12" cy="12" r="9"></circle>
+          </svg>
+          <span class="cond-card-label">好調</span>
+        </button>
+        <button type="button" class="cond-card-btn" data-value="微妙" onclick="selectEditCondition('微妙')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.6" stroke-linejoin="round">
+            <polygon points="12 3.5 21.5 20 2.5 20"></polygon>
+          </svg>
+          <span class="cond-card-label">微妙</span>
+        </button>
+        <button type="button" class="cond-card-btn" data-value="不調" onclick="selectEditCondition('不調')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2.7" stroke-linecap="round">
+            <line x1="5" y1="5" x2="19" y2="19"></line>
+            <line x1="19" y1="5" x2="5" y2="19"></line>
+          </svg>
+          <span class="cond-card-label">不調</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="ref-block ref-theme-01">
+      <div class="label-row">
+        <label for="edit-focus" class="field-title"><span class="num-badge">01</span>意識したこと</label>
+        <span class="tag-required">必須</span>
+      </div>
+      <textarea id="edit-focus" rows="3" maxlength="500" data-counter="edit-cnt-focus" data-label="01. 意識したこと"></textarea>
+      <div id="edit-cnt-focus" class="char-counter">0 / 500文字</div>
+    </div>
+
+    <div class="ref-block ref-theme-02">
+      <div class="label-row">
+        <label for="edit-success" class="field-title"><span class="num-badge">02</span>成功したこと</label>
+        <span class="tag-required">必須</span>
+      </div>
+      <textarea id="edit-success" rows="3" maxlength="500" data-counter="edit-cnt-success" data-label="02. 成功したこと"></textarea>
+      <div id="edit-cnt-success" class="char-counter">0 / 500文字</div>
+    </div>
+
+    <div class="ref-block ref-theme-03">
+      <div class="label-row">
+        <label for="edit-fail" class="field-title"><span class="num-badge">03</span>失敗したこと</label>
+        <span class="tag-required">必須</span>
+      </div>
+      <textarea id="edit-fail" rows="3" maxlength="500" data-counter="edit-cnt-fail" data-label="03. 失敗したこと"></textarea>
+      <div id="edit-cnt-fail" class="char-counter">0 / 500文字</div>
+    </div>
+
+    <div class="ref-block ref-theme-04">
+      <div class="label-row">
+        <label for="edit-next" class="field-title"><span class="num-badge">04</span>次どうするか</label>
+        <span class="tag-required">必須</span>
+      </div>
+      <textarea id="edit-next" rows="3" maxlength="500" data-counter="edit-cnt-next" data-label="04. 次どうするか"></textarea>
+      <div id="edit-cnt-next" class="char-counter">0 / 500文字</div>
+    </div>
+
+    <div class="ref-block ref-theme-05">
+      <div class="label-row">
+        <label for="edit-memo" class="field-title"><span class="num-badge">05</span>メモ・試合結果</label>
+        <span class="tag-optional">任意</span>
+      </div>
+      <textarea id="edit-memo" rows="3" maxlength="500" data-counter="edit-cnt-memo" data-label="05. メモ・試合結果"></textarea>
+      <div id="edit-cnt-memo" class="char-counter">0 / 500文字</div>
+    </div>
+
+    <div class="form-block" style="margin-top:12px;">
+      <div class="label-row">
+        <label for="edit-parent" class="field-title">保護者からのコメント</label>
+        <span class="tag-optional">任意</span>
+      </div>
+      <textarea id="edit-parent" rows="3" maxlength="500" data-counter="edit-cnt-parent" data-label="保護者からのコメント"></textarea>
+      <div id="edit-cnt-parent" class="char-counter">0 / 500文字</div>
+    </div>
+
+    <div class="modal-actions">
+      <button type="button" class="secondary-cta" onclick="closeEditModal()"><span>キャンセル</span></button>
+      <button type="button" class="primary-cta" style="padding: 11px; font-size: 13.5px;" onclick="saveEditedLog()"><span>変更を保存する</span></button>
+    </div>
   </div>
+</div>
 
-  <!-- A4印刷専用エリア -->
-  <div id="print-area"></div>
+<!-- ==========================================================================
+     MODAL 3: DELETE SINGLE LOG
+     ========================================================================== -->
+<div id="delete-modal" class="modal-overlay" onclick="handleBackdropClick(event, 'delete-modal')">
+  <div class="modal-box" style="border-top-color: #DC2626;">
+    <h3 class="modal-heading">記録を削除しますか？</h3>
+    <p class="modal-text">この日のサッカーノートを削除します。削除したデータは元に戻せません。</p>
+    <div class="modal-actions">
+      <button type="button" class="secondary-cta" onclick="closeDeleteModal()"><span>キャンセル</span></button>
+      <button type="button" class="primary-cta" style="background: #DC2626; box-shadow: none; padding: 11px; font-size: 13.5px;" onclick="confirmDeleteLog()"><span>削除する</span></button>
+    </div>
+  </div>
+</div>
 
-  <!-- Firebase SDK (Compat v10) -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<!-- ==========================================================================
+     MODAL 4: CLEAR ALL DATA
+     ========================================================================== -->
+<div id="clear-modal" class="modal-overlay" onclick="handleBackdropClick(event, 'clear-modal')">
+  <div class="modal-box" style="border-top-color: #DC2626;">
+    <h3 class="modal-heading">全データを削除しますか？</h3>
+    <p class="modal-text">保存されているすべての練習・試合・自主練記録を削除します。この操作は取り消せません。</p>
+    <div class="modal-actions">
+      <button type="button" class="secondary-cta" onclick="closeClearModal()"><span>キャンセル</span></button>
+      <button type="button" class="primary-cta" style="background: #DC2626; box-shadow: none; padding: 11px; font-size: 13.5px;" onclick="confirmClearAll()"><span>すべて削除</span></button>
+    </div>
+  </div>
+</div>
 
-  <script>
-    // Firebase設定（soccer-note-7527d）
-    const firebaseConfig = {
-      apiKey: "AIzaSyAAn2WezSmRU1Kwa8STclfQFUw00IFSkKg",
-      authDomain: "soccer-note-7527d.firebaseapp.com",
-      projectId: "soccer-note-7527d",
-      storageBucket: "soccer-note-7527d.firebasestorage.app",
-      messagingSenderId: "735572447768",
-      appId: "1:735572447768:web:bc3aaa5e09ffa6993f296d",
-      measurementId: "G-MQ31QQ55ME"
+<div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
+
+<script>
+  (function () {
+    'use strict';
+
+    const STORAGE_KEYS = {
+      LOGS: 'soccer_note_logs_v9',
+      PROFILE: 'soccer_note_profile_v9'
     };
 
-    const FREE_MAX_LOGS = 10;
-    const STORAGE_KEY = 'soccer_note_data_v2';
+    const MAX_CHARS = 500;
+    const WEEKDAYS = ['日', '月', '火', '水', '木', '金', '土'];
 
-    firebase.initializeApp(firebaseConfig);
-    const auth = firebase.auth();
-    const db = firebase.firestore();
-
-    let currentUser = null;
-    let authMode = 'register';
-    let currentFilter = 'すべて';
-
-    let appState = {
-      profile: { playerName: '', teamName: '' },
-      lifting: { count: 0, date: '' },
-      logs: []
+    let state = {
+      activeTab: 'tab-input',
+      logs: [],
+      profile: {
+        playerName: '',
+        teamName: '',
+        liftingCount: 0,
+        liftingPrevCount: null,
+        liftingUpdatedDate: '',
+        liftingUpdatedMonth: '',
+        liftingHistory: []
+      },
+      activityType: '練習',
+      condition: '絶好調',
+      editingId: null,
+      editActivityType: '練習',
+      editCondition: '絶好調',
+      listFilter: 'すべて',
+      expandedMonths: {},
+      pdfMode: 'single',
+      pdfSingleMonth: '',
+      pdfSelectedMonths: [],
+      pendingDeleteId: null
     };
 
-    // シークレットモード簡易検知
-    async function detectIncognito() {
-      try {
-        if ('storage' in navigator && 'estimate' in navigator.storage) {
-          const { quota } = await navigator.storage.estimate();
-          if (quota && quota < 120000000) {
-            document.getElementById('incognitoBanner').classList.add('show');
-          }
-        }
-      } catch (e) {}
+    /* ------------------------------------------------------------------------
+       DATE & TEXT UTILITIES
+       ------------------------------------------------------------------------ */
+    function getTodayISO() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
     }
 
-    // ローカル保存データの読み込み
-    function loadLocalData() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          appState = {
-            profile: parsed.profile || { playerName: '', teamName: '' },
-            lifting: parsed.lifting || { count: 0, date: '' },
-            logs: Array.isArray(parsed.logs) ? parsed.logs : []
-          };
-        }
-      } catch (e) {}
+    function getCurrentMonthISO() {
+      return getTodayISO().slice(0, 7);
     }
 
-    // 保存（ログイン中ならローカル＋クラウド両方に自動保存）
-    async function persistData() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (e) {}
-
-      if (db && currentUser) {
-        try {
-          await db.collection('users').doc(currentUser.uid).set({
-            email: currentUser.email,
-            profile: appState.profile,
-            lifting: appState.lifting,
-            logs: appState.logs,
-            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-          }, { merge: true });
-        } catch (err) {
-          console.error('Cloud sync error:', err);
-        }
-      }
+    function shiftMonthISO(ym, delta) {
+      if (!ym || !ym.includes('-')) return getCurrentMonthISO();
+      const [y, m] = ym.split('-').map(Number);
+      const dt = new Date(y, (m - 1) + delta, 1);
+      return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
     }
 
-    // クラウドからデータ取得（未ログイン時の記録があれば統合）
-    async function loadFromCloud(user) {
-      if (!db || !user) return;
-      const docRef = db.collection('users').doc(user.uid);
-      const snap = await docRef.get();
-      if (snap.exists) {
-        const data = snap.data();
-        const cloudLogs = Array.isArray(data.logs) ? data.logs : [];
-        const map = new Map();
-        cloudLogs.forEach(item => map.set(item.id, item));
-        appState.logs.forEach(item => { if (!map.has(item.id)) map.set(item.id, item); });
-
-        appState.logs = Array.from(map.values()).sort((a, b) => b.date.localeCompare(a.date));
-        if (data.profile && data.profile.playerName) appState.profile = data.profile;
-        if (data.lifting && data.lifting.count > (appState.lifting.count || 0)) appState.lifting = data.lifting;
-      }
-      await persistData();
-      renderAll();
+    function formatMonthJP(ym) {
+      if (!ym || !ym.includes('-')) return '';
+      const [y, m] = ym.split('-');
+      return `${y}年${parseInt(m, 10)}月`;
     }
 
-    // UI全体の描画更新
-    function renderAll() {
-      const isPro = !!currentUser;
-
-      const badge = document.getElementById('planBadge');
-      const lockIcon = document.getElementById('pdfLockIcon');
-      if (isPro) {
-        badge.className = 'plan-badge pro';
-        badge.textContent = 'PRO クラウド同期中';
-        lockIcon.style.display = 'none';
-        document.getElementById('loggedOutPanel').style.display = 'none';
-        document.getElementById('loggedInPanel').style.display = 'block';
-        document.getElementById('loggedInUserText').textContent = `ログイン中: ${currentUser.email}`;
-      } else {
-        badge.className = 'plan-badge free';
-        badge.textContent = `FREE (${appState.logs.length}/${FREE_MAX_LOGS}件)`;
-        lockIcon.style.display = 'inline';
-        document.getElementById('loggedOutPanel').style.display = 'block';
-        document.getElementById('loggedInPanel').style.display = 'none';
-      }
-
-      document.getElementById('totalCount').textContent = appState.logs.length;
-      document.getElementById('headerPlayerName').textContent = appState.profile.playerName || '選手名未設定';
-      document.getElementById('headerTeamName').textContent = appState.profile.teamName ? `｜ ${appState.profile.teamName}` : '';
-      document.getElementById('headerLiftingCount').textContent = appState.lifting.count || 0;
-      document.getElementById('headerLiftingDate').textContent = appState.lifting.date ? `(${appState.lifting.date})` : '';
-
-      document.getElementById('settingPlayerName').value = appState.profile.playerName || '';
-      document.getElementById('settingTeamName').value = appState.profile.teamName || '';
-
-      renderLogList();
+    function formatMD(isoDate) {
+      if (!isoDate || !isoDate.includes('-')) return '';
+      const parts = isoDate.split('-');
+      if (parts.length < 3) return '';
+      return `${parseInt(parts[1], 10)}/${parseInt(parts[2], 10)}`;
     }
 
-    // 記録一覧描画
-    function renderLogList() {
-      const container = document.getElementById('logListContainer');
-      const filtered = currentFilter === 'すべて'
-        ? appState.logs
-        : appState.logs.filter(l => l.type === currentFilter);
-
-      if (filtered.length === 0) {
-        container.innerHTML = `<div class="card" style="text-align:center; color:#64748b; font-size:13px;">まだ記録がありません</div>`;
-        return;
-      }
-
-      container.innerHTML = filtered.map(log => `
-        <div class="log-item">
-          <div class="log-top">
-            <div class="log-date-type">
-              <span class="log-date">${escapeHtml(log.date)}</span>
-              <span class="type-badge type-${escapeHtml(log.type)}">${escapeHtml(log.type)}</span>
-            </div>
-            <div style="display:flex; gap:6px;">
-              <button class="btn btn-outline btn-sm" onclick="editLog('${log.id}')">編集</button>
-              <button class="btn btn-danger btn-sm" onclick="deleteLog('${log.id}')">削除</button>
-            </div>
-          </div>
-          ${log.ref01 ? `<div class="log-row"><strong>01 テーマ・目標</strong>${escapeHtml(log.ref01)}</div>` : ''}
-          ${log.ref02 ? `<div class="log-row"><strong>02 うまくいったこと</strong>${escapeHtml(log.ref02)}</div>` : ''}
-          ${log.ref03 ? `<div class="log-row"><strong>03 課題</strong>${escapeHtml(log.ref03)}</div>` : ''}
-          ${log.ref04 ? `<div class="log-row"><strong>04 次回意識すること</strong>${escapeHtml(log.ref04)}</div>` : ''}
-          ${log.ref05 ? `<div class="log-row"><strong>05 自由メモ</strong>${escapeHtml(log.ref05)}</div>` : ''}
-          ${log.parentComment ? `<div class="log-parent-box"><strong>👪 保護者コメント:</strong> ${escapeHtml(log.parentComment)}</div>` : ''}
-        </div>
-      `).join('');
+    function formatDateJP(isoDate) {
+      if (!isoDate || !isoDate.includes('-')) return isoDate || '';
+      const [y, m, d] = isoDate.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const wd = WEEKDAYS[dt.getDay()] || '';
+      return `${y}年${m}月${d}日 (${wd})`;
     }
 
-    // 記録保存（無料版は10件制限）
-    async function saveLog() {
-      const editId = document.getElementById('editId').value;
-      const isPro = !!currentUser;
-
-      if (!editId && !isPro && appState.logs.length >= FREE_MAX_LOGS) {
-        openUpgradeModal('無料版で保存できる記録は10件までです。BASEで購入したシリアルコードを登録すると、無制限のクラウド保存が解放されます。');
-        return;
-      }
-
-      const entry = {
-        id: editId || 'log_' + Date.now(),
-        date: document.getElementById('logDate').value || getTodayStr(),
-        type: document.getElementById('logType').value,
-        ref01: document.getElementById('ref01').value.trim(),
-        ref02: document.getElementById('ref02').value.trim(),
-        ref03: document.getElementById('ref03').value.trim(),
-        ref04: document.getElementById('ref04').value.trim(),
-        ref05: document.getElementById('ref05').value.trim(),
-        parentComment: document.getElementById('parentComment').value.trim()
-      };
-
-      if (editId) {
-        const idx = appState.logs.findIndex(l => l.id === editId);
-        if (idx !== -1) appState.logs[idx] = entry;
-      } else {
-        appState.logs.unshift(entry);
-      }
-
-      appState.logs.sort((a, b) => b.date.localeCompare(a.date));
-      await persistData();
-      resetForm();
-      setFilter('すべて');
-      renderAll();
-      switchTab('list');
-      showToast(isPro ? 'クラウドに保存しました' : '端末に保存しました');
-    }
-
-    function editLog(id) {
-      const log = appState.logs.find(l => l.id === id);
-      if (!log) return;
-      document.getElementById('editId').value = log.id;
-      document.getElementById('logDate').value = log.date;
-      document.getElementById('logType').value = log.type;
-      document.getElementById('ref01').value = log.ref01 || '';
-      document.getElementById('ref02').value = log.ref02 || '';
-      document.getElementById('ref03').value = log.ref03 || '';
-      document.getElementById('ref04').value = log.ref04 || '';
-      document.getElementById('ref05').value = log.ref05 || '';
-      document.getElementById('parentComment').value = log.parentComment || '';
-      document.getElementById('formHeading').textContent = '記録を編集する';
-      document.getElementById('cancelEditBtn').style.display = 'inline-flex';
-      switchTab('input');
-    }
-
-    async function deleteLog(id) {
-      if (!confirm('この記録を削除しますか？')) return;
-      appState.logs = appState.logs.filter(l => l.id !== id);
-      await persistData();
-      renderAll();
-      showToast('削除しました');
-    }
-
-    function resetForm() {
-      document.getElementById('editId').value = '';
-      document.getElementById('logDate').value = getTodayStr();
-      document.getElementById('logType').value = '練習';
-      ['ref01', 'ref02', 'ref03', 'ref04', 'ref05', 'parentComment'].forEach(id => {
-        document.getElementById(id).value = '';
-      });
-      document.getElementById('formHeading').textContent = '新しい記録をつける';
-      document.getElementById('cancelEditBtn').style.display = 'none';
-    }
-
-    // プロフィール保存
-    async function saveProfile() {
-      appState.profile.playerName = document.getElementById('settingPlayerName').value.trim();
-      appState.profile.teamName = document.getElementById('settingTeamName').value.trim();
-      await persistData();
-      renderAll();
-      showToast('プロフィールを保存しました');
-    }
-
-    // リフティング更新モーダル
-    function openLiftingModal() {
-      document.getElementById('modalLiftingCount').value = appState.lifting.count || '';
-      document.getElementById('modalLiftingDate').value = appState.lifting.date || getTodayStr();
-      document.getElementById('liftingModal').classList.add('show');
-    }
-    function closeLiftingModal() {
-      document.getElementById('liftingModal').classList.remove('show');
-    }
-    async function saveLiftingRecord() {
-      const cnt = parseInt(document.getElementById('modalLiftingCount').value, 10) || 0;
-      const dt = document.getElementById('modalLiftingDate').value || getTodayStr();
-      appState.lifting = { count: cnt, date: dt };
-      await persistData();
-      renderAll();
-      closeLiftingModal();
-      showToast('リフティング記録を更新しました');
-    }
-
-    // PDFタブ制御（無料版はロック）
-    function handlePdfTabClick() {
-      if (!currentUser) {
-        openUpgradeModal('コーチ提出用PDF作成機能は製品版限定です。BASEで購入したシリアルコードを登録すると解放されます。');
-        return;
-      }
-      switchTab('pdf');
-    }
-
-    // A4レポート印刷
-    function printMonthlyReport() {
-      const ym = document.getElementById('pdfMonth').value;
-      if (!ym) { alert('出力する年月を選択してください'); return; }
-      const targetLogs = appState.logs
-        .filter(l => l.date.startsWith(ym))
-        .sort((a, b) => a.date.localeCompare(b.date));
-
-      if (targetLogs.length === 0) {
-        alert('選択した年月の記録がありません');
-        return;
-      }
-
-      const isNewRecord = appState.lifting.date && appState.lifting.date.startsWith(ym);
-      const printArea = document.getElementById('print-area');
-      printArea.innerHTML = `
-        <div style="border-bottom:2px solid #0d1b2a; padding-bottom:8px; margin-bottom:14px; display:flex; justify-content:space-between; align-items:flex-end;">
-          <div>
-            <div style="font-size:11px; color:#059669; font-weight:bold;">JUNIOR PLAYER LOG / SOCCER NOTE</div>
-            <h1 style="margin:2px 0 0; font-size:20px;">${ym.replace('-', '年')}月 サッカーノート提出レポート</h1>
-          </div>
-          <div style="text-align:right; font-size:12px;">
-            <div>選手名: <strong>${escapeHtml(appState.profile.playerName || '未設定')}</strong></div>
-            <div>所属チーム: ${escapeHtml(appState.profile.teamName || '未設定')}</div>
-            <div>リフティング最高: <strong>${appState.lifting.count || 0}回</strong> ${isNewRecord ? '<span style="background:#f59e0b;color:#fff;padding:1px 5px;border-radius:3px;font-size:10px;">NEW RECORD!</span>' : ''}</div>
-          </div>
-        </div>
-        ${targetLogs.map(log => `
-          <div style="border:1px solid #cbd5e1; border-radius:6px; padding:10px; margin-bottom:10px; page-break-inside:avoid;">
-            <div style="font-weight:bold; font-size:13px; border-bottom:1px solid #e2e8f0; padding-bottom:4px; margin-bottom:6px;">
-              ${escapeHtml(log.date)} ［${escapeHtml(log.type)}］
-            </div>
-            <div style="font-size:11px; line-height:1.5;">
-              ${log.ref01 ? `<div><strong>01 目標:</strong> ${escapeHtml(log.ref01)}</div>` : ''}
-              ${log.ref02 ? `<div><strong>02 成長:</strong> ${escapeHtml(log.ref02)}</div>` : ''}
-              ${log.ref03 ? `<div><strong>03 課題:</strong> ${escapeHtml(log.ref03)}</div>` : ''}
-              ${log.ref04 ? `<div><strong>04 次回:</strong> ${escapeHtml(log.ref04)}</div>` : ''}
-              ${log.ref05 ? `<div><strong>05 メモ:</strong> ${escapeHtml(log.ref05)}</div>` : ''}
-              ${log.parentComment ? `<div style="margin-top:4px; background:#fffbeb; padding:4px 6px;"><strong>保護者コメント:</strong> ${escapeHtml(log.parentComment)}</div>` : ''}
-            </div>
-          </div>
-        `).join('')}
-      `;
-      window.print();
-    }
-
-    // 認証モード切替
-    function switchAuthMode(mode) {
-      authMode = mode;
-      document.getElementById('tabRegister').classList.toggle('active', mode === 'register');
-      document.getElementById('tabLogin').classList.toggle('active', mode === 'login');
-      document.getElementById('serialFieldWrap').style.display = mode === 'register' ? 'block' : 'none';
-      document.getElementById('authSubmitBtn').textContent = mode === 'register'
-        ? 'シリアルコード認証してクラウド登録'
-        : 'ログインして記録を引き継ぐ';
-    }
-
-    // シリアルコード検証＋新規登録 / ログイン実行
-    async function handleAuthSubmit() {
-      const email = document.getElementById('authEmail').value.trim();
-      const password = document.getElementById('authPassword').value;
-      const serial = document.getElementById('serialCodeInput').value.trim().toUpperCase();
-
-      if (!email || !password) {
-        alert('メールアドレスとパスワードを入力してください');
-        return;
-      }
-
-      try {
-        if (authMode === 'login') {
-          await auth.signInWithEmailAndPassword(email, password);
-          showToast('ログインしました');
-          return;
-        }
-
-        if (!serial) {
-          alert('BASEで購入したシリアルコードを入力してください');
-          return;
-        }
-
-        const serialRef = db.collection('serial_codes').doc(serial);
-        const serialSnap = await serialRef.get();
-
-        if (!serialSnap.exists) {
-          alert('無効なシリアルコードです。入力内容をご確認ください。');
-          return;
-        }
-
-        const sData = serialSnap.data();
-        const maxUses = sData.maxUses || 1;
-        const usedCount = sData.usedCount || 0;
-
-        if (sData.active === false || usedCount >= maxUses) {
-          alert('このシリアルコードはすでに使用済み（上限到達）です。');
-          return;
-        }
-
-        const cred = await auth.createUserWithEmailAndPassword(email, password);
-
-        await db.runTransaction(async (tx) => {
-          const freshSnap = await tx.get(serialRef);
-          const freshData = freshSnap.data();
-          const newCount = (freshData.usedCount || 0) + 1;
-          tx.update(serialRef, {
-            usedCount: newCount,
-            active: newCount < (freshData.maxUses || 1),
-            usedBy: firebase.firestore.FieldValue.arrayUnion(cred.user.uid),
-            lastUsedAt: firebase.firestore.FieldValue.serverTimestamp()
-          });
-        });
-
-        await loadFromCloud(cred.user);
-        showToast('製品版の登録が完了しました！');
-      } catch (err) {
-        alert('エラー: ' + (err.message || '認証に失敗しました'));
-      }
-    }
-
-    async function syncNow() {
-      await persistData();
-      showToast('クラウドと最新状態を同期しました');
-    }
-
-    async function handleLogout() {
-      if (!auth) return;
-      await persistData();
-      await auth.signOut();
-      showToast('クラウドにバックアップしてログアウトしました');
-    }
-
-    // モーダル・ナビ制御
-    function openUpgradeModal(reason) {
-      document.getElementById('upgradeReasonText').textContent = reason;
-      document.getElementById('upgradeModal').classList.add('show');
-    }
-    function closeUpgradeModal() {
-      document.getElementById('upgradeModal').classList.remove('show');
-    }
-    function goToUnlock() {
-      closeUpgradeModal();
-      switchTab('settings');
-    }
-
-    function switchTab(tabName) {
-      document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
-      document.getElementById('tab-' + tabName).classList.add('active');
-      document.querySelectorAll('.nav-item').forEach(el => {
-        el.classList.toggle('active', el.dataset.tab === tabName);
-      });
-    }
-
-    function setFilter(filter) {
-      currentFilter = filter;
-      document.querySelectorAll('.filter-chip').forEach(el => {
-        el.classList.toggle('active', el.dataset.filter === filter);
-      });
-      renderLogList();
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2400);
-    }
-
-    function getTodayStr() {
-      const d = new Date();
-      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-    }
-
-    function escapeHtml(str) {
-      if (!str) return '';
+    function esc(str) {
+      if (str === null || str === undefined) return '';
       return String(str)
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
-    // 初期化処理
-    window.addEventListener('DOMContentLoaded', () => {
-      detectIncognito();
-      loadLocalData();
-      document.getElementById('logDate').value = getTodayStr();
-      document.getElementById('pdfMonth').value = getTodayStr().slice(0, 7);
-      renderAll();
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast-banner');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('show');
+      }, 2800);
+    }
 
-      auth.onAuthStateChanged(async (user) => {
-        currentUser = user;
-        if (user) {
-          await loadFromCloud(user);
+    /* ------------------------------------------------------------------------
+       CONDITION GEOMETRIC SVG ICONS
+       ------------------------------------------------------------------------ */
+    function getConditionSvg(cond) {
+      if (cond === '絶好調') {
+        return '<svg viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><circle cx="12" cy="12" r="9.5"></circle><circle cx="12" cy="12" r="4.8"></circle></svg>';
+      }
+      if (cond === '好調') {
+        return '<svg viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2.7"><circle cx="12" cy="12" r="9"></circle></svg>';
+      }
+      if (cond === '微妙') {
+        return '<svg viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="2.7" stroke-linejoin="round"><polygon points="12 3.5 21.5 20 2.5 20"></polygon></svg>';
+      }
+      if (cond === '不調') {
+        return '<svg viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2.8" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"></line><line x1="19" y1="5" x2="5" y2="19"></line></svg>';
+      }
+      return '<svg viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><circle cx="12" cy="12" r="9.5"></circle><circle cx="12" cy="12" r="4.8"></circle></svg>';
+    }
+
+    /* ------------------------------------------------------------------------
+       500-CHAR MAXLENGTH & PASSIVE COUNTER (JAPANESE IME FRIENDLY)
+       ------------------------------------------------------------------------ */
+    function enforceTextareaLimits() {
+      document.querySelectorAll('textarea').forEach((ta) => {
+        ta.maxLength = MAX_CHARS;
+        ta.setAttribute('maxlength', String(MAX_CHARS));
+      });
+    }
+
+    function updateCounterDisplay(textarea) {
+      if (!textarea) return;
+      const counterId = textarea.dataset.counter;
+      const counterEl = counterId ? document.getElementById(counterId) : null;
+      if (!counterEl) return;
+
+      const len = textarea.value.length;
+      counterEl.textContent = `${len} / ${MAX_CHARS}文字`;
+      counterEl.classList.remove('near-limit', 'over-limit');
+      if (len > MAX_CHARS) {
+        counterEl.classList.add('over-limit');
+      } else if (len >= 450) {
+        counterEl.classList.add('near-limit');
+      }
+    }
+
+    function bindPassiveCounter(textarea) {
+      if (!textarea) return;
+      textarea.addEventListener('input', () => updateCounterDisplay(textarea));
+      textarea.addEventListener('compositionend', () => updateCounterDisplay(textarea));
+    }
+
+    function refreshAllCounters() {
+      enforceTextareaLimits();
+      document.querySelectorAll('textarea[data-counter]').forEach(updateCounterDisplay);
+    }
+
+    /* ------------------------------------------------------------------------
+       LOCAL STORAGE & PROFILE MANAGEMENT
+       ------------------------------------------------------------------------ */
+    function normalizeActivityType(type) {
+      if (type === '試合' || type === '自主練') return type;
+      return '練習';
+    }
+
+    function loadData() {
+      try {
+        const rawLogs = localStorage.getItem(STORAGE_KEYS.LOGS) ||
+                        localStorage.getItem('soccer_note_logs_v10') ||
+                        localStorage.getItem('soccer_note_logs_v8') ||
+                        localStorage.getItem('soccer_note_logs_v7') ||
+                        localStorage.getItem('soccer_note_logs_v6');
+        if (rawLogs) {
+          const parsed = JSON.parse(rawLogs);
+          if (Array.isArray(parsed)) {
+            state.logs = parsed.map((item) => Object.assign({}, item, {
+              activityType: normalizeActivityType(item.activityType)
+            }));
+          }
+        }
+      } catch (e) {
+        console.warn(e);
+      }
+
+      try {
+        const rawProf = localStorage.getItem(STORAGE_KEYS.PROFILE) ||
+                        localStorage.getItem('soccer_note_profile_v10') ||
+                        localStorage.getItem('soccer_note_profile_v8') ||
+                        localStorage.getItem('soccer_note_profile_v7') ||
+                        localStorage.getItem('soccer_note_profile_v6');
+        if (rawProf) {
+          const parsedP = JSON.parse(rawProf);
+          if (parsedP.liftingBest !== undefined && parsedP.liftingCount === undefined) {
+            parsedP.liftingCount = parsedP.liftingBest;
+          }
+          if (parsedP.liftingPrevBest !== undefined && parsedP.liftingPrevCount === undefined) {
+            parsedP.liftingPrevCount = parsedP.liftingPrevBest;
+          }
+          state.profile = Object.assign({}, state.profile, parsedP);
+          if (!Array.isArray(state.profile.liftingHistory)) {
+            state.profile.liftingHistory = [];
+          }
+        }
+      } catch (e) {
+        console.warn(e);
+      }
+
+      const curYm = getCurrentMonthISO();
+      state.pdfSingleMonth = curYm;
+      state.pdfSelectedMonths = [curYm];
+    }
+
+    function persistLogs() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.LOGS, JSON.stringify(state.logs));
+      } catch (e) {
+        console.warn(e);
+      }
+    }
+
+    function persistProfile() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.PROFILE, JSON.stringify(state.profile));
+      } catch (e) {
+        console.warn(e);
+      }
+    }
+
+    function applyLiftingUpdate(newCount, achievedDate) {
+      const val = Math.max(0, Math.floor(Number(newCount) || 0));
+      const oldVal = Number(state.profile.liftingCount) || 0;
+      const dateStr = achievedDate || getTodayISO();
+      const ymStr = dateStr.slice(0, 7);
+
+      if (val > 0) {
+        const prev = oldVal > 0 && val !== oldVal ? oldVal : state.profile.liftingPrevCount;
+        state.profile.liftingPrevCount = prev !== undefined ? prev : null;
+        state.profile.liftingCount = val;
+        state.profile.liftingUpdatedDate = dateStr;
+        state.profile.liftingUpdatedMonth = ymStr;
+
+        if (!Array.isArray(state.profile.liftingHistory)) {
+          state.profile.liftingHistory = [];
+        }
+        state.profile.liftingHistory.push({
+          count: val,
+          prevCount: oldVal > 0 && val > oldVal ? oldVal : null,
+          date: dateStr,
+          month: ymStr
+        });
+      } else {
+        state.profile.liftingCount = 0;
+        state.profile.liftingPrevCount = null;
+        state.profile.liftingUpdatedDate = '';
+        state.profile.liftingUpdatedMonth = '';
+      }
+    }
+
+    function syncHeaderAndSettings() {
+      const totalEl = document.getElementById('header-total-count');
+      if (totalEl) totalEl.textContent = `${state.logs.length}件`;
+
+      const playerEl = document.getElementById('header-player-name');
+      if (playerEl) {
+        const name = (state.profile.playerName || '').trim();
+        playerEl.textContent = name || '選手名未設定';
+      }
+
+      const teamEl = document.getElementById('header-team-name');
+      if (teamEl) {
+        const team = (state.profile.teamName || '').trim();
+        if (team) {
+          teamEl.textContent = team;
+          teamEl.style.display = 'inline-block';
         } else {
-          renderAll();
+          teamEl.textContent = '';
+          teamEl.style.display = 'none';
+        }
+      }
+
+      const liftEl = document.getElementById('header-lifting-value');
+      if (liftEl) {
+        const rec = Number(state.profile.liftingCount) || 0;
+        liftEl.textContent = rec > 0 ? `${rec}回` : '未記録';
+      }
+
+      const sName = document.getElementById('setting-player-name');
+      const sTeam = document.getElementById('setting-team-name');
+      if (sName) sName.value = state.profile.playerName || '';
+      if (sTeam) sTeam.value = state.profile.teamName || '';
+    }
+
+    /* ------------------------------------------------------------------------
+       TAB NAVIGATION
+       ------------------------------------------------------------------------ */
+    window.switchTab = function (tabId) {
+      state.activeTab = tabId;
+
+      document.querySelectorAll('.tab-panel').forEach((el) => {
+        const isTarget = el.id === tabId;
+        el.classList.toggle('active', isTarget);
+        el.style.display = isTarget ? 'block' : 'none';
+      });
+
+      document.querySelectorAll('.tabbar-item').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+
+      if (tabId === 'tab-input') {
+        enforceTextareaLimits();
+      } else if (tabId === 'tab-list') {
+        renderRecordList();
+      } else if (tabId === 'tab-pdf') {
+        populateMonthControls();
+        renderPdfTab();
+      } else if (tabId === 'tab-settings') {
+        syncHeaderAndSettings();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'auto' });
+    };
+
+    /* ------------------------------------------------------------------------
+       LIFTING RECORD QUICK-UPDATE MODAL
+       ------------------------------------------------------------------------ */
+    window.openLiftingModal = function () {
+      const modal = document.getElementById('lifting-modal');
+      const input = document.getElementById('modal-lifting-input');
+      const dateInp = document.getElementById('modal-lifting-date');
+      if (!modal || !input) return;
+      const current = Number(state.profile.liftingCount) || 0;
+      input.value = current > 0 ? String(current) : '';
+      if (dateInp) dateInp.value = getTodayISO();
+      modal.classList.add('open');
+      setTimeout(() => input.focus(), 60);
+    };
+
+    window.closeLiftingModal = function () {
+      const modal = document.getElementById('lifting-modal');
+      if (modal) modal.classList.remove('open');
+    };
+
+    window.saveLiftingRecord = function () {
+      const input = document.getElementById('modal-lifting-input');
+      const dateInp = document.getElementById('modal-lifting-date');
+      if (!input) return;
+      const raw = input.value.trim();
+      if (raw === '' || isNaN(Number(raw)) || Number(raw) < 0) {
+        showToast('正しい回数を入力してください');
+        return;
+      }
+      const dateStr = (dateInp && dateInp.value) ? dateInp.value : getTodayISO();
+      applyLiftingUpdate(Number(raw), dateStr);
+      persistProfile();
+      syncHeaderAndSettings();
+      closeLiftingModal();
+      if (state.activeTab === 'tab-pdf') {
+        populateMonthControls();
+        renderPdfTab();
+      }
+      showToast(`リフティング最高記録を ${state.profile.liftingCount}回 に更新しました！`);
+    };
+
+    /* ------------------------------------------------------------------------
+       TAB 1: DAILY RECORD ENTRY
+       ------------------------------------------------------------------------ */
+    window.selectActivityType = function (val) {
+      state.activityType = normalizeActivityType(val);
+      document.querySelectorAll('#activity-type-group .activity-option').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.value === state.activityType);
+      });
+    };
+
+    window.selectCondition = function (val) {
+      state.condition = val;
+      document.querySelectorAll('#condition-group .cond-card-btn').forEach((btn) => {
+        btn.classList.toggle('cond-active', btn.dataset.value === val);
+      });
+    };
+
+    function resetNoteForm() {
+      document.getElementById('inp-date').value = getTodayISO();
+      selectActivityType('練習');
+      selectCondition('絶好調');
+      document.getElementById('inp-focus').value = '';
+      document.getElementById('inp-success').value = '';
+      document.getElementById('inp-fail').value = '';
+      document.getElementById('inp-next').value = '';
+      document.getElementById('inp-memo').value = '';
+      document.getElementById('inp-parent').value = '';
+      refreshAllCounters();
+    }
+
+    function validateLength500(fields) {
+      for (let i = 0; i < fields.length; i++) {
+        const f = fields[i];
+        if (f.el.value.length > MAX_CHARS) {
+          showToast(`「${f.label}」は${MAX_CHARS}文字以内で入力してください（現在${f.el.value.length}文字）`);
+          f.el.focus();
+          return false;
+        }
+      }
+      return true;
+    }
+
+    window.saveLog = function (e) {
+      e.preventDefault();
+
+      const focusEl = document.getElementById('inp-focus');
+      const successEl = document.getElementById('inp-success');
+      const failEl = document.getElementById('inp-fail');
+      const nextEl = document.getElementById('inp-next');
+      const memoEl = document.getElementById('inp-memo');
+      const parentEl = document.getElementById('inp-parent');
+
+      const lengthCheckOk = validateLength500([
+        { el: focusEl, label: '01. 意識したこと' },
+        { el: successEl, label: '02. 成功したこと' },
+        { el: failEl, label: '03. 失敗したこと' },
+        { el: nextEl, label: '04. 次どうするか' },
+        { el: memoEl, label: '05. メモ・試合結果' },
+        { el: parentEl, label: '保護者からのコメント' }
+      ]);
+      if (!lengthCheckOk) return;
+
+      const dateVal = document.getElementById('inp-date').value || getTodayISO();
+      const focusVal = focusEl.value.trim();
+      const successVal = successEl.value.trim();
+      const failureVal = failEl.value.trim();
+      const nextVal = nextEl.value.trim();
+      const memoVal = memoEl.value.trim();
+      const parentVal = parentEl.value.trim();
+
+      if (!focusVal) {
+        showToast('「01. 意識したこと」を入力してください');
+        focusEl.focus();
+        return;
+      }
+      if (!successVal) {
+        showToast('「02. 成功したこと」を入力してください');
+        successEl.focus();
+        return;
+      }
+      if (!failureVal) {
+        showToast('「03. 失敗したこと」を入力してください');
+        failEl.focus();
+        return;
+      }
+      if (!nextVal) {
+        showToast('「04. 次どうするか」を入力してください');
+        nextEl.focus();
+        return;
+      }
+
+      const entry = {
+        id: 'note_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        date: dateVal,
+        activityType: normalizeActivityType(state.activityType),
+        condition: state.condition,
+        focus: focusVal,
+        success: successVal,
+        failure: failureVal,
+        next: nextVal,
+        memo: memoVal,
+        parentComment: parentVal,
+        createdAt: Date.now()
+      };
+
+      state.logs.unshift(entry);
+      persistLogs();
+      syncHeaderAndSettings();
+      const ym = dateVal.slice(0, 7);
+      state.expandedMonths[ym] = true;
+      if (!state.pdfSelectedMonths.includes(ym)) {
+        state.pdfSelectedMonths.push(ym);
+      }
+      resetNoteForm();
+      setListFilter('すべて');
+      showToast('サッカーノートを保存しました！');
+      switchTab('tab-list');
+    };
+
+    /* ------------------------------------------------------------------------
+       TAB 2: RECORD HISTORY & EDIT / DELETE MODALS
+       ------------------------------------------------------------------------ */
+    window.setListFilter = function (filterVal) {
+      state.listFilter = filterVal;
+      document.querySelectorAll('#list-filter-bar .filter-tab-btn').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.filter === filterVal);
+      });
+      renderRecordList();
+    };
+
+    window.toggleMonthAccordion = function (ym) {
+      state.expandedMonths[ym] = !state.expandedMonths[ym];
+      renderRecordList();
+    };
+
+    window.toggleAllAccordions = function () {
+      const keys = Object.keys(state.expandedMonths);
+      if (keys.length === 0) return;
+      const shouldOpen = keys.some((k) => !state.expandedMonths[k]);
+      keys.forEach((k) => {
+        state.expandedMonths[k] = shouldOpen;
+      });
+      renderRecordList();
+    };
+
+    window.selectEditActivity = function (val) {
+      state.editActivityType = normalizeActivityType(val);
+      document.querySelectorAll('#edit-activity-group .activity-option').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.value === state.editActivityType);
+      });
+    };
+
+    window.selectEditCondition = function (val) {
+      state.editCondition = val;
+      document.querySelectorAll('#edit-condition-group .cond-card-btn').forEach((btn) => {
+        btn.classList.toggle('cond-active', btn.dataset.value === val);
+      });
+    };
+
+    window.openEditModal = function (id) {
+      const item = state.logs.find((x) => x.id === id);
+      if (!item) return;
+
+      state.editingId = item.id;
+      document.getElementById('edit-date').value = item.date || getTodayISO();
+      selectEditActivity(normalizeActivityType(item.activityType));
+      selectEditCondition(item.condition || '絶好調');
+      document.getElementById('edit-focus').value = item.focus || '';
+      document.getElementById('edit-success').value = item.success || '';
+      document.getElementById('edit-fail').value = item.failure || '';
+      document.getElementById('edit-next').value = item.next || '';
+      document.getElementById('edit-memo').value = item.memo || '';
+      document.getElementById('edit-parent').value = item.parentComment || '';
+      refreshAllCounters();
+
+      document.getElementById('edit-modal').classList.add('open');
+    };
+
+    window.closeEditModal = function () {
+      state.editingId = null;
+      document.getElementById('edit-modal').classList.remove('open');
+    };
+
+    window.saveEditedLog = function () {
+      if (!state.editingId) return;
+      const idx = state.logs.findIndex((x) => x.id === state.editingId);
+      if (idx === -1) return;
+
+      const focusEl = document.getElementById('edit-focus');
+      const successEl = document.getElementById('edit-success');
+      const failEl = document.getElementById('edit-fail');
+      const nextEl = document.getElementById('edit-next');
+      const memoEl = document.getElementById('edit-memo');
+      const parentEl = document.getElementById('edit-parent');
+
+      const lengthCheckOk = validateLength500([
+        { el: focusEl, label: '01. 意識したこと' },
+        { el: successEl, label: '02. 成功したこと' },
+        { el: failEl, label: '03. 失敗したこと' },
+        { el: nextEl, label: '04. 次どうするか' },
+        { el: memoEl, label: '05. メモ・試合結果' },
+        { el: parentEl, label: '保護者からのコメント' }
+      ]);
+      if (!lengthCheckOk) return;
+
+      const dateVal = document.getElementById('edit-date').value || getTodayISO();
+      const focusVal = focusEl.value.trim();
+      const successVal = successEl.value.trim();
+      const failureVal = failEl.value.trim();
+      const nextVal = nextEl.value.trim();
+      const memoVal = memoEl.value.trim();
+      const parentVal = parentEl.value.trim();
+
+      if (!focusVal || !successVal || !failureVal || !nextVal) {
+        showToast('必須項目（01〜04）を入力してください');
+        return;
+      }
+
+      state.logs[idx] = Object.assign({}, state.logs[idx], {
+        date: dateVal,
+        activityType: normalizeActivityType(state.editActivityType),
+        condition: state.editCondition,
+        focus: focusVal,
+        success: successVal,
+        failure: failureVal,
+        next: nextVal,
+        memo: memoVal,
+        parentComment: parentVal,
+        updatedAt: Date.now()
+      });
+
+      persistLogs();
+      state.expandedMonths[dateVal.slice(0, 7)] = true;
+      closeEditModal();
+      setListFilter('すべて');
+      showToast('記録を更新しました');
+    };
+
+    window.deleteLog = function (id) {
+      state.pendingDeleteId = id;
+      const modal = document.getElementById('delete-modal');
+      if (modal) modal.classList.add('open');
+    };
+
+    window.closeDeleteModal = function () {
+      state.pendingDeleteId = null;
+      const modal = document.getElementById('delete-modal');
+      if (modal) modal.classList.remove('open');
+    };
+
+    window.confirmDeleteLog = function () {
+      if (!state.pendingDeleteId) return;
+      state.logs = state.logs.filter((x) => x.id !== state.pendingDeleteId);
+      persistLogs();
+      syncHeaderAndSettings();
+      closeDeleteModal();
+      renderRecordList();
+      showToast('記録を削除しました');
+    };
+
+    window.openClearModal = function () {
+      const modal = document.getElementById('clear-modal');
+      if (modal) modal.classList.add('open');
+    };
+
+    window.closeClearModal = function () {
+      const modal = document.getElementById('clear-modal');
+      if (modal) modal.classList.remove('open');
+    };
+
+    window.confirmClearAll = function () {
+      state.logs = [];
+      state.expandedMonths = {};
+      persistLogs();
+      syncHeaderAndSettings();
+      closeClearModal();
+      renderRecordList();
+      populateMonthControls();
+      renderPdfTab();
+      showToast('すべての記録を削除しました');
+    };
+
+    window.handleBackdropClick = function (e, modalId) {
+      if (e.target && e.target.id === modalId) {
+        const el = document.getElementById(modalId);
+        if (el) el.classList.remove('open');
+      }
+    };
+
+    function typeClass(t) {
+      if (t === '試合') return 'match';
+      if (t === '自主練') return 'self';
+      return 'practice';
+    }
+
+    function cardTypeClass(t) {
+      if (t === '試合') return 'card-match';
+      if (t === '自主練') return 'card-self';
+      return 'card-practice';
+    }
+
+    function sheetTypeClass(t) {
+      if (t === '試合') return 'st-match';
+      if (t === '自主練') return 'st-self';
+      return 'st-practice';
+    }
+
+    function condClass(c) {
+      if (c === '絶好調') return 'c-best';
+      if (c === '好調') return 'c-good';
+      if (c === '微妙') return 'c-meh';
+      if (c === '不調') return 'c-bad';
+      return 'c-best';
+    }
+
+    function sheetCondClass(c) {
+      if (c === '絶好調') return 'sc-best';
+      if (c === '好調') return 'sc-good';
+      if (c === '微妙') return 'sc-meh';
+      if (c === '不調') return 'sc-bad';
+      return 'sc-best';
+    }
+
+    function renderRecordList() {
+      const mount = document.getElementById('records-list-mount');
+      if (!mount) return;
+
+      const filtered = state.logs.filter((log) => {
+        if (state.listFilter === 'すべて') return true;
+        return normalizeActivityType(log.activityType) === state.listFilter;
+      });
+
+      if (filtered.length === 0) {
+        const emptyHint = state.logs.length > 0 && state.listFilter !== 'すべて'
+          ? `「${esc(state.listFilter)}」の記録がありません。「すべて」を押すと全${state.logs.length}件が表示されます。`
+          : '「記録入力」タブから今日の振り返りを書いてみよう！';
+        mount.innerHTML = `
+          <div class="empty-box">
+            <div style="font-weight:800; color:#334155; margin-bottom:4px;">表示する記録がありません</div>
+            <div style="font-size:12px;">${emptyHint}</div>
+          </div>
+        `;
+        return;
+      }
+
+      const sorted = [...filtered].sort((a, b) => {
+        if (a.date !== b.date) return b.date.localeCompare(a.date);
+        return (b.createdAt || 0) - (a.createdAt || 0);
+      });
+
+      const grouped = {};
+      const monthKeys = [];
+      sorted.forEach((log) => {
+        const ym = (log.date || getTodayISO()).slice(0, 7);
+        if (!grouped[ym]) {
+          grouped[ym] = [];
+          monthKeys.push(ym);
+        }
+        grouped[ym].push(log);
+      });
+
+      monthKeys.forEach((ym, i) => {
+        if (state.expandedMonths[ym] === undefined) {
+          state.expandedMonths[ym] = i === 0;
         }
       });
-    });
-  </script>
+
+      mount.innerHTML = monthKeys.map((ym) => {
+        const list = grouped[ym];
+        const isOpen = !!state.expandedMonths[ym];
+        const pCnt = list.filter((x) => normalizeActivityType(x.activityType) === '練習').length;
+        const mCnt = list.filter((x) => normalizeActivityType(x.activityType) === '試合').length;
+        const sCnt = list.filter((x) => normalizeActivityType(x.activityType) === '自主練').length;
+
+        const cards = list.map((log) => {
+          const act = normalizeActivityType(log.activityType);
+          const memoStr = log.memo ? esc(log.memo) : '<span class="unfilled-text">未記入</span>';
+          const parentStr = log.parentComment ? esc(log.parentComment) : '<span class="unfilled-text">未記入</span>';
+
+          return `
+            <article class="entry-card ${cardTypeClass(act)}">
+              <div class="entry-top-row">
+                <span class="entry-date">${esc(formatDateJP(log.date))}</span>
+                <div class="entry-btn-group">
+                  <button type="button" class="entry-mini-btn" onclick="openEditModal('${esc(log.id)}')"><span>編集</span></button>
+                  <button type="button" class="entry-mini-btn danger" onclick="deleteLog('${esc(log.id)}')"><span>削除</span></button>
+                </div>
+              </div>
+              <div class="entry-meta-row">
+                <span class="type-pill ${typeClass(act)}">${esc(act)}</span>
+                <span class="cond-pill ${condClass(log.condition)}">${getConditionSvg(log.condition)}<span>${esc(log.condition)}</span></span>
+              </div>
+              <div class="entry-item c-01">
+                <div class="entry-item-label">01. 意識したこと</div>
+                <div class="entry-item-body">${esc(log.focus)}</div>
+              </div>
+              <div class="entry-item c-02">
+                <div class="entry-item-label">02. 成功したこと</div>
+                <div class="entry-item-body">${esc(log.success)}</div>
+              </div>
+              <div class="entry-item c-03">
+                <div class="entry-item-label">03. 失敗したこと</div>
+                <div class="entry-item-body">${esc(log.failure)}</div>
+              </div>
+              <div class="entry-item c-04">
+                <div class="entry-item-label">04. 次どうするか</div>
+                <div class="entry-item-body">${esc(log.next)}</div>
+              </div>
+              <div class="entry-item c-05">
+                <div class="entry-item-label">05. メモ・試合結果</div>
+                <div class="entry-item-body">${memoStr}</div>
+              </div>
+              <div class="entry-item c-parent">
+                <div class="entry-item-label">保護者からのコメント</div>
+                <div class="entry-item-body">${parentStr}</div>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        return `
+          <div class="month-accordion ${isOpen ? 'open' : ''}">
+            <button type="button" class="month-acc-trigger" onclick="toggleMonthAccordion('${esc(ym)}')">
+              <div class="month-acc-top">
+                <div class="month-acc-left">
+                  <span class="month-acc-name">${esc(formatMonthJP(ym))}</span>
+                  <span class="month-acc-count">${list.length}件</span>
+                </div>
+                <span class="month-acc-arrow">▼</span>
+              </div>
+              <div class="month-acc-pills">
+                <span class="stat-chip sc-practice">練習 ${pCnt}</span>
+                <span class="stat-chip sc-match">試合 ${mCnt}</span>
+                <span class="stat-chip sc-self">自主練 ${sCnt}</span>
+              </div>
+            </button>
+            <div class="month-acc-content">
+              ${cards}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ------------------------------------------------------------------------
+       TAB 3: DIRECT MULTI-PAGE A4 PDF EXPORT VIA html2pdf.js
+       ------------------------------------------------------------------------ */
+    function getAvailableMonths() {
+      const set = new Set();
+      const curYm = getCurrentMonthISO();
+      set.add(curYm);
+      for (let i = 1; i <= 11; i++) {
+        set.add(shiftMonthISO(curYm, -i));
+      }
+      state.logs.forEach((log) => {
+        if (log.date && log.date.length >= 7) {
+          set.add(log.date.slice(0, 7));
+        }
+      });
+      if (state.profile.liftingUpdatedMonth) {
+        set.add(state.profile.liftingUpdatedMonth);
+      }
+      return Array.from(set).sort((a, b) => b.localeCompare(a));
+    }
+
+    function populateMonthControls() {
+      const months = getAvailableMonths();
+
+      const singleSel = document.getElementById('pdf-single-select');
+      if (singleSel) {
+        singleSel.innerHTML = months
+          .map((ym) => `<option value="${esc(ym)}">${esc(formatMonthJP(ym))}</option>`)
+          .join('');
+        if (!months.includes(state.pdfSingleMonth)) state.pdfSingleMonth = months[0];
+        singleSel.value = state.pdfSingleMonth;
+      }
+
+      const cbContainer = document.getElementById('pdf-multi-checkboxes');
+      if (cbContainer) {
+        state.pdfSelectedMonths = state.pdfSelectedMonths.filter((m) => months.includes(m));
+        if (state.pdfSelectedMonths.length === 0) {
+          state.pdfSelectedMonths = [months[0]];
+        }
+
+        cbContainer.innerHTML = months.map((ym) => {
+          const isChecked = state.pdfSelectedMonths.includes(ym);
+          const count = state.logs.filter((l) => (l.date || '').startsWith(ym)).length;
+          return `
+            <label class="month-cb-label ${isChecked ? 'checked' : ''}">
+              <input type="checkbox" value="${esc(ym)}" ${isChecked ? 'checked' : ''} onchange="toggleMultiMonthCheckbox('${esc(ym)}', this.checked)">
+              <span>${esc(formatMonthJP(ym))} (${count})</span>
+            </label>
+          `;
+        }).join('');
+      }
+    }
+
+    function getTargetMonthsSorted() {
+      if (state.pdfMode === 'multi') {
+        const list = [...state.pdfSelectedMonths].sort((a, b) => a.localeCompare(b));
+        return list;
+      }
+      const m = state.pdfSingleMonth || getCurrentMonthISO();
+      return [m];
+    }
+
+    window.setPdfMode = function (mode) {
+      state.pdfMode = mode;
+      document.getElementById('period-btn-single').classList.toggle('active', mode === 'single');
+      document.getElementById('period-btn-multi').classList.toggle('active', mode === 'multi');
+
+      const singleBox = document.getElementById('single-month-box');
+      const multiBox = document.getElementById('multi-month-box');
+
+      if (mode === 'multi') {
+        singleBox.style.display = 'none';
+        multiBox.style.display = 'block';
+      } else {
+        singleBox.style.display = 'block';
+        multiBox.style.display = 'none';
+      }
+
+      populateMonthControls();
+      renderPdfTab();
+    };
+
+    window.handleSingleMonthChange = function (val) {
+      state.pdfSingleMonth = val || getCurrentMonthISO();
+      renderPdfTab();
+    };
+
+    window.toggleMultiMonthCheckbox = function (ym, checked) {
+      if (checked) {
+        if (!state.pdfSelectedMonths.includes(ym)) {
+          state.pdfSelectedMonths.push(ym);
+        }
+      } else {
+        state.pdfSelectedMonths = state.pdfSelectedMonths.filter((m) => m !== ym);
+      }
+      populateMonthControls();
+      renderPdfTab();
+    };
+
+    window.selectAllPdfMonths = function () {
+      state.pdfSelectedMonths = getAvailableMonths();
+      populateMonthControls();
+      renderPdfTab();
+    };
+
+    window.clearAllPdfMonths = function () {
+      state.pdfSelectedMonths = [];
+      populateMonthControls();
+      renderPdfTab();
+    };
+
+    function formatTargetPeriodLabel(targetMonths) {
+      if (targetMonths.length === 0) return '未選択';
+      if (targetMonths.length === 1) return formatMonthJP(targetMonths[0]);
+      if (targetMonths.length === 2) {
+        return `${formatMonthJP(targetMonths[0])}・${formatMonthJP(targetMonths[1])}`;
+      }
+      return `${formatMonthJP(targetMonths[0])}〜${formatMonthJP(targetMonths[targetMonths.length - 1])}（${targetMonths.length}ヶ月分）`;
+    }
+
+    function buildPdfBaseTitle() {
+      const targetMonths = getTargetMonthsSorted();
+      const periodLabel = targetMonths.length === 0
+        ? formatMonthJP(getCurrentMonthISO())
+        : targetMonths.length === 1
+          ? formatMonthJP(targetMonths[0])
+          : `${formatMonthJP(targetMonths[0])}_${formatMonthJP(targetMonths[targetMonths.length - 1])}`;
+      const rawName = (state.profile.playerName || '').trim() || '選手名未設定';
+      const safeName = rawName.replace(/[\\/:*?"<>|\s]+/g, '') || '選手名未設定';
+      return `${safeName}_${periodLabel}`;
+    }
+
+    function renderLogCardForPdf(log) {
+      const act = normalizeActivityType(log.activityType);
+      const memo = log.memo ? esc(log.memo) : '<span class="unfilled-text">未記入</span>';
+      const parent = log.parentComment ? esc(log.parentComment) : '<span class="unfilled-text">未記入</span>';
+      return `
+        <div class="sheet-log-box">
+          <div class="sheet-log-head">
+            <span>${esc(formatDateJP(log.date))}</span>
+            <div class="sheet-log-head-right">
+              <span class="sheet-type-tag ${sheetTypeClass(act)}">${esc(act)}</span>
+              <span class="sheet-cond-box ${sheetCondClass(log.condition)}">${getConditionSvg(log.condition)}<span>${esc(log.condition)}</span></span>
+            </div>
+          </div>
+          <div class="sheet-log-row"><span class="sheet-log-key">01. 意識したこと：</span>${esc(log.focus)}</div>
+          <div class="sheet-log-row"><span class="sheet-log-key">02. 成功したこと：</span>${esc(log.success)}</div>
+          <div class="sheet-log-row"><span class="sheet-log-key">03. 失敗したこと：</span>${esc(log.failure)}</div>
+          <div class="sheet-log-row"><span class="sheet-log-key">04. 次どうするか：</span>${esc(log.next)}</div>
+          <div class="sheet-log-row"><span class="sheet-log-key">05. メモ・試合結果：</span>${memo}</div>
+          <div class="sheet-log-row"><span class="sheet-log-key">保護者コメント：</span>${parent}</div>
+        </div>
+      `;
+    }
+
+    function renderPdfTab() {
+      const targetMonths = getTargetMonthsSorted();
+      const periodJP = formatTargetPeriodLabel(targetMonths);
+
+      const filteredLogs = state.logs
+        .filter((log) => {
+          const ym = (log.date || '').slice(0, 7);
+          return targetMonths.includes(ym);
+        })
+        .sort((a, b) => a.date.localeCompare(b.date));
+
+      const statusEl = document.getElementById('pdf-target-status');
+      if (statusEl) statusEl.textContent = `${periodJP}（${filteredLogs.length}件）`;
+
+      const hintEl = document.getElementById('pdf-filename-hint');
+      if (hintEl) hintEl.textContent = `${buildPdfBaseTitle()}.pdf`;
+    }
+
+    function buildPdfSheetHtml() {
+      const targetMonths = getTargetMonthsSorted();
+      const periodJP = formatTargetPeriodLabel(targetMonths);
+      const isMulti = targetMonths.length > 1;
+
+      const filteredLogs = state.logs
+        .filter((log) => {
+          const ym = (log.date || '').slice(0, 7);
+          return targetMonths.includes(ym);
+        })
+        .sort((a, b) => a.date.localeCompare(b.date));
+
+      const pName = (state.profile.playerName || '').trim() || '選手名未設定';
+      const tName = (state.profile.teamName || '').trim();
+      const liftRec = Number(state.profile.liftingCount) || 0;
+      const liftPrev = state.profile.liftingPrevCount;
+      const liftDate = state.profile.liftingUpdatedDate || '';
+      const liftMonth = state.profile.liftingUpdatedMonth || '';
+
+      const pCnt = filteredLogs.filter((x) => normalizeActivityType(x.activityType) === '練習').length;
+      const mCnt = filteredLogs.filter((x) => normalizeActivityType(x.activityType) === '試合').length;
+      const sCnt = filteredLogs.filter((x) => normalizeActivityType(x.activityType) === '自主練').length;
+
+      let liftingBadgeHtml = '';
+      if (liftRec > 0 && liftMonth && targetMonths.includes(liftMonth)) {
+        const md = formatMD(liftDate);
+        if (liftPrev !== null && liftPrev !== undefined && liftRec > Number(liftPrev)) {
+          const diff = liftRec - Number(liftPrev);
+          liftingBadgeHtml = `
+            <div class="sheet-lifting-badge">
+              ★ NEW RECORD! 最高記録 ${liftRec}回達成（${esc(md)}更新・前回比 +${diff}回 UP!）
+            </div>
+          `;
+        } else {
+          liftingBadgeHtml = `
+            <div class="sheet-lifting-badge">
+              ★ NEW RECORD! 最高記録 ${liftRec}回達成（${esc(md)}更新）
+            </div>
+          `;
+        }
+      }
+
+      let entriesHtml = '';
+      if (filteredLogs.length === 0) {
+        entriesHtml = `<div style="text-align:center; padding:24px 10px; color:#64748B; font-size:13px;">${esc(periodJP)}の記録はまだありません。</div>`;
+      } else if (!isMulti) {
+        entriesHtml = filteredLogs.map(renderLogCardForPdf).join('');
+      } else {
+        const byMonth = {};
+        const mKeys = [];
+        filteredLogs.forEach((log) => {
+          const ym = log.date.slice(0, 7);
+          if (!byMonth[ym]) {
+            byMonth[ym] = [];
+            mKeys.push(ym);
+          }
+          byMonth[ym].push(log);
+        });
+        entriesHtml = mKeys.map((ym) => {
+          const mList = byMonth[ym];
+          return `
+            <div class="sheet-month-divider">
+              <span>${esc(formatMonthJP(ym))}</span>
+              <span>${mList.length}件</span>
+            </div>
+            ${mList.map(renderLogCardForPdf).join('')}
+          `;
+        }).join('');
+      }
+
+      const teamMetaHtml = tName ? `<span>所属チーム: ${esc(tName)}</span>` : '';
+
+      return `
+        <div class="sheet-banner">
+          <div class="sheet-banner-top">
+            <span class="sheet-title">SOCCER NOTE — COACH REPORT</span>
+            <span class="sheet-month">${esc(periodJP)}</span>
+          </div>
+          <div class="sheet-meta">
+            <span>選手名: ${esc(pName)}</span>
+            ${teamMetaHtml}
+          </div>
+        </div>
+
+        <div class="sheet-summary-box">
+          <div class="sheet-summary-line">
+            <span>対象期間: ${esc(periodJP)}</span>
+            <span>合計 ${filteredLogs.length}回（練習 ${pCnt} / 試合 ${mCnt} / 自主練 ${sCnt}）</span>
+          </div>
+          <div class="sheet-lifting-line">
+            リフティング最高記録：${liftRec > 0 ? `${liftRec}回` : '未記録'}
+          </div>
+          ${liftingBadgeHtml}
+        </div>
+
+        <div>
+          ${entriesHtml}
+        </div>
+      `;
+    }
+
+    window.downloadDirectPdf = function () {
+      const targetMonths = getTargetMonthsSorted();
+      if (targetMonths.length === 0) {
+        showToast('提出する月を1つ以上選択してください');
+        return;
+      }
+
+      const btn = document.getElementById('btn-direct-pdf');
+      const btnLabel = document.getElementById('btn-direct-pdf-label');
+
+      if (typeof window.html2pdf === 'undefined') {
+        showToast('PDFライブラリの読み込み中です。少し待ってから再度お試しください');
+        return;
+      }
+
+      const filename = `${buildPdfBaseTitle()}.pdf`;
+      const prevScrollX = window.scrollX || window.pageXOffset || 0;
+      const prevScrollY = window.scrollY || window.pageYOffset || 0;
+
+      if (btn) btn.disabled = true;
+      if (btnLabel) btnLabel.textContent = 'PDFを作成中...';
+      showToast('A4サイズのPDFを作成しています...');
+
+      window.scrollTo(0, 0);
+
+      const tempHost = document.createElement('div');
+      tempHost.setAttribute('aria-hidden', 'true');
+      tempHost.style.position = 'absolute';
+      tempHost.style.left = '0';
+      tempHost.style.top = '0';
+      tempHost.style.width = '720px';
+      tempHost.style.backgroundColor = '#FFFFFF';
+      tempHost.style.zIndex = '-1';
+      tempHost.style.pointerEvents = 'none';
+
+      const reportContainer = document.createElement('div');
+      reportContainer.className = 'pdf-report-root';
+      reportContainer.style.width = '720px';
+      reportContainer.style.maxWidth = '720px';
+      reportContainer.innerHTML = buildPdfSheetHtml();
+
+      tempHost.appendChild(reportContainer);
+      document.body.appendChild(tempHost);
+
+      const cleanupTempHost = () => {
+        if (tempHost && tempHost.parentNode) {
+          tempHost.parentNode.removeChild(tempHost);
+        }
+        window.scrollTo(prevScrollX, prevScrollY);
+        if (btn) btn.disabled = false;
+        if (btnLabel) btnLabel.textContent = 'PDFで直接保存する';
+      };
+
+      try {
+        const A4_PAGE_CONTENT_PX = 1018;
+        const containerTop = reportContainer.getBoundingClientRect().top;
+        let currentPageBottom = containerTop + A4_PAGE_CONTENT_PX;
+
+        const blocks = reportContainer.querySelectorAll('.sheet-month-divider, .sheet-log-box');
+        blocks.forEach((block, index) => {
+          const rect = block.getBoundingClientRect();
+          const blockHeight = rect.height;
+
+          if (rect.bottom > currentPageBottom && blockHeight < A4_PAGE_CONTENT_PX) {
+            const spacer = document.createElement('div');
+            const remainingSpace = Math.max(0, currentPageBottom - rect.top);
+            spacer.style.height = `${remainingSpace + 8}px`;
+            spacer.style.width = '100%';
+            spacer.style.pageBreakBefore = 'always';
+            spacer.style.breakBefore = 'page';
+
+            const prevEl = block.previousElementSibling;
+            if (block.classList.contains('sheet-log-box') && prevEl && prevEl.classList.contains('sheet-month-divider')) {
+              const divRect = prevEl.getBoundingClientRect();
+              const divSpace = Math.max(0, currentPageBottom - divRect.top);
+              spacer.style.height = `${divSpace + 8}px`;
+              prevEl.parentNode.insertBefore(spacer, prevEl);
+              currentPageBottom = divRect.top + divSpace + 8 + A4_PAGE_CONTENT_PX;
+            } else if (index > 0) {
+              block.parentNode.insertBefore(spacer, block);
+              currentPageBottom = rect.top + remainingSpace + 8 + A4_PAGE_CONTENT_PX;
+            }
+          }
+        });
+
+        const options = {
+          margin: [10, 10, 10, 10],
+          filename: filename,
+          image: { type: 'jpeg', quality: 0.98 },
+          html2canvas: {
+            scale: 2,
+            useCORS: true,
+            backgroundColor: '#FFFFFF',
+            scrollX: 0,
+            scrollY: 0,
+            windowWidth: 740
+          },
+          jsPDF: {
+            unit: 'mm',
+            format: 'a4',
+            orientation: 'portrait'
+          },
+          pagebreak: {
+            mode: ['avoid-all', 'css', 'legacy'],
+            avoid: ['.sheet-log-box', '.sheet-month-divider', '.sheet-summary-box']
+          }
+        };
+
+        requestAnimationFrame(() => {
+          window.html2pdf()
+            .set(options)
+            .from(reportContainer)
+            .save()
+            .then(() => {
+              showToast(`「${filename}」を保存しました！`);
+            })
+            .catch((err) => {
+              console.warn(err);
+              showToast('PDFの作成に失敗しました。もう一度お試しください');
+            })
+            .finally(cleanupTempHost);
+        });
+      } catch (err) {
+        console.warn(err);
+        cleanupTempHost();
+        showToast('PDFの作成中にエラーが発生しました');
+      }
+    };
+
+    /* ------------------------------------------------------------------------
+       TAB 4: SETTINGS (PLAYER NAME & TEAM NAME)
+       ------------------------------------------------------------------------ */
+    window.saveSettings = function (e) {
+      e.preventDefault();
+
+      const rawName = document.getElementById('setting-player-name').value.trim();
+      const rawTeam = document.getElementById('setting-team-name').value.trim();
+      const pName = Array.from(rawName).slice(0, 10).join('');
+      const tName = Array.from(rawTeam).slice(0, 20).join('');
+
+      state.profile.playerName = pName;
+      state.profile.teamName = tName;
+
+      persistProfile();
+      syncHeaderAndSettings();
+      showToast('プロフィール設定を保存しました');
+    };
+
+    /* ------------------------------------------------------------------------
+       INITIALIZATION
+       ------------------------------------------------------------------------ */
+    function initApp() {
+      enforceTextareaLimits();
+      loadData();
+      document.getElementById('inp-date').value = getTodayISO();
+
+      document.querySelectorAll('textarea[data-counter]').forEach(bindPassiveCounter);
+      refreshAllCounters();
+
+      syncHeaderAndSettings();
+      populateMonthControls();
+      renderRecordList();
+      renderPdfTab();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  })();
+</script>
 </body>
 </html>
