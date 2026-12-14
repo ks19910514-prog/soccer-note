@@ -1032,6 +1032,11 @@
       box-shadow: 0 4px 14px rgba(245, 158, 11, 0.35);
     }
 
+    .primary-cta.blue-cta {
+      background: linear-gradient(135deg, #0284C7 0%, #0369A1 100%);
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+    }
+
     .primary-cta:active { transform: scale(0.99); }
     .primary-cta:disabled { opacity: 0.72; cursor: wait; }
 
@@ -1364,7 +1369,7 @@
     }
 
     /* ==========================================================================
-       7. TAB 3: PDF SUBMISSION
+       7. TAB 3: PDF SUBMISSION & DIRECT SHARE SHEET
        ========================================================================== */
     .pdf-vertical-stack {
       display: flex;
@@ -1493,6 +1498,30 @@
 
     .target-status-val {
       text-align: right;
+    }
+
+    /* Ready-to-Share Fallback Card (Appears if iOS Safari blocks auto-share after long render) */
+    .pdf-ready-panel {
+      display: none;
+      background-color: #F0F9FF;
+      border: 1.5px solid #7DD3FC;
+      border-radius: 13px;
+      padding: 12px;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pdf-ready-panel.show {
+      display: flex;
+    }
+
+    .pdf-ready-title {
+      font-size: 12.5px;
+      font-weight: 900;
+      color: #0369A1;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .guide-panel {
@@ -1940,7 +1969,7 @@
 
         <div id="title-pro-benefits" class="title-pro-benefits">
           <strong>★ PRO版特典（シリアルコード認証）</strong>
-          記録件数無制限 / コーチ提出用A4レポートPDF出力 / クラウド自動同期（機種変更引き継ぎ対応）
+          記録件数無制限 / コーチ提出用A4レポートPDF作成・共有 / クラウド自動同期（機種変更引き継ぎ対応）
         </div>
 
         <form id="title-auth-form" onsubmit="handleTitleAuthSubmit(event)" novalidate>
@@ -2223,14 +2252,14 @@
   </section>
 
   <!-- ========================================================================
-       TAB 3: PDF SUBMISSION (PRO FEATURE)
+       TAB 3: PDF SUBMISSION & DIRECT SHARE SHEET (PRO FEATURE)
        ======================================================================== -->
   <section id="tab-pdf" class="tab-panel">
     <div class="academy-card">
       <div class="section-header">
         <div class="section-header-left">
           <span class="step-chip">COACH REPORT</span>
-          <span class="section-title">コーチ提出用PDF作成</span>
+          <span class="section-title">コーチ提出用PDF作成・共有</span>
         </div>
         <span class="section-en">EXPORT</span>
       </div>
@@ -2267,18 +2296,36 @@
           <span id="pdf-target-status" class="target-status-val">2026年12月（0件）</span>
         </div>
 
-        <button type="button" id="btn-direct-pdf" class="primary-cta" onclick="downloadDirectPdf()">
+        <button type="button" id="btn-direct-pdf" class="primary-cta" onclick="shareOrDownloadPdf()">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="7 10 12 15 17 10"></polyline>
-            <line x1="12" y1="15" x2="12" y2="3"></line>
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+            <polyline points="16 6 12 2 8 6"></polyline>
+            <line x1="12" y1="2" x2="12" y2="15"></line>
           </svg>
-          <span id="btn-direct-pdf-label">PDFで直接保存する</span>
+          <span id="btn-direct-pdf-label">PDFを作成して共有する</span>
         </button>
 
+        <!-- Fallback panel if iOS Safari requires an immediate tap to open Share Sheet -->
+        <div id="pdf-ready-panel" class="pdf-ready-panel">
+          <div class="pdf-ready-title">
+            <span>✅ A4レポートPDFの準備が完了しました</span>
+          </div>
+          <button type="button" class="primary-cta blue-cta" onclick="triggerReadyPdfShare()">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;">
+              <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path>
+              <polyline points="16 6 12 2 8 6"></polyline>
+              <line x1="12" y1="2" x2="12" y2="15"></line>
+            </svg>
+            <span>共有メニューを開く（LINE・メール送信）</span>
+          </button>
+          <button type="button" class="secondary-cta" onclick="triggerReadyPdfDownload()">
+            <span>端末（ダウンロードフォルダ）に保存する</span>
+          </button>
+        </div>
+
         <div class="guide-panel">
-          保存ファイル名：<strong id="pdf-filename-hint">選手名未設定_2026年12月.pdf</strong><br>
-          上の「PDFで直接保存する」を押すとA4サイズのPDFファイルが直接作成されます（添付した写真や図は右側の余白にスッキリ配置されます）。
+          ファイル名：<strong id="pdf-filename-hint">選手名未設定_2026年12月.pdf</strong><br>
+          上のボタンを押すとA4サイズのPDFを作成し、そのまま共有メニュー（LINE・メール・ファイル保存など）が開きます。
         </div>
       </div>
     </div>
@@ -2691,7 +2738,10 @@
     pdfMode: 'single',
     pdfSingleMonth: '',
     pdfSelectedMonths: [],
-    pendingDeleteId: null
+    pendingDeleteId: null,
+    readyPdfFile: null,
+    readyPdfBlob: null,
+    readyPdfFilename: ''
   };
 
   /* ------------------------------------------------------------------------
@@ -3355,7 +3405,7 @@
     if (tabId === 'tab-pdf' && !state.pro.isPro) {
       openProGateModal(
         'PDF提出はPRO版限定機能です',
-        'コーチ提出用A4レポートPDFの作成機能は、PRO版（シリアルコード認証）で解放されます。タイトル画面からシリアルコード認証またはログインを行ってください。'
+        'コーチ提出用A4レポートPDFの作成・共有機能は、PRO版（シリアルコード認証）で解放されます。タイトル画面からシリアルコード認証またはログインを行ってください。'
       );
       return;
     }
@@ -3881,8 +3931,21 @@
   }
 
   /* ------------------------------------------------------------------------
-     TAB 3: DIRECT MULTI-PAGE A4 PDF EXPORT VIA html2pdf.js
+     TAB 3: DIRECT MULTI-PAGE A4 PDF EXPORT & SHARE SHEET
      ------------------------------------------------------------------------ */
+  function hideReadyPdfPanel() {
+    const panel = document.getElementById('pdf-ready-panel');
+    if (panel) panel.classList.remove('show');
+    state.readyPdfFile = null;
+    state.readyPdfBlob = null;
+    state.readyPdfFilename = '';
+  }
+
+  function showReadyPdfPanel() {
+    const panel = document.getElementById('pdf-ready-panel');
+    if (panel) panel.classList.add('show');
+  }
+
   function getAvailableMonths() {
     const set = new Set();
     const curYm = getCurrentMonthISO();
@@ -3943,6 +4006,7 @@
 
   window.setPdfMode = function (mode) {
     state.pdfMode = mode;
+    hideReadyPdfPanel();
     document.getElementById('period-btn-single').classList.toggle('active', mode === 'single');
     document.getElementById('period-btn-multi').classList.toggle('active', mode === 'multi');
 
@@ -3963,10 +4027,12 @@
 
   window.handleSingleMonthChange = function (val) {
     state.pdfSingleMonth = val || getCurrentMonthISO();
+    hideReadyPdfPanel();
     renderPdfTab();
   };
 
   window.toggleMultiMonthCheckbox = function (ym, checked) {
+    hideReadyPdfPanel();
     if (checked) {
       if (!state.pdfSelectedMonths.includes(ym)) {
         state.pdfSelectedMonths.push(ym);
@@ -3979,12 +4045,14 @@
   };
 
   window.selectAllPdfMonths = function () {
+    hideReadyPdfPanel();
     state.pdfSelectedMonths = getAvailableMonths();
     populateMonthControls();
     renderPdfTab();
   };
 
   window.clearAllPdfMonths = function () {
+    hideReadyPdfPanel();
     state.pdfSelectedMonths = [];
     populateMonthControls();
     renderPdfTab();
@@ -4169,7 +4237,46 @@
     `;
   }
 
-  window.downloadDirectPdf = function () {
+  function downloadBlobFallback(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 5000);
+    showToast(`「${filename}」を保存しました`);
+  }
+
+  window.triggerReadyPdfShare = async function () {
+    if (!state.readyPdfFile) return;
+    try {
+      if (navigator.canShare && navigator.canShare({ files: [state.readyPdfFile] })) {
+        await navigator.share({
+          files: [state.readyPdfFile],
+          title: state.readyPdfFilename
+        });
+      } else if (state.readyPdfBlob) {
+        downloadBlobFallback(state.readyPdfBlob, state.readyPdfFilename);
+      }
+    } catch (err) {
+      if (err && err.name !== 'AbortError') {
+        console.warn(err);
+        if (state.readyPdfBlob) {
+          downloadBlobFallback(state.readyPdfBlob, state.readyPdfFilename);
+        }
+      }
+    }
+  };
+
+  window.triggerReadyPdfDownload = function () {
+    if (state.readyPdfBlob && state.readyPdfFilename) {
+      downloadBlobFallback(state.readyPdfBlob, state.readyPdfFilename);
+    }
+  };
+
+  window.shareOrDownloadPdf = async function () {
     if (!state.pro.isPro) {
       openProGateModal('PDF提出はPRO版限定機能です', 'タイトル画面からシリアルコード認証でPRO版を解放してください。');
       return;
@@ -4189,13 +4296,14 @@
       return;
     }
 
+    hideReadyPdfPanel();
     const filename = `${buildPdfBaseTitle()}.pdf`;
     const prevScrollX = window.scrollX || window.pageXOffset || 0;
     const prevScrollY = window.scrollY || window.pageYOffset || 0;
 
     if (btn) btn.disabled = true;
     if (btnLabel) btnLabel.textContent = 'PDFを作成中...';
-    showToast('A4サイズのPDFを作成しています...');
+    showToast('共有用のA4 PDFを作成しています...');
 
     window.scrollTo(0, 0);
 
@@ -4224,7 +4332,7 @@
       }
       window.scrollTo(prevScrollX, prevScrollY);
       if (btn) btn.disabled = false;
-      if (btnLabel) btnLabel.textContent = 'PDFで直接保存する';
+      if (btnLabel) btnLabel.textContent = 'PDFを作成して共有する';
     };
 
     try {
@@ -4282,20 +4390,36 @@
         }
       };
 
-      requestAnimationFrame(() => {
-        window.html2pdf()
-          .set(options)
-          .from(reportContainer)
-          .save()
-          .then(() => {
-            showToast(`「${filename}」を保存しました！`);
-          })
-          .catch((err) => {
-            console.warn(err);
-            showToast('PDFの作成に失敗しました。もう一度お試しください');
-          })
-          .finally(cleanupTempHost);
-      });
+      const pdfBlob = await window.html2pdf()
+        .set(options)
+        .from(reportContainer)
+        .outputPdf('blob');
+
+      const pdfFile = new File([pdfBlob], filename, { type: 'application/pdf' });
+      state.readyPdfFile = pdfFile;
+      state.readyPdfBlob = pdfBlob;
+      state.readyPdfFilename = filename;
+
+      cleanupTempHost();
+
+      if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+        showReadyPdfPanel();
+        try {
+          await navigator.share({
+            files: [pdfFile],
+            title: filename
+          });
+        } catch (shareErr) {
+          if (shareErr && shareErr.name === 'NotAllowedError') {
+            showToast('PDFが完成しました！「共有メニューを開く」を押してください');
+          } else if (shareErr && shareErr.name !== 'AbortError') {
+            console.warn(shareErr);
+            showToast('PDFが完成しました！「共有メニューを開く」を押してください');
+          }
+        }
+      } else {
+        downloadBlobFallback(pdfBlob, filename);
+      }
     } catch (err) {
       console.warn(err);
       cleanupTempHost();
